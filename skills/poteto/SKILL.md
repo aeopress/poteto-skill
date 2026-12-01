@@ -6,12 +6,14 @@ description: >-
   be-delusional (10x-100x target + invariant + proof bar), sharpen (deeper expert
   version, not bigger), reframe (vocabulary unlock or 3-move structural reframing),
   restate (plain-language alignment before acting), interview (one-question-at-a-time
-  spec discovery), or prototype-plan (2-3 parallel runnable experiments instead of
-  abstract debates). Enforces 4-element crisp prompts, anti-quick-fix discipline,
+  spec discovery), prototype-plan (2-3 parallel runnable experiments instead of
+  abstract debates), or audit (read-only pruning of stale prompt, skill, and
+  instruction files). Enforces 4-element crisp prompts, anti-quick-fix discipline,
   and codebase-as-memory guardrails.
   USE WHEN: /poteto, "poteto", "upgrade this prompt", "restate my goal",
-  "interview me before building", "prototype instead of planning", "stop quick fixes",
-  提示詞升級、先複述對齊、反向採訪、原型即規劃、反小修小補、用 @poteto 心法重寫.
+  "interview me before building", "prototype instead of planning", "audit my prompts",
+  "prune CLAUDE.md", "stop quick fixes", 提示詞升級、先複述對齊、反向採訪、
+  原型即規劃、規則健檢、精簡提示詞檔、反小修小補、用 @poteto 心法重寫.
 ---
 
 # Poteto Prompt Craft
@@ -31,8 +33,8 @@ bloated checklists.
   (or alignment/plan proposal) and wait for approval.
 - Only proceed directly into execution when the user explicitly adds `--run` or
   says to execute immediately (e.g., 「改完直接跑」「直接執行」).
-- **Never auto-run `restate` or `interview`.** Alignment and discovery always wait
-  for the user's reply.
+- **Never auto-run `restate`, `interview`, or `audit`.** Alignment, discovery,
+  and read-only rule audits always wait for the user's reply.
 
 ## Mode Routing
 
@@ -49,6 +51,7 @@ first so outputs cite real surfaces instead of guesses.
 | `restate` | Context is long, messy, or high-stakes; restate goal, problem, and flow in plain language before touching anything. | [references/restate.md](./references/restate.md) |
 | `interview` | Implicit rules, edge cases, or decision criteria are still in the user's head; interview one question at a time, then test understanding with concrete examples. | [references/interview.md](./references/interview.md) |
 | `prototype` | Team or agent is debating abstract plans without code; design 2-3 minimal runnable prototypes with Pass/Fail experiments. | [references/prototype-plan.md](./references/prototype-plan.md) |
+| `audit` | Repo prompts, skills, `AGENTS.md`/`CLAUDE.md`, or harness rules feel bloated or outdated; run a read-only 6-check pruning audit with `file:line` findings. | [references/audit.md](./references/audit.md) |
 
 When the user calls `/poteto` without naming a mode, diagnose the bottleneck in
 one sentence, pick the single sharpest mode above, read its guide, and run it.

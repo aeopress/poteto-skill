@@ -5,7 +5,8 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 SKILLS_SRC="${REPO_ROOT}/skills"
 
-SKILLS=(poteto be-delusional sharpen reframe)
+CORE_SKILLS=(poteto be-delusional sharpen reframe)
+OPTIONAL_SKILLS=(explain-this)
 DEFAULT_TARGETS=(
   "${HOME}/.gemini/config/skills"
   "${HOME}/.agents/skills"
@@ -15,13 +16,16 @@ DEFAULT_TARGETS=(
 
 ACTION="install"
 DRY_RUN=0
+WITH_EXPLAIN_THIS=0
 CUSTOM_TARGETS=()
 
 usage() {
   cat <<EOF
-Usage: $(basename "$0") [--install | --uninstall | --status] [--dry-run] [--target DIR ...]
+Usage: $(basename "$0") [--install | --uninstall | --status] [--with-explain-this | --all] [--dry-run] [--target DIR ...]
 
-Installs or removes symlinks for: ${SKILLS[*]}
+Core skills (installed by default): ${CORE_SKILLS[*]}
+Optional skills (opt-in via --with-explain-this or --all): ${OPTIONAL_SKILLS[*]}
+
 Default targets:
   ~/.gemini/config/skills
   ~/.agents/skills
@@ -35,6 +39,7 @@ while [[ $# -gt 0 ]]; do
     --install) ACTION="install"; shift ;;
     --uninstall) ACTION="uninstall"; shift ;;
     --status) ACTION="status"; shift ;;
+    --with-explain-this|--all) WITH_EXPLAIN_THIS=1; shift ;;
     --dry-run) DRY_RUN=1; shift ;;
     --target)
       [[ $# -ge 2 ]] || { echo "Missing value for --target" >&2; exit 2; }
@@ -46,11 +51,24 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
+SKILLS=("${CORE_SKILLS[@]}")
+if [[ ${WITH_EXPLAIN_THIS} -eq 1 || "${ACTION}" == "status" ]]; then
+  SKILLS+=("${OPTIONAL_SKILLS[@]}")
+fi
+
 if [[ ${#CUSTOM_TARGETS[@]} -gt 0 ]]; then
   TARGETS=("${CUSTOM_TARGETS[@]}")
 else
   TARGETS=("${DEFAULT_TARGETS[@]}")
 fi
+
+is_optional() {
+  local name="$1"
+  for opt in "${OPTIONAL_SKILLS[@]}"; do
+    [[ "${opt}" == "${name}" ]] && return 0
+  done
+  return 1
+}
 
 run_cmd() {
   if [[ ${DRY_RUN} -eq 1 ]]; then
@@ -107,12 +125,16 @@ for target in "${TARGETS[@]}"; do
         fi
         ;;
       status)
+        tag=""
+        if is_optional "${skill}"; then
+          tag=" (optional)"
+        fi
         if [[ -L "${dst}" ]]; then
-          echo "[linked]  ${dst} -> $(readlink "${dst}")"
+          echo "[linked]  ${dst} -> $(readlink "${dst}")${tag}"
         elif [[ -e "${dst}" ]]; then
-          echo "[real]    ${dst} (not a symlink)"
+          echo "[real]    ${dst} (not a symlink)${tag}"
         else
-          echo "[missing] ${dst}"
+          echo "[missing] ${dst}${tag}"
         fi
         ;;
     esac

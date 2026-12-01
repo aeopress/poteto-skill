@@ -10,13 +10,13 @@
 
 越強的模型越適合精簡、高槓桿的指令，過長的規則檔反而稀釋注意力。`poteto-skill` 採用**混合架構**：
 
-* **1 個主入口技能（`/poteto`）**：診斷目前任務瓶頸，在 6 套工作流中自動挑選合適模式，並執行共用提示詞原則。
+* **1 個主入口技能（`/poteto`）**：診斷目前任務瓶頸，在 7 套工作流中自動挑選合適模式，並執行共用提示詞原則。
 * **3 個獨立快捷技能（`/be-delusional`、`/sharpen`、`/reframe`）**：保留三個動手前最常用的改寫工具，全域僅佔 4 個技能格位。
 
 所有模式共用三項預設行為：
 
 1. **跟隨輸入語言**：`SKILL.md` 以精簡英文撰寫並附中英雙語觸發詞。分析與改寫結果自動跟隨使用者語言（中文輸入以台灣繁體中文輸出，並保留精準英文術語）。
-2. **動手前先停頓確認**：改寫與規劃模式產出結果後，都會先停下來等你審查。唯有明確加上 `--run` 或「直接執行」時才立即執行；`restate` 與 `interview` 則永遠先確認，不跳過。
+2. **動手前先停頓確認**：改寫與規劃模式產出結果後，都會先停下來等你審查。唯有明確加上 `--run` 或「直接執行」時才立即執行；`restate`、`interview` 與 `audit` 則永遠先確認，不跳過。
 3. **內建 `@poteto` 共用原則**：
    * **4 要素極短 Prompt**：明確目標、可檢驗 Pass/Fail 標準、實證要求（`be empirical` / `prove empirically`），以及明確邊界或不變量。
    * **實證防作弊護欄**：禁止為了達成刪減或加速目標，而刪除、跳過或放寬既有測試與斷言。輸出時須附上前後原始指標與未減少的測試總數，修復類任務則需附先失敗再通過（red-to-green）的執行結果。
@@ -27,13 +27,15 @@
 
 | 指令 / 模式 | 安裝形態 | 適用時機 | 核心產出 |
 | --- | --- | --- | --- |
-| `/poteto` | 主入口技能 | 不確定該用哪種模式，或呼叫以下全部 6 種模式 | 診斷瓶頸並自動分流，執行共用原則與 `restate`、`interview`、`prototype` 路由 |
+| `/poteto` | 主入口技能 | 不確定該用哪種模式，或呼叫以下全部 7 種模式 | 診斷瓶頸並自動分流，執行共用原則與 `restate`、`interview`、`prototype`、`audit` 路由 |
 | `/be-delusional` | 獨立快捷技能 | 原本需求偏保守，只會換來局部小改動 | 保守上限、10x 至 100x 槓桿（量級躍升、激進刪減、全面系統化、證明或反例）、硬性不變量、實證門檻與誠實下限 |
 | `/sharpen` | 獨立快捷技能 | 需求太空泛太淺，想把任務變深但不膨脹範圍 | 指定領域、頂尖專家多做的 2 到 3 個動作、最原始一手材料、具名方法工具、外部 Pass/Fail 驗證 |
 | `/reframe` | 獨立快捷技能 | 詞窮不會描述，或一開頭就鎖死在直覺方案 | 自動分流：軌道 A 補 8 到 12 個專家術語與鄰近學科重寫；軌道 B 走 `Move 37`（真實問題、隱藏假設、Direct / Upstream / Move 37 三架構比選） |
 | `/poteto restate` | 主入口子模式 | 背景很長、語音草稿雜亂或高風險需求 | 白話重述真實目標、解決的問題、流程邊界與 1 到 3 個盲點，永遠停等確認 |
 | `/poteto interview` | 主入口子模式 | 判斷標準與品味仍在腦中，尚未講清楚 | 一次問 1 題（決策、一手資料源、驗收標準、求助邊界），帶 2 到 3 個具體例子確認後輸出 4 要素規格 |
 | `/poteto prototype` | 主入口子模式 | 團隊或 Agent 對抽象計畫空轉辯論 | 設計 2 到 3 個隔離的最小可執行原型與實跑 Pass/Fail 記分板，用實測資料拍板 |
+| `/poteto audit` | 主入口子模式 | `AGENTS.md`、`CLAUDE.md`、`SKILL.md` 或 harness 提示詞過時膨脹 | 唯讀執行 6 條跨模型審查（`A1` 至 `A6`），逐筆附 `file:line` 與 `promote`/`remove`/`rewrite`/`test` 建議，永遠停等確認 |
+| `explain-this`（選配） | 選配獨立技能 | 想真正讀懂論文、PDF、文章或程式碼庫，而不只看摘要 | 依個人學習檔（`~/.explain-this/LEARNER.md`）解說、附原稿測驗與 SM-2 間隔複習卡片 |
 
 ## 安裝方式
 
@@ -56,8 +58,11 @@ python3 scripts/validate.py
 # 預覽將建立的符號連結（不實際寫入）
 ./scripts/install.sh --dry-run
 
-# 安裝至全部四個全域目錄
+# 安裝 4 個核心技能至全部四個全域目錄
 ./scripts/install.sh
+
+# 選配：一併安裝附帶的 explain-this 學習技能
+./scripts/install.sh --with-explain-this
 
 # 查看目前安裝狀態
 ./scripts/install.sh --status
@@ -81,6 +86,8 @@ cp -R skills/poteto skills/be-delusional skills/sharpen skills/reframe ~/.claude
 
 ```bash
 ./scripts/install.sh --uninstall
+# 加上 --all 可一併移除選配的 explain-this 符號連結：
+./scripts/install.sh --uninstall --all
 ```
 
 ## 使用方法
@@ -95,9 +102,10 @@ cp -R skills/poteto skills/be-delusional skills/sharpen skills/reframe ~/.claude
 /poteto restate <貼上一大段背景或流程說明>
 /poteto interview <想自動化的日常人工流程>
 /poteto prototype <爭論不休的幾個設計方案>
+/poteto audit <可選填專案目錄或要健檢的規則檔>
 ```
 
-若希望改寫完直接執行，可在指令末尾加上 `--run` 或「直接執行」。`restate` 與 `interview` 則永遠停下來等待確認。
+若希望改寫完直接執行，可在指令末尾加上 `--run` 或「直接執行」。`restate`、`interview` 與 `audit` 則永遠停下來等待確認。
 
 ## 應用場景與實戰範例
 
@@ -141,32 +149,37 @@ cp -R skills/poteto skills/be-delusional skills/sharpen skills/reframe ~/.claude
 * **呼叫方式**：`/poteto prototype 搜尋排序一直爭論該用 BM25 混向量還是 LLM reranker。`
 * **改寫效果**：設計 2 到 3 個隔離的最小可執行原型，在固定評測查詢集上實跑延遲與 NDCG 指標，用實測資料拍板。
 
+#### 7. 精簡專案規則檔與過時提示詞（`/poteto audit`）
+
+* **呼叫方式**：`/poteto audit 幫我健檢專案裡的 AGENTS.md、CLAUDE.md 與本地技能檔。`
+* **改寫效果**：先盤點所有指令面並逐檔讀全，標出該升格進 lint 或 CI 的文字規則（`A1`）、缺少範圍與理由的絕對禁令（`A2`）、舊模型防禦冗詞（`A3`）、無條件派發規則（`A4`）、破壞 Prompt Cache 的改寫（`A5`）與規則衝突（`A6`），逐筆附 `file:line` 後停等確認，絕不擅自改檔。
+
 ### 非程式碼場景（寫作、提案、研究、營運流程）
 
-#### 7. 提案瘦身與邏輯壓力測試（`/be-delusional`）
+#### 8. 提案瘦身與邏輯壓力測試（`/be-delusional`）
 
 * **原本寫法**：`幫我把這份 Q3 產品提案潤色得更有說服力。`
 * **呼叫方式**：`/be-delusional 幫我把這份 Q3 產品提案潤色得更有說服力。`
 * **改寫效果**：要求字數或頁數砍半，且核心結論與關鍵資料不得遺漏。同時列出 5 個決策者最可能當場質疑的邏輯漏洞，逐條標出原稿段落出處（`prove empirically`）。
 
-#### 8. 深度文獻或產業研究（`/sharpen`）
+#### 9. 深度文獻或產業研究（`/sharpen`）
 
 * **原本寫法**：`幫我摘要間歇性斷食的最新研究。`
 * **呼叫方式**：`/sharpen 幫我摘要間歇性斷食的最新研究。`
 * **改寫效果**：避開二手科普文章，直接檢視原始臨床試驗（RCT）的方法章節、樣本脫落率、效果量與預註冊終點指標，並以樣本數與經費來源交叉核對作為外部驗證標準。
 
-#### 9. 陌生領域詞窮破框（`/reframe` 軌道 A：補專家術語）
+#### 10. 陌生領域詞窮破框（`/reframe` 軌道 A：補專家術語）
 
 * **原本寫法**：`我不懂音樂，但想幫遊戲做有張力又不吵的背景配樂。`
 * **呼叫方式**：`/reframe 我不懂音樂，但想幫遊戲做有張力又不吵的背景配樂。`
 * **改寫效果**：從遊戲音效與電影配樂抽出 8 到 12 個領域術語（如 adaptive vertical remixing、ostinato、spectral masking、動態壓縮、低中頻留白、diegetic cues）並附白話解釋。再挑出最關鍵的 3 到 5 個術語，重寫成明確需求。
 
-#### 10. 雜亂背景與語音稿對齊（`/poteto restate`）
+#### 11. 雜亂背景與語音稿對齊（`/poteto restate`）
 
 * **呼叫方式**：`/poteto restate` 後貼上一大段口語脈絡或零散需求。
 * **改寫效果**：不急著動手，先用白話重述你的真實目標、要解的問題、範圍邊界與 1 到 3 個模糊點，等你確認後才執行。
 
-#### 11. 盤點隱性規則以自動化日常工作（`/poteto interview`）
+#### 12. 盤點隱性規則以自動化日常工作（`/poteto interview`）
 
 * **呼叫方式**：`/poteto interview 幫我把每週五整理發版週報的流程自動化。`
 * **改寫效果**：一次只問 1 題，逐步釐清決策規則、一手資訊來源、品質檢查方式與求助邊界。接著帶 2 到 3 個實際案例校準標準，最後產出 4 要素自動化規格。
@@ -177,6 +190,9 @@ cp -R skills/poteto skills/be-delusional skills/sharpen skills/reframe ~/.claude
 poteto-skill/
 ├── README.md
 ├── README.zh-TW.md
+├── assets/
+│   ├── readme-hero.png
+│   └── social-preview.png
 ├── scripts/
 │   ├── install.sh
 │   └── validate.py
@@ -184,6 +200,7 @@ poteto-skill/
     ├── poteto/
     │   ├── SKILL.md
     │   └── references/
+    │       ├── audit.md
     │       ├── axioms.md
     │       ├── interview.md
     │       ├── prototype-plan.md
@@ -192,11 +209,16 @@ poteto-skill/
     │   └── SKILL.md
     ├── sharpen/
     │   └── SKILL.md
-    └── reframe/
-        └── SKILL.md
+    ├── reframe/
+    │   └── SKILL.md
+    └── explain-this/       # 選配附帶技能（--with-explain-this）
+        ├── LICENSE
+        ├── SKILL.md
+        ├── references/
+        └── scripts/
 ```
 
 ## 致謝與來源
 
 * Lauren Tan（`@poteto`）的公開推文與提示詞心法。
-* `DannyMac180/skills`（MIT License）中的 `be-delusional`、`be-ambitious`（改編自 Felix Rieseberg）與 `move-37` 結構設計。
+* `DannyMac180/skills`（MIT License，Copyright (c) 2026 Dan McAteer）中的 `be-delusional`、`be-ambitious`（改編自 Felix Rieseberg）、`move-37`、`fable-5-2-prompt-audit` 的唯讀盤點審查結構，以及選配收錄的 `explain-this` 學習技能。

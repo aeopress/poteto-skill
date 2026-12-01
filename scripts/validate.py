@@ -9,7 +9,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS_DIR = ROOT / "skills"
-EXPECTED_SKILLS = {"poteto", "be-delusional", "sharpen", "reframe"}
+CORE_SKILLS = {"poteto", "be-delusional", "sharpen", "reframe"}
+OPTIONAL_SKILLS = {"explain-this"}
+EXPECTED_SKILLS = CORE_SKILLS | OPTIONAL_SKILLS
 MAX_SKILL_LINES = 130
 
 LINK_RE = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
@@ -86,9 +88,21 @@ def validate() -> list[str]:
                 )
 
     refs_dir = SKILLS_DIR / "poteto" / "references"
-    for ref in ("axioms.md", "restate.md", "interview.md", "prototype-plan.md"):
+    for ref in ("axioms.md", "restate.md", "interview.md", "prototype-plan.md", "audit.md"):
         if not (refs_dir / ref).is_file():
             errors.append(f"poteto/references: missing {ref}")
+
+    explain_dir = SKILLS_DIR / "explain-this"
+    for required in (
+        "LICENSE",
+        "references/interview.md",
+        "references/learner-template.md",
+        "references/quiz.md",
+        "references/review.md",
+        "scripts/sm2.ts",
+    ):
+        if not (explain_dir / required).is_file():
+            errors.append(f"explain-this: missing {required}")
 
     return errors
 
