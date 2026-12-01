@@ -25,7 +25,9 @@
 
 ## 技能與模式一覽
 
-想依目前卡關處境快速挑選技能（涵蓋工程開發、提案簡報、政策研究與營運流程），可直接開啟單檔互動指南 [docs/index.html](docs/index.html) 或線上版 [GitHub Pages](https://aeopress.github.io/poteto-skill/)，內建繁中 / 英文即時切換、互動選刀器、Before / After 對照、組合技與一鍵複製模板。
+想依目前卡關處境互動篩選並一鍵複製模板（涵蓋工程開發、提案簡報、政策研究與營運流程），可直接開啟單檔互動指南 [docs/index.html](docs/index.html) 或線上版 [GitHub Pages](https://aeopress.github.io/poteto-skill/)，內建繁中 / 英文即時切換、互動選刀器、Before / After 對照與組合技。下方海報圖與簡表提供靜態速查：
+
+![poteto-skill 決策選刀圖：10 秒選出最適合目前任務的提示詞武器](assets/decision-map-zh-tw.png)
 
 | 指令 / 模式 | 安裝形態 | 適用時機 | 核心產出 |
 | --- | --- | --- | --- |
@@ -190,9 +192,12 @@ cp -R skills/poteto skills/be-delusional skills/sharpen skills/reframe ~/.claude
 
 ```text
 poteto-skill/
+├── LICENSE
 ├── README.md
 ├── README.zh-TW.md
 ├── assets/
+│   ├── decision-map.png
+│   ├── decision-map-zh-tw.png
 │   ├── readme-hero.png
 │   └── social-preview.png
 ├── docs/
@@ -221,6 +226,10 @@ poteto-skill/
         ├── references/
         └── scripts/
 ```
+
+## 授權條款
+
+本專案採用 [MIT License](LICENSE)（`Copyright (c) 2026 aeopress`）。選配附帶的 `explain-this` 技能保留其上游原始 MIT 授權聲明於 [skills/explain-this/LICENSE](skills/explain-this/LICENSE)。
 
 ## 致謝與來源
 

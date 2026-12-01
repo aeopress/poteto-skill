@@ -25,7 +25,9 @@ Every mode follows three defaults:
 
 ## Skills and modes
 
-Need a quick visual picker across code, proposal, and research scenarios? Open the single-file interactive guide at [docs/index.html](docs/index.html) locally or on [GitHub Pages](https://aeopress.github.io/poteto-skill/?lang=en) (includes a ZH-TW / EN toggle, Before/After switcher, combo playbooks, and one-click template copy).
+Need an interactive weapon picker across code, proposal, and research scenarios? Open the single-file interactive playbook at [docs/index.html](docs/index.html) locally or on [GitHub Pages](https://aeopress.github.io/poteto-skill/?lang=en) (includes a ZH-TW / EN toggle, Before/After switcher, combo playbooks, and one-click template copy).
+
+![poteto-skill decision map: pick the sharpest mode for your task](assets/decision-map.png)
 
 | Command / Mode | Packaging | When to use | Core output |
 | --- | --- | --- | --- |
@@ -190,9 +192,12 @@ Append `--run` (or explicitly say "execute right after rewriting") if you want t
 
 ```text
 poteto-skill/
+├── LICENSE
 ├── README.md
 ├── README.zh-TW.md
 ├── assets/
+│   ├── decision-map.png
+│   ├── decision-map-zh-tw.png
 │   ├── readme-hero.png
 │   └── social-preview.png
 ├── docs/
@@ -221,6 +226,10 @@ poteto-skill/
         ├── references/
         └── scripts/
 ```
+
+## License
+
+This repository is licensed under the [MIT License](LICENSE) (`Copyright (c) 2026 aeopress`). The optional `explain-this` skill retains its original upstream MIT notice in [skills/explain-this/LICENSE](skills/explain-this/LICENSE).
 
 ## Credits and sources
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>poteto-skill — 互動技能武器指南 / Interactive Playbook</title>
+<title>poteto-skill | 互動技能武器指南 / Interactive Playbook</title>
 <meta name="description" content="Interactive prompt-craft weapon picker and bilingual playbook for poteto-skill (4 core skills, 7 modes + optional explain-this)." />
 <style>
   :root {
@@ -235,25 +235,34 @@
   }
 
   .hero-stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 16px;
+    padding: 14px 16px;
+    background: var(--paper);
+    border: 1.5px solid rgba(20, 20, 19, 0.24);
+    border-left: 5px solid var(--vermilion);
+    max-width: 580px;
   }
 
   .stat-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     font-family: var(--mono);
-    font-size: 12px;
+    font-size: 12.2px;
     font-weight: 700;
-    padding: 7px 11px;
-    background: var(--paper);
-    border: 2px solid var(--ink);
-    box-shadow: 3px 3px 0 var(--ink);
+    color: var(--ink);
+    line-height: 1.4;
+    user-select: text;
   }
 
-  .stat-chip.dark {
-    background: var(--ink);
-    color: var(--cream);
-    box-shadow: 3px 3px 0 var(--vermilion);
+  .stat-chip::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    background: var(--vermilion);
+    flex-shrink: 0;
   }
 
   /* HERO SVG FLOW CARD */
@@ -925,31 +934,68 @@
   }
 
   .pyramid {
+    --pyr-inset: 22%;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
+    clip-path: polygon(
+      0% 0%,
+      100% 0%,
+      calc(100% - var(--pyr-inset)) 100%,
+      var(--pyr-inset) 100%
+    );
   }
 
   .tier {
-    padding: 10px 14px;
-    font-size: 13.5px;
+    min-height: 62px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    font-size: 13px;
     font-weight: 700;
+    line-height: 1.35;
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
+    justify-content: center;
     align-items: center;
-    gap: 10px;
-    border: 1.5px solid var(--ink);
+    text-align: center;
+    gap: 3px;
+    transition: filter 0.14s ease;
   }
 
-  .tier.t1 { background: var(--vermilion); color: var(--paper); }
-  .tier.t2 { background: var(--ochre); color: var(--ink); margin: 0 14px; }
-  .tier.t3 { background: var(--cream); color: var(--ink); margin: 0 28px; }
-  .tier.t4 { background: #3A3730; color: #D8D1C1; margin: 0 42px; }
+  .tier:hover {
+    filter: brightness(1.06);
+  }
+
+  .tier.t1 {
+    background: var(--vermilion);
+    color: var(--paper);
+    padding-inline: calc(var(--pyr-inset) * 0.25 + 16px);
+  }
+
+  .tier.t2 {
+    background: var(--ochre);
+    color: var(--ink);
+    padding-inline: calc(var(--pyr-inset) * 0.5 + 16px);
+  }
+
+  .tier.t3 {
+    background: var(--cream);
+    color: var(--ink);
+    padding-inline: calc(var(--pyr-inset) * 0.75 + 16px);
+  }
+
+  .tier.t4 {
+    background: #3A3730;
+    color: #EDE7D7;
+    padding-inline: calc(var(--pyr-inset) + 14px);
+  }
 
   .tier span.rank {
     font-family: var(--mono);
-    font-size: 11px;
-    opacity: 0.9;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    opacity: 0.82;
     white-space: nowrap;
   }
 
@@ -1023,12 +1069,13 @@
 
     .symptom-grid,
     .arsenal-grid,
-    .combo-grid {
+    .combo-grid,
+    .hero-stats {
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .tier.t2, .tier.t3, .tier.t4 {
-      margin: 0;
+    .pyramid {
+      --pyr-inset: 14%;
     }
 
     .flow-card {
@@ -1079,13 +1126,13 @@
         <div class="kicker" data-i18n="hero_kicker">STOP QUICK FIXES. PROVE EMPIRICALLY.</div>
         <h1 data-i18n-html="hero_title">10 秒選對武器，<br /><span class="hl">把保守需求變實證指令</span></h1>
         <p class="hero-lead" data-i18n="hero_lead">
-          整理自 Lauren Tan（@poteto）提示詞心法與 Move 37 破框架構。涵蓋工程開發與提案研究，先判斷你此刻卡在哪，再決定該出哪一把刀，原話已夠明確就直接裸跑。
+          整理自 Lauren Tan（@poteto）提示詞心法與 Move 37 破框架構，涵蓋工程開發與提案研究。先判斷此刻卡在哪，再選對工具；原話已夠明確就直接裸跑。
         </p>
-        <div class="hero-stats">
-          <span class="stat-chip dark" data-i18n="stat_1">4 核心技能 · 7 模式</span>
-          <span class="stat-chip" data-i18n="stat_2">單檔 69–97 行（上限 130）</span>
-          <span class="stat-chip" data-i18n="stat_3">預設停等確認 · --run 才直跑</span>
-          <span class="stat-chip" data-i18n="stat_4">+ 選配 explain-this</span>
+        <div class="hero-stats" role="list" aria-label="Suite specifications">
+          <span class="stat-chip" role="listitem" data-i18n="stat_1">4 核心技能 · 7 模式</span>
+          <span class="stat-chip" role="listitem" data-i18n="stat_2">單檔 69–97 行（上限 130）</span>
+          <span class="stat-chip" role="listitem" data-i18n="stat_3">預設停等確認 · --run 才直跑</span>
+          <span class="stat-chip" role="listitem" data-i18n="stat_4">+ 選配 explain-this</span>
         </div>
       </div>
 
@@ -1149,7 +1196,7 @@
 
             <rect x="282" y="212" width="224" height="54" fill="#F4EFE1" stroke="#141413" stroke-width="2.5" />
             <text x="394" y="233" text-anchor="middle" font-size="10.5" font-weight="800" fill="#D94420" font-family="monospace">04 BE EMPIRICAL</text>
-            <text id="svg-proof" x="394" y="253" text-anchor="middle" font-size="11.5" font-weight="800" fill="#141413">原始數據 · 零刪測 · 誠實下限</text>
+            <text id="svg-proof" x="394" y="253" text-anchor="middle" font-size="11.5" font-weight="800" fill="#141413">原始資料 · 零刪測 · 誠實下限</text>
           </svg>
         </div>
       </div>
@@ -1165,7 +1212,7 @@
           <h2 class="sec-title" data-i18n="s1_title">你現在卡在哪裡？點一下直接配刀</h2>
         </div>
         <p class="sec-desc" data-i18n="s1_desc">
-          依當下處境篩選並點擊左側卡片，右側立即給出對應指令、獲益、避坑邊界與可直接複製的起手模板。
+          依當下處境篩選，點選左側卡片後，右側隨即顯示對應指令、實質效益、適用邊界與起手模板。
         </p>
       </div>
 
@@ -1195,7 +1242,7 @@
           </div>
 
           <div class="console-section">
-            <div class="console-label" data-i18n="c_lbl_gain">跟直接問 AI 相比的實質獲益</div>
+            <div class="console-label" data-i18n="c_lbl_gain">跟直接問 AI 相比的實質效益</div>
             <p class="console-text" id="c-gain"></p>
           </div>
 
@@ -1208,7 +1255,7 @@
           </div>
 
           <div class="console-pitfall">
-            <strong data-i18n="c_lbl_avoid">避坑邊界：</strong><span id="c-avoid"></span>
+            <strong data-i18n="c_lbl_avoid">不適用邊界：</strong><span id="c-avoid"></span>
           </div>
         </aside>
       </div>
@@ -1224,7 +1271,7 @@
           <h2 class="sec-title" data-i18n="s2_title">實際改寫前後對照（程式碼＋非程式碼）</h2>
         </div>
         <p class="sec-desc" data-i18n="s2_desc">
-          切換不同日常場景，直接看保守需求如何被升級成帶硬約束與實證門檻的高張力提示詞。
+          切換不同日常場景，看保守需求如何改寫為具硬約束與實證門檻的明確提示詞。
         </p>
       </div>
 
@@ -1270,7 +1317,7 @@
           <h2 class="sec-title" data-i18n="s3_title">全部 4 核心技能（7 模式）+ 選配學習武器</h2>
         </div>
         <p class="sec-desc" data-i18n="s3_desc">
-          每張卡涵蓋工程與非工程適用任務、核心獲益與不適用邊界，方便快速查閱與比對。
+          每張卡涵蓋工程與非工程適用任務、實質效益與不適用邊界，方便快速查閱比對。
         </p>
       </div>
 
@@ -1294,7 +1341,7 @@
           <h2 class="sec-title" data-i18n="s4_title">高頻雙步組合技、信任槓桿與一鍵安裝</h2>
         </div>
         <p class="sec-desc" data-i18n="s4_desc">
-          多數複雜問題只靠兩招串接就能徹底解開；同一個錯誤糾正兩次，就往金字塔上層固化。
+          多數複雜任務靠兩招串接就能解開；同一個錯誤糾正兩次，就往金字塔上層收進程式碼或 CI。
         </p>
       </div>
 
@@ -1305,20 +1352,20 @@
           <h3 data-i18n="pyr_title">程式碼庫即記憶：信任槓桿倒金字塔</h3>
           <div class="pyramid">
             <div class="tier t1">
-              <span data-i18n="pyr_1">1. 架構與強型別（讓錯誤狀態根本無法表達）</span>
-              <span class="rank">MAX LEVERAGE</span>
+              <span class="rank">01 · MAX LEVERAGE</span>
+              <span data-i18n="pyr_1">架構與強型別（讓錯誤狀態根本無法表達）</span>
             </div>
             <div class="tier t2">
-              <span data-i18n="pyr_2">2. 靜態分析 / Lint / CI / 屬性測試與形式驗證</span>
-              <span class="rank">AUTOMATED</span>
+              <span class="rank">02 · AUTOMATED</span>
+              <span data-i18n="pyr_2">靜態分析 / Lint / CI / 屬性測試與形式驗證</span>
             </div>
             <div class="tier t3">
-              <span data-i18n="pyr_3">3. Prompt / SKILL.md / AGENTS.md 文字規則</span>
-              <span class="rank">PROSE</span>
+              <span class="rank">03 · PROSE</span>
+              <span data-i18n="pyr_3">Prompt / SKILL.md / AGENTS.md 文字規則</span>
             </div>
             <div class="tier t4">
-              <span data-i18n="pyr_4">4. 人工逐行 Review（保留給品味與最終取捨）</span>
-              <span class="rank">LOWEST</span>
+              <span class="rank">04 · LOWEST</span>
+              <span data-i18n="pyr_4">人工逐行 Review（保留給品味與最終取捨）</span>
             </div>
           </div>
         </div>
@@ -1360,7 +1407,7 @@ cd ~/zoo/skills/poteto-skill &amp;&amp; python3 scripts/validate.py
       nav_combos: "組合技與安裝",
       hero_kicker: "STOP QUICK FIXES. PROVE EMPIRICALLY.",
       hero_title: '10 秒選對武器，<br /><span class="hl">把保守需求變實證指令</span>',
-      hero_lead: "整理自 Lauren Tan（@poteto）提示詞心法與 Move 37 破框架構。涵蓋工程開發與提案研究，先判斷你此刻卡在哪，再決定該出哪一把刀，原話已夠明確就直接裸跑。",
+      hero_lead: "整理自 Lauren Tan（@poteto）提示詞心法與 Move 37 破框架構，涵蓋工程開發與提案研究。先判斷此刻卡在哪，再選對工具；原話已夠明確就直接裸跑。",
       stat_1: "4 核心技能 · 7 模式",
       stat_2: "單檔 69–97 行（上限 130）",
       stat_3: "預設停等確認 · --run 才直跑",
@@ -1376,18 +1423,18 @@ cd ~/zoo/skills/poteto-skill &amp;&amp; python3 scripts/validate.py
       svg_no: "NO · 挑 1 種模式",
       svg_m_title: "02 依卡關瓶頸分流（/poteto 或獨立快捷）",
       svg_stop: "停等審查（--run 才續跑）",
-      svg_proof: "原始數據 · 零刪測 · 誠實下限",
+      svg_proof: "原始資料 · 零刪測 · 誠實下限",
       s1_num: "01 / INTERACTIVE WEAPON PICKER",
       s1_title: "你現在卡在哪裡？點一下直接配刀",
-      s1_desc: "依當下處境篩選並點擊左側卡片，右側立即給出對應指令、獲益、避坑邊界與可直接複製的起手模板。",
+      s1_desc: "依當下處境篩選，點選左側卡片後，右側隨即顯示對應指令、實質效益、適用邊界與起手模板。",
       f_all: "全部情境 (10)",
       f_code: "工程開發",
       f_noncode: "提案・研究・營運",
       f_meta: "對齊・維護・學習",
       c_lbl_why: "為什麼出這把刀",
-      c_lbl_gain: "跟直接問 AI 相比的實質獲益",
+      c_lbl_gain: "跟直接問 AI 相比的實質效益",
       c_lbl_tpl: "起手指令模板（可直接改字套用）",
-      c_lbl_avoid: "避坑邊界：",
+      c_lbl_avoid: "不適用邊界：",
       btn_copy_tpl: "複製起手模板",
       btn_copy_prompt: "複製改寫範例",
       btn_copy_install: "複製安裝指令",
@@ -1395,28 +1442,28 @@ cd ~/zoo/skills/poteto-skill &amp;&amp; python3 scripts/validate.py
       btn_copy_cmd: "複製指令",
       s2_num: "02 / BEFORE & AFTER TRANSFORMATIONS",
       s2_title: "實際改寫前後對照（程式碼＋非程式碼）",
-      s2_desc: "切換不同日常場景，直接看保守需求如何被升級成帶硬約束與實證門檻的高張力提示詞。",
+      s2_desc: "切換不同日常場景，看保守需求如何改寫為具硬約束與實證門檻的明確提示詞。",
       ba_before: "BEFORE · 原本問法",
       ba_after: "AFTER · 4 要素改寫",
       s3_num: "03 / FULL SKILL ARSENAL",
       s3_title: "全部 4 核心技能（7 模式）+ 選配學習武器",
-      s3_desc: "每張卡涵蓋工程與非工程適用任務、核心獲益與不適用邊界，方便快速查閱與比對。",
+      s3_desc: "每張卡涵蓋工程與非工程適用任務、實質效益與不適用邊界，方便快速查閱比對。",
       af_all: "全部 (9)",
       af_shortcut: "主入口與獨立快捷 (4)",
       af_submode: "/poteto 子模式 (4)",
       af_optin: "選配附帶技能 (1)",
       w_code: "工程場景",
       w_noncode: "非工程場景",
-      w_gain: "實質獲益",
-      w_avoid: "避坑邊界",
+      w_gain: "實質效益",
+      w_avoid: "不適用邊界",
       s4_num: "04 / COMBO PLAYBOOKS & GUARDRAILS",
       s4_title: "高頻雙步組合技、信任槓桿與一鍵安裝",
-      s4_desc: "多數複雜問題只靠兩招串接就能徹底解開；同一個錯誤糾正兩次，就往金字塔上層固化。",
+      s4_desc: "多數複雜任務靠兩招串接就能解開；同一個錯誤糾正兩次，就往金字塔上層收進程式碼或 CI。",
       pyr_title: "程式碼庫即記憶：信任槓桿倒金字塔",
-      pyr_1: "1. 架構與強型別（讓錯誤狀態根本無法表達）",
-      pyr_2: "2. 靜態分析 / Lint / CI / 屬性測試與形式驗證",
-      pyr_3: "3. Prompt / SKILL.md / AGENTS.md 文字規則",
-      pyr_4: "4. 人工逐行 Review（保留給品味與最終取捨）",
+      pyr_1: "架構與強型別（讓錯誤狀態根本無法表達）",
+      pyr_2: "靜態分析 / Lint / CI / 屬性測試與形式驗證",
+      pyr_3: "Prompt / SKILL.md / AGENTS.md 文字規則",
+      pyr_4: "人工逐行 Review（保留給品味與最終取捨）",
       inst_title: "四平台符號連結安裝",
       foot_left: "poteto-skill · 整理自 Lauren Tan (@poteto) 與 DannyMac180/skills",
       foot_right: "單檔零相依互動指南 · 支援離線開啟與 GitHub Pages"
@@ -1428,9 +1475,9 @@ cd ~/zoo/skills/poteto-skill &amp;&amp; python3 scripts/validate.py
       nav_combos: "Combos & Install",
       hero_kicker: "STOP QUICK FIXES. PROVE EMPIRICALLY.",
       hero_title: 'Pick the right weapon in 10s.<br /><span class="hl">Turn timid asks into empirical prompts.</span>',
-      hero_lead: "Distilled from Lauren Tan's (@poteto) prompting craft and Move 37 structural reframing. Covers engineering, proposals, and research—start from your bottleneck, or run lean when your ask is already sharp.",
+      hero_lead: "Based on Lauren Tan's (@poteto) prompting principles and Move 37 structural reframing. Covers engineering, proposals, and research. Start from your bottleneck, or run as-is when your ask is already sharp.",
       stat_1: "4 Core Skills · 7 Modes",
-      stat_2: "69–97 Lines / Skill (≤130 Cap)",
+      stat_2: "69-97 Lines (<=130 Cap)",
       stat_3: "Stop Gate Default · --run Opt-In",
       stat_4: "+ Opt-In explain-this",
       flow_badge: "DECISION FLOW",
@@ -1447,47 +1494,47 @@ cd ~/zoo/skills/poteto-skill &amp;&amp; python3 scripts/validate.py
       svg_proof: "Raw Logs · 0 Skips · Honest Floor",
       s1_num: "01 / INTERACTIVE WEAPON PICKER",
       s1_title: "Where are you stuck right now? Click to pick.",
-      s1_desc: "Filter by domain and click any situation on the left. The console gives you the exact command, payoff, boundaries, and a ready-to-copy starter prompt.",
+      s1_desc: "Filter by domain and click any situation on the left. The panel shows the exact command, payoff, boundaries, and a starter prompt you can copy.",
       f_all: "All Situations (10)",
       f_code: "Engineering",
       f_noncode: "Proposals · Research · Ops",
       f_meta: "Align · Audit · Study",
-      c_lbl_why: "Why this weapon fits",
+      c_lbl_why: "Why this mode fits",
       c_lbl_gain: "Payoff vs. asking AI directly",
-      c_lbl_tpl: "Ready-to-copy starter template",
-      c_lbl_avoid: "Do not use when: ",
+      c_lbl_tpl: "Starter template (edit and run)",
+      c_lbl_avoid: "Skip when: ",
       btn_copy_tpl: "Copy starter template",
       btn_copy_prompt: "Copy rewritten example",
       btn_copy_install: "Copy install commands",
       btn_copied: "Copied!",
       btn_copy_cmd: "Copy cmd",
       s2_num: "02 / BEFORE & AFTER TRANSFORMATIONS",
-      s2_title: "Real Before / After rewrites (Code + Non-Code)",
-      s2_desc: "Switch scenarios to see how timid, generic requests turn into crisp 4-element prompts with hard invariants and empirical checks.",
+      s2_title: "Before and after rewrites (code and non-code)",
+      s2_desc: "Switch scenarios to see how timid, generic requests turn into concrete 4-element prompts with hard invariants and empirical checks.",
       ba_before: "BEFORE · TIMID ASK",
       ba_after: "AFTER · 4-ELEMENT REWRITE",
       s3_num: "03 / FULL SKILL ARSENAL",
       s3_title: "All 4 core skills (7 modes) + optional study skill",
-      s3_desc: "Each card maps engineering and non-code scenarios, tangible gains, and boundaries so you never grab the wrong tool.",
+      s3_desc: "Each card lists code and non-code uses, practical gains, and when to skip the tool.",
       af_all: "All (9)",
       af_shortcut: "Hub & Shortcuts (4)",
       af_submode: "/poteto Sub-Modes (4)",
       af_optin: "Opt-In Companion (1)",
-      w_code: "Code & Engineering",
-      w_noncode: "Non-Code Scenarios",
-      w_gain: "Key Payoff",
+      w_code: "Code & engineering",
+      w_noncode: "Non-code scenarios",
+      w_gain: "Payoff",
       w_avoid: "Boundary",
       s4_num: "04 / COMBO PLAYBOOKS & GUARDRAILS",
-      s4_title: "Two-step combos, trust pyramid & installation",
-      s4_desc: "Most tough problems yield to a clean two-step sequence. Once you correct the same agent mistake twice, promote the rule up the pyramid.",
-      pyr_title: "Codebase Is Memory: Trust Leverage Pyramid",
-      pyr_1: "1. Architecture & strong types (make invalid states unrepresentable)",
-      pyr_2: "2. Static analysis / Lint / CI / property tests & formal checks",
-      pyr_3: "3. Prompt / SKILL.md / AGENTS.md prose rules",
-      pyr_4: "4. Human line-by-line review (reserve for taste & final calls)",
-      inst_title: "4-Platform Symlink Install",
-      foot_left: "poteto-skill · Distilled from Lauren Tan (@poteto) & DannyMac180/skills",
-      foot_right: "Single-file zero-dependency playbook · Offline & GitHub Pages ready"
+      s4_title: "Two-step combos, trust pyramid, and install",
+      s4_desc: "Most hard tasks take two steps in sequence. Once you correct the same agent mistake twice, move the rule up the pyramid.",
+      pyr_title: "Codebase is memory: trust leverage pyramid",
+      pyr_1: "Architecture & strong types (make invalid states unrepresentable)",
+      pyr_2: "Static analysis / Lint / CI / property tests & formal checks",
+      pyr_3: "Prompt / SKILL.md / AGENTS.md prose rules",
+      pyr_4: "Human line-by-line review (reserve for taste & final calls)",
+      inst_title: "4-platform symlink install",
+      foot_left: "poteto-skill · Based on Lauren Tan (@poteto) & DannyMac180/skills",
+      foot_right: "Single-file zero-dependency playbook · Works offline & on GitHub Pages"
     }
   };
 
@@ -1499,24 +1546,24 @@ cd ~/zoo/skills/poteto-skill &amp;&amp; python3 scripts/validate.py
       cmdEn: "Run as-is",
       pack: { "zh-TW": "FAST EXIT · 先裸跑", en: "FAST EXIT · START LEAN" },
       gate: { "zh-TW": "不需召喚技能", en: "NO REWRITE NEEDED" },
-      name: { "zh-TW": "Start with nothing（直接執行）", en: "Start with nothing (Run as-is)" },
+      name: { "zh-TW": "Start with nothing（直接執行）", en: "Start with nothing (run as-is)" },
       q: { "zh-TW": "原話已具體、範圍清楚且附驗證指令", en: "My ask is already concrete, bounded, and verifiable" },
       sub: { "zh-TW": "例如改單一檔案某行常數並跑指定單元測試", en: "e.g., edit one constant in one file and run a specific test" },
       why: {
-        "zh-TW": "@poteto 強調先從零開始裸跑。當任務已具備明確目標、邊界與驗收指令時，硬套改寫技能只會平白增加延遲與文字噪音；即使呼叫 /poteto 也會一句話直接放行。",
-        en: "@poteto advises starting lean. When your prompt already states exact target, boundary, and test command, rewriting only adds latency—calling /poteto triggers its 1-line fast exit."
+        "zh-TW": "@poteto 主張先裸跑。任務若已有明確目標、邊界與驗收指令，硬套改寫只會徒增延遲與雜訊；即使呼叫 /poteto，也會一句話直接放行。",
+        en: "@poteto advises starting lean. When your prompt already names the target, boundary, and test command, rewriting only adds latency; calling /poteto triggers its 1-line fast exit."
       },
       gain: {
-        "zh-TW": "省下整輪改寫往復與 token，保留技能的火力給真正模糊、保守或高風險的任務。",
-        en: "Saves an entire round-trip and keeps the toolkit reserved for timid, vague, or high-stakes work."
+        "zh-TW": "省下整輪改寫往復與 token，把技能留給真正模糊、保守或高風險的任務。",
+        en: "Saves an extra round-trip and reserves the toolkit for timid, vague, or high-stakes tasks."
       },
       tpl: {
         "zh-TW": "把 src/auth/jwt.ts 第 42 行的預設過期時間從 15m 改成 30m，不動其他檔案，並執行 npm test -- auth/jwt.test.ts 貼出原始通過輸出。",
         en: "Change the default expiry on line 42 of src/auth/jwt.ts from 15m to 30m without touching other files, then run npm test -- auth/jwt.test.ts and paste raw output."
       },
       avoid: {
-        "zh-TW": "如果你其實隱約覺得方向沒想透、效能差一個量級，或同類 Bug 已經修第三次，就別再裸跑打補丁。",
-        en: "Do not just patch blindly if the same bug keeps recurring, performance is off by 10x, or the spec is still fuzzy."
+        "zh-TW": "若方向還沒想透、效能差一個量級，或同類 Bug 已修到第三次，就別再直接打補丁。",
+        en: "Do not patch blindly if the same bug keeps recurring, performance is off by 10x, or the spec is still unclear."
       }
     },
     {
@@ -1526,23 +1573,23 @@ cd ~/zoo/skills/poteto-skill &amp;&amp; python3 scripts/validate.py
       cmdEn: "/be-delusional",
       pack: { "zh-TW": "獨立快捷技能", en: "STANDALONE SHORTCUT" },
       gate: { "zh-TW": "預設停等 · 可加 --run", en: "STOP GATE · --run OPT-IN" },
-      name: { "zh-TW": "同軸量級躍升（工程版）", en: "Order-of-Magnitude Escalation (Code)" },
+      name: { "zh-TW": "同軸量級躍升（工程版）", en: "Order-of-magnitude escalation (code)" },
       q: { "zh-TW": "怕 AI 只做小修小補（效能慢、舊程式肥、老 Bug 復發）", en: "AI keeps giving timid band-aid patches on slow or bloated code" },
-      sub: { "zh-TW": "CI 跑 12 分鐘、1800 行舊模組、修完又爆的並發競態", en: "12-min CI suite, 1800-line legacy service, recurring race bugs" },
+      sub: { "zh-TW": "CI 跑 12 分鐘、1800 行舊模組、修完又爆的並行競態", en: "12-min CI suite, 1800-line legacy service, recurring race bugs" },
       why: {
-        "zh-TW": "溫和問法只換來抽 helper 或微調快取。這個技能在同軸線把目標推高 10x 到 100x、刪掉 50% 以上程式碼或把 git log 歷史 Bug 轉成屬性測試，並綁定硬性不變量。",
-        en: "Modest asks yield minor tweaks. This pushes 10x-100x on the same axis—radical subtraction, algorithmic leaps, or sweeping git log into property tests—locked to an unbreakable invariant."
+        "zh-TW": "溫和問法只會換來抽 helper 或微調快取。這項技能在同軸上把目標推高 10x 到 100x、刪掉半數以上程式碼，或將 git log 歷史 Bug 轉成屬性測試，並綁定硬性不變量。",
+        en: "Modest asks yield minor tweaks. This pushes 10x-100x on the same axis (radical subtraction, algorithmic leaps, or sweeping git log into property tests), locked to a hard invariant."
       },
       gain: {
-        "zh-TW": "逼出結構級重寫與根本解，同時用 be empirical 禁刪或放寬測試、要求 red-to-green 與前後原始指標，杜絕偷工減料。",
-        en: "Forces real structural wins while blocking reward hacking (zero deleted/skipped assertions, raw before/after metrics, red-to-green logs, and honest-floor proof)."
+        "zh-TW": "逼出結構重寫與根本解法，同時以 be empirical 禁止刪除或放寬測試，並要求附上 red-to-green 與前後原始指標。",
+        en: "Drives structural rewrites while blocking reward hacking: zero deleted or skipped assertions, raw before/after metrics, red-to-green logs, and honest-floor proof."
       },
       tpl: {
         "zh-TW": "/be-delusional 我們後端有個約 1800 行的舊 webhook 服務，結構凌亂又常漏掉重試，幫我整理一下讓它比較好維護。",
         en: "/be-delusional Our 1,800-line legacy webhook service is messy and keeps dropping retries; clean it up so it is easier to maintain."
       },
       avoid: {
-        "zh-TW": "緊急線上單行止血、或根本沒有測試基準可驗證的純主觀改動。",
+        "zh-TW": "緊急線上單行止血，或沒有測試基準可驗證的純主觀改動。",
         en: "Emergency conservative 1-line hotfixes where minimal blast radius is genuinely required."
       }
     },
@@ -1553,24 +1600,24 @@ cd ~/zoo/skills/poteto-skill &amp;&amp; python3 scripts/validate.py
       cmdEn: "/be-delusional",
       pack: { "zh-TW": "獨立快捷技能", en: "STANDALONE SHORTCUT" },
       gate: { "zh-TW": "預設停等 · 可加 --run", en: "STOP GATE · --run OPT-IN" },
-      name: { "zh-TW": "提案簡報瘦身與漏洞攻防", en: "Proposal Slimming & Adversarial Audit" },
-      q: { "zh-TW": "提案簡報太冗長、合約或策略書想抓出致命邏輯破綻", en: "My deck/proposal feels bloated, or I want ruthless logic stress-testing" },
+      name: { "zh-TW": "提案簡報瘦身與漏洞攻防", en: "Proposal slimming & adversarial audit" },
+      q: { "zh-TW": "提案簡報太冗長，或想抓出合約與策略書的致命邏輯破綻", en: "My deck or proposal feels bloated, or I want strict logic stress-testing" },
       sub: { "zh-TW": "Pitch Deck、Q3 立項書、合約審查、SOP 關卡瘦身", en: "Pitch decks, Q3 proposals, contract review, SOP streamlining" },
       why: {
-        "zh-TW": "直接請 AI 潤稿只會換形容詞。/be-delusional 套用激進刪減與反例檢查，強制篇幅砍半且結論數據零遺漏，再逐段抓出決策者最可能當場擊穿的 5 到 10 個邏輯漏洞。",
-        en: "Asking AI to 'polish' only swaps adjectives. Radical subtraction cuts length by 50%+ with zero dropped claims/data, while counterexample search exposes concrete executive objections cited to exact paragraphs."
+        "zh-TW": "直接請 AI 潤稿只會換形容詞。/be-delusional 套用激進刪減與反例檢查，要求篇幅砍半、結論與資料零遺漏，再逐段找出決策者可能當場質疑的 5 到 10 個邏輯漏洞。",
+        en: "Asking AI to 'polish' only swaps adjectives. Radical subtraction cuts length by 50%+ with zero dropped claims or data, while counterexample search exposes concrete objections cited to exact paragraphs."
       },
       gain: {
-        "zh-TW": "把口頭稱讚變成逐頁原句舉證的硬派壓測，在上台或簽約前先修掉真正會翻車的盲點。",
-        en: "Turns vague praise into paragraph-cited adversarial review before executives, investors, or legal reviewers ever see the draft."
+        "zh-TW": "把口頭稱讚轉為逐頁原句舉證的壓測，在上台或簽約前先修掉真正會翻車的盲點。",
+        en: "Turns vague praise into paragraph-cited adversarial review before executives, investors, or legal reviewers see the draft."
       },
       tpl: {
         "zh-TW": "/be-delusional 幫我把這份 Q3 產品提案簡報潤色得更有說服力，準備明天向高層報告。",
         en: "/be-delusional Polish this Q3 product proposal deck so it sounds more convincing for tomorrow's executive review."
       },
       avoid: {
-        "zh-TW": "抒情文學、需委婉顧及情緒的道歉信或公關安撫稿。",
-        en: "Lyrical creative writing or delicate diplomatic/apology notes with no objective pass bar."
+        "zh-TW": "抒情文學，或需委婉顧及情緒的道歉信與公關安撫稿。",
+        en: "Lyrical creative writing or diplomatic apology notes with no objective pass bar."
       }
     },
     {
@@ -1580,23 +1627,23 @@ cd ~/zoo/skills/poteto-skill &amp;&amp; python3 scripts/validate.py
       cmdEn: "/sharpen",
       pack: { "zh-TW": "獨立快捷技能", en: "STANDALONE SHORTCUT" },
       gate: { "zh-TW": "預設停等 · 可加 --run", en: "STOP GATE · --run OPT-IN" },
-      name: { "zh-TW": "專家級深化（變深不變大）", en: "Expert Depth (Deeper, Not Bigger)" },
+      name: { "zh-TW": "專家級深化（變深不變大）", en: "Expert depth (deeper, not bigger)" },
       q: { "zh-TW": "怕 AI 只給網路二手摘要，想要領域專家級深度分析", en: "AI gives shallow blog summaries; I need primary-source expert rigor" },
-      sub: { "zh-TW": "政策研究、論文判讀、財報拆解、線上慢查詢根因調查", en: "Policy analysis, RCT papers, filings, SRE latency root-cause" },
+      sub: { "zh-TW": "政策研究、論文判讀、財報拆解、線上慢查詢根因調查", en: "Policy analysis, RCT papers, filings, SRE latency root cause" },
       why: {
-        "zh-TW": "鎖住原任務範圍不加無關交付物，先點出專業領域，再要求從最原始的一手資料（原表、法規、HAR trace、論文方法節）出發，用具名方法與外部覆核標準驗證。",
+        "zh-TW": "鎖定原任務範圍、不增無關交付物。先指定專業領域，再要求直讀一手資料（原表、法規、HAR trace、論文方法節），並用具名方法與外部標準覆核。",
         en: "Locks scope while raising rigor: names the exact discipline, demands raw primary sources (datasets, statutory filings, HAR traces, paper methods), applies named tools, and defines an external Pass/Fail check."
       },
       gain: {
-        "zh-TW": "跳過二手雜訊並維持該領域自然語氣（不亂套工程術語），產出可直接交給資深專家或研究團隊複算檢驗。",
-        en: "Cuts out secondhand noise and keeps natural domain idiom so senior practitioners can verify and reproduce every claim."
+        "zh-TW": "跳開二手雜訊並保留該領域自然語氣（不硬套工程術語），產出可直接交給資深專家或研究團隊複算檢驗。",
+        en: "Cuts out secondhand noise and keeps natural domain voice so senior practitioners can verify and reproduce every claim."
       },
       tpl: {
         "zh-TW": "/sharpen 幫我整理最近三年台灣高齡化對長照人力與社區照護模式的影響，寫一份給政策研究團隊看的分析。",
         en: "/sharpen Analyze how the last 3 years of demographic aging affected long-term care staffing and community care models for our policy team."
       },
       avoid: {
-        "zh-TW": "只是想花 2 分鐘看懂大意或要一段簡短 TL;DR 摘要。",
+        "zh-TW": "只想花 2 分鐘看懂大意，或要一段簡短 TL;DR 摘要。",
         en: "Quick 2-minute overviews or casual TL;DR summaries."
       }
     },
@@ -1607,16 +1654,16 @@ cd ~/zoo/skills/poteto-skill &amp;&amp; python3 scripts/validate.py
       cmdEn: "/reframe",
       pack: { "zh-TW": "獨立快捷 · Track A", en: "STANDALONE · TRACK A" },
       gate: { "zh-TW": "預設停等 · 可加 --run", en: "STOP GATE · --run OPT-IN" },
-      name: { "zh-TW": "詞窮破框（補 8–12 個專家術語）", en: "Vocabulary Unlock (8–12 Specialist Terms)" },
+      name: { "zh-TW": "詞窮破框（補 8–12 個專家術語）", en: "Vocabulary unlock (8-12 specialist terms)" },
       q: { "zh-TW": "跨進陌生領域詞窮，有感覺卻講不出內行術語", en: "I lack domain vocabulary and can only describe a fuzzy feel" },
       sub: { "zh-TW": "遊戲配樂、排版視覺、供應鏈排程、風控與設計語言", en: "Game audio, typography, supply-chain scheduling, risk modeling" },
       why: {
-        "zh-TW": "你只能 Prompt 出你能命名的東西。Track A 先盤點目標與鄰近學科的 8 到 12 個精準機制術語並附白話解釋，再用最關鍵的 3 到 5 個重寫你的需求。",
+        "zh-TW": "你能命名的概念，才寫得進 Prompt。Track A 先整理目標與鄰近學科的 8 到 12 個精準機制術語並附白話解釋，再挑最關鍵的 3 到 5 個重寫需求。",
         en: "You can only prompt what you can name. Track A surfaces 8-12 specialist mechanisms with plain definitions, then rewrites your ask using the sharpest 3-5 terms."
       },
       gain: {
-        "zh-TW": "一次消除外行描述造成的溝通誤差，同時把學到的內行詞彙變成你自己的長期認知資產。",
-        en: "Eliminates vague guesswork on the first try while compounding your own domain vocabulary."
+        "zh-TW": "一次消除外行描述造成的溝通落差，也把學到的內行詞彙留作長期累積。",
+        en: "Eliminates vague guesswork on the first try while expanding your own domain vocabulary."
       },
       tpl: {
         "zh-TW": "/reframe 我不懂音樂，但想幫懸疑遊戲做有張力、能隨玩家血量變化又不吵的背景配樂。",
@@ -1634,23 +1681,23 @@ cd ~/zoo/skills/poteto-skill &amp;&amp; python3 scripts/validate.py
       cmdEn: "/reframe",
       pack: { "zh-TW": "獨立快捷 · Track B", en: "STANDALONE · TRACK B" },
       gate: { "zh-TW": "預設停等 · 選案後動手", en: "STOP GATE · PICK A MOVE" },
-      name: { "zh-TW": "Move 37 結構破框（換架構思考）", en: "Move 37 Structural Reframing" },
-      q: { "zh-TW": "我已經先想到一個解法，但怕過度設計或被第一直覺框死", en: "I proposed a concrete solution, but fear over-engineering or tunnel vision" },
+      name: { "zh-TW": "Move 37 結構破框（換架構思考）", en: "Move 37 structural reframing" },
+      q: { "zh-TW": "我已想到一個解法，但怕過度設計或被第一直覺框死", en: "I proposed a concrete solution, but fear over-engineering or tunnel vision" },
       sub: { "zh-TW": "想加 Redis 快取、建 Kafka 微服務、做 40 欄位權限後台", en: "Adding Redis, building a Kafka microservice, 40-flag admin UI" },
       why: {
-        "zh-TW": "Track B 先把你提的實作拆回真正問題、掀出 2 到 3 個隱藏假設，再並列比較 Direct、Upstream Elimination 與具體可落地的 Move 37，各附 1 個低成本驗證實驗。",
-        en: "Track B separates outcome from implementation, surfaces hidden assumptions, and compares Direct vs. Upstream Elimination vs. a grounded Move 37—each with a cheap first test."
+        "zh-TW": "Track B 先把你提的實作拆回真實問題，揪出 2 到 3 個隱藏假設，再並列比較 Direct、Upstream Elimination 與具體可執行的 Move 37，各附 1 個低成本驗證實驗。",
+        en: "Track B separates outcome from implementation, exposes hidden assumptions, and compares Direct, Upstream Elimination, and a grounded Move 37, each with a cheap first test."
       },
       gain: {
-        "zh-TW": "常直接砍掉好幾週根本不該寫的基礎設施；如果簡單直球方案最划算，也會誠實直說絕不硬推花俏方案。",
-        en: "Often saves weeks of unnecessary infrastructure; stays brutally honest when the Direct or Elimination move beats novelty."
+        "zh-TW": "常能直接省下好幾週不該寫的基礎設施；若簡單方案最划算，也會直說，不硬推花俏作法。",
+        en: "Often saves weeks of unneeded infrastructure, and says so directly when the Direct or Elimination move beats a novel one."
       },
       tpl: {
         "zh-TW": "/reframe 我們 5 人團隊每天花 10 分鐘把 GitHub PR 貼到 Slack 週報，幫我寫一個微服務加 Kafka 和管理後台自動化。",
         en: "/reframe Our 5-person team spends 10 minutes daily pasting GitHub PR links to Slack; build a microservice with Kafka and an admin panel."
       },
       avoid: {
-        "zh-TW": "單純語法排版、或架構早已拍板只需執行細節。",
+        "zh-TW": "單純語法排版，或架構早已拍板、只需執行細節。",
         en: "Routine formatting or architectures already locked by team decision."
       }
     },
@@ -1661,24 +1708,24 @@ cd ~/zoo/skills/poteto-skill &amp;&amp; python3 scripts/validate.py
       cmdEn: "/poteto restate",
       pack: { "zh-TW": "主入口子模式", en: "HUB SUB-MODE" },
       gate: { "zh-TW": "永遠停等 · 忽略 --run", en: "ALWAYS STOPS · IGNORES --run" },
-      name: { "zh-TW": "動手前白話複述對齊", en: "Plain-Language Alignment" },
-      q: { "zh-TW": "背景又長又雜（語音稿、會議紀錄、高風險改動），怕 AI 理解歪掉", en: "Long messy brain dump or high-stakes change—fear AI will misread it" },
+      name: { "zh-TW": "動手前白話複述對齊", en: "Plain-language alignment" },
+      q: { "zh-TW": "背景又長又雜（語音稿、會議紀錄、高風險改動），怕 AI 理解歪掉", en: "Long messy brain dump or high-stakes change, and I fear AI will misread it" },
       sub: { "zh-TW": "資料遷移、跨部門需求單、多步驟權限調整", en: "DB migrations, messy transcripts, multi-step permission changes" },
       why: {
-        "zh-TW": "強制按住 AI 禁止寫程式或動檔案，先用零術語白話重述你的真實目標、要解的問題與完成邊界，並標出 1 到 3 個真正關鍵的盲點等你確認。",
+        "zh-TW": "先擋下 AI，禁止寫程式或改檔案。改用白話重述真實目標、要解的問題與完成邊界，並標出 1 到 3 個關鍵盲點等你確認。",
         en: "Stops the agent from touching files until it restates your real goal, underlying problem, boundaries, and 1-3 genuine ambiguities in plain language."
       },
       gain: {
-        "zh-TW": "花 30 秒抓出認知落差，避免 AI 埋頭改完 15 個檔案才發現根本解錯題。",
-        en: "Catches fatal misunderstandings in one turn before the agent rewrites 15 files in the wrong direction."
+        "zh-TW": "花 30 秒抓出認知落差，避免 AI 埋頭改完 15 個檔案才發現解錯題。",
+        en: "Catches major misunderstandings in one turn before the agent edits 15 files in the wrong direction."
       },
       tpl: {
         "zh-TW": "/poteto restate 以下是我剛口述整理的一段背景與需求，先別動手，用白話複述並指出模糊點：[貼上長段文字]",
-        en: "/poteto restate Here is a rough transcript of what we need. Do not execute yet—restate the goal and flag ambiguities: [paste notes]"
+        en: "/poteto restate Here is a rough transcript of what we need. Do not execute yet; restate the goal and flag ambiguities: [paste notes]"
       },
       avoid: {
         "zh-TW": "一句話就能講清楚的單純小修改。",
-        en: "Short, crystal-clear one-line tasks."
+        en: "Short, unambiguous one-line tasks."
       }
     },
     {
@@ -1688,20 +1735,20 @@ cd ~/zoo/skills/poteto-skill &amp;&amp; python3 scripts/validate.py
       cmdEn: "/poteto interview",
       pack: { "zh-TW": "主入口子模式", en: "HUB SUB-MODE" },
       gate: { "zh-TW": "永遠停等 · 忽略 --run", en: "ALWAYS STOPS · IGNORES --run" },
-      name: { "zh-TW": "一次一題反向採訪", en: "One-Question-at-a-Time Discovery" },
+      name: { "zh-TW": "一次一題反向採訪", en: "One-question-at-a-time discovery" },
       q: { "zh-TW": "判斷標準都在我腦中，想把每週手動流程自動化", en: "My judgment rules are still implicit; I want to automate a recurring workflow" },
       sub: { "zh-TW": "發版週報、客訴分流、報帳檢核、個人 Agent 工作流", en: "Friday release digest, ticket triage, expense checks, custom agent flows" },
       why: {
-        "zh-TW": "先查完既有檔案避免問蠢問題，再一次只問 1 題釐清決策規則、一手資料源、品質判準與求助邊界，最後用 2 到 3 個真實邊界例子校準品味後才出規格。",
-        en: "Checks existing context first, asks ONE sharp question at a time across decisions, ground truth, verification, and escalation, validates with 2-3 edge examples, then writes a 4-element spec."
+        "zh-TW": "先讀完既有檔案，避免重複發問。接著一次只問 1 題，釐清決策規則、一手來源、品質判準與求助邊界，最後用 2 到 3 個邊界案例校準標準才出規格。",
+        en: "Checks existing context first, asks one sharp question at a time across decisions, ground truth, verification, and escalation, validates with 2-3 edge examples, then writes a 4-element spec."
       },
       gain: {
-        "zh-TW": "不再被 AI 一次丟 15 題轟炸，也不用怕自動化上線後在邊界情境自作主張出包。",
-        en: "Replaces 15-question interrogation and silent guesswork with calibrated edge-case boundaries before any automation code is written."
+        "zh-TW": "免去一次丟 15 題的問卷轟炸，也能防止自動化上線後在邊界情境自作主張出錯。",
+        en: "Replaces 15-question walls and silent guesswork with calibrated edge-case boundaries before any automation code is written."
       },
       tpl: {
         "zh-TW": "/poteto interview 幫我把每週五整理發版週報與通知客戶的人工流程自動化，先採訪我釐清判斷規則。",
-        en: "/poteto interview Help me automate how I compile our Friday release digest and customer updates—interview me first."
+        en: "/poteto interview Help me automate how I compile our Friday release digest and customer updates; interview me first."
       },
       avoid: {
         "zh-TW": "已經寫好完整規格與驗收測試的明確開發工單。",
@@ -1715,20 +1762,20 @@ cd ~/zoo/skills/poteto-skill &amp;&amp; python3 scripts/validate.py
       cmdEn: "/poteto prototype",
       pack: { "zh-TW": "主入口子模式", en: "HUB SUB-MODE" },
       gate: { "zh-TW": "預設停等 · 可加 --run", en: "STOP GATE · --run OPT-IN" },
-      name: { "zh-TW": "原型即規劃（用實跑數據拍板）", en: "Prototyping Is Planning, With Code" },
+      name: { "zh-TW": "原型即規劃（用實測指標拍板）", en: "Prototyping is planning, with code" },
       q: { "zh-TW": "團隊或 AI 對幾個技術方案在紙上爭論不休、空轉假設", en: "We are spinning on abstract design debates with zero runnable code" },
       sub: { "zh-TW": "搜尋排序選型、前端互動手感、快取與資料管線比較", en: "BM25 vs. reranker, UI interaction feel, caching/pipeline tradeoffs" },
       why: {
-        "zh-TW": "把無止盡的文件辯論轉成 2 到 3 個隔離、可拋棄的最小原型，綁定同一份測試集與 Pass / Fail 實證記分板，直接用實跑延遲、準確率與樣本做決定。",
+        "zh-TW": "把紙上辯論轉為 2 到 3 個隔離、可拋棄的最小原型。綁定同一份測試集與 Pass / Fail 記分板，以實測延遲、準確率與樣本做決定。",
         en: "Replaces speculative spec critique with 2-3 isolated disposable prototypes benchmarked on the same evaluation set and Pass/Fail scoreboard."
       },
       gain: {
-        "zh-TW": "1 小時拿到真實數字終結 3 天會議爭論，人類只需要看實跑結果做最終品味取捨。",
+        "zh-TW": "1 小時拿到實測數字，終結 3 天會議爭論，人類只需看結果做最終取捨。",
         en: "Turns 3 days of hypothetical debate into 1 hour of measured numbers so humans only make the final taste call."
       },
       tpl: {
         "zh-TW": "/poteto prototype 我們一直在爭論搜尋排序該用 BM25 混向量還是 LLM reranker，幫我設計隔離原型和評測記分板。",
-        en: "/poteto prototype Our team keeps debating BM25 + vector hybrid vs. LLM reranker—design isolated prototypes and an empirical scoreboard."
+        en: "/poteto prototype Our team keeps debating BM25 + vector hybrid vs. LLM reranker; design isolated prototypes and an empirical scoreboard."
       },
       avoid: {
         "zh-TW": "讀程式碼或查文件就能直接算清楚的單純事實問題。",
@@ -1742,15 +1789,15 @@ cd ~/zoo/skills/poteto-skill &amp;&amp; python3 scripts/validate.py
       cmdEn: "/poteto audit / explain-this",
       pack: { "zh-TW": "維護與選配學習", en: "AUDIT & OPT-IN STUDY" },
       gate: { "zh-TW": "audit 永遠唯讀停等", en: "AUDIT ALWAYS READ-ONLY" },
-      name: { "zh-TW": "規則檔瘦身健檢 / 深度閱讀內化", en: "Instruction Pruning / Deep Artifact Study" },
-      q: { "zh-TW": "規則檔越寫越肥想健檢，或想真正讀懂論文與陌生程式碼庫", en: "Prune bloated AGENTS.md / skills, or genuinely absorb a paper/codebase" },
-      sub: { "zh-TW": "/poteto audit（6 條唯讀健檢）或選配 explain-this（個人學習檔 + SM-2 複習）", en: "/poteto audit (read-only A1–A6) or opt-in explain-this (learner profile + SM-2)" },
+      name: { "zh-TW": "規則檔瘦身健檢 / 深度閱讀內化", en: "Instruction pruning / deep artifact study" },
+      q: { "zh-TW": "規則檔越寫越肥想健檢，或想真正讀懂論文與陌生程式碼庫", en: "Prune bloated AGENTS.md / skills, or genuinely absorb a paper or codebase" },
+      sub: { "zh-TW": "/poteto audit（6 條唯讀健檢）或選配 explain-this（個人學習檔 + SM-2 複習）", en: "/poteto audit (read-only A1-A6) or opt-in explain-this (learner profile + SM-2)" },
       why: {
-        "zh-TW": "規則肥大用 /poteto audit 逐筆抓出 file:line、把該進 lint/CI 的規則往上提且絕不自動改檔；想讀懂硬核論文或專案則用選配 explain-this，依 ~/.explain-this/LEARNER.md 解說並出原稿測驗。",
-        en: "Use /poteto audit for read-only A1–A6 pruning with file:line citations. Use opt-in explain-this for profile-shaped explanations, artifact-grounded quizzes, and SM-2 spaced repetition."
+        "zh-TW": "規則檔膨脹時，用 /poteto audit 逐筆列出 file:line 並把該進 lint/CI 的規則往上提，全程絕不自動改檔；想讀懂論文或陌生專案，則用選配 explain-this 依 ~/.explain-this/LEARNER.md 解說並出題測驗。",
+        en: "Use /poteto audit for read-only A1-A6 pruning with file:line citations. Use opt-in explain-this for profile-shaped explanations, artifact-grounded quizzes, and SM-2 spaced repetition."
       },
       gain: {
-        "zh-TW": "前者清掉稀釋模型注意力的過時提示詞與快取殺手；後者杜絕看完摘要轉頭就忘的假性理解。",
+        "zh-TW": "前者清掉稀釋注意力的過時提示詞與快取殺手；後者避免看完摘要轉頭就忘的假性理解。",
         en: "Audit removes stale rules and cache-breakers; explain-this turns passive skimming into retained understanding."
       },
       tpl: {
@@ -1795,7 +1842,7 @@ cd ~/zoo/skills/poteto-skill &amp;&amp; python3 scripts/validate.py
       skill: "/be-delusional",
       gate: { "zh-TW": "激進刪減＋反例", en: "SUBTRACTION + PROOF" },
       before: {
-        "zh-TW": "「幫我把這份 28 頁的 Q3 產品提案潤色得更有說服力，準備向管理層報告。」",
+        "zh-TW": "「幫我把這份 28 頁的 Q3 產品提案潤色得更有說服力，準備向高層報告。」",
         en: '"Polish this 28-slide Q3 product proposal so it sounds more convincing for leadership."'
       },
       whyFail: {
@@ -1803,12 +1850,12 @@ cd ~/zoo/skills/poteto-skill &amp;&amp; python3 scripts/validate.py
         en: "Tame ceiling: AI swaps adjectives for buzzwords; all 28 bloated slides and every weak assumption walk straight into the exec room."
       },
       after: {
-        "zh-TW": "- 將這份 28 頁 Q3 提案砍掉至少 50% 頁數與字數（壓到 12 頁以內），刪盡鋪陳廢話與重複背景，但不準新增原稿以外的假設功能。\n- 抽出整份提案中決策者最可能當場擊穿的 5 到 7 個致命邏輯漏洞、分母陷阱或資源缺口，逐條附上原稿頁碼與原文引句。\n- 硬不變量：原本的核心決策請求、全部實測 KPI 數字、預算口徑與時程承諾零遺漏。\n- 務必 prove empirically：附上刪減前後頁數與字數統計、每項保留數據對應原稿頁碼的核對清單，以及每個邏輯漏洞的具體反證；若某頁法遵資訊無法壓縮，明列理由停在誠實下限。",
+        "zh-TW": "- 將這份 28 頁 Q3 提案砍掉至少 50% 頁數與字數（壓到 12 頁以內），刪盡鋪陳廢話與重複背景，但不准新增原稿以外的假設功能。\n- 抽出整份提案中決策者最可能當場擊穿的 5 到 7 個致命邏輯漏洞、分母陷阱或資源缺口，逐條附上原稿頁碼與原文引句。\n- 硬不變量：原本的核心決策請求、全部實測 KPI 數字、預算口徑與時程承諾零遺漏。\n- 務必 prove empirically：附上刪減前後頁數與字數統計、每項保留指標對應原稿頁碼的核對清單，以及每個邏輯漏洞的具體反證；若某頁法遵資訊無法壓縮，明列理由停在誠實下限。",
         en: "- Cut this 28-slide Q3 proposal by 50%+ in both slides and words (<= 12 slides), stripping filler while adding zero unrequested initiatives.\n- Expose the 5-7 sharpest logical flaws, denominator traps, or resourcing gaps an executive would challenge live, citing exact slide numbers and quotes.\n- Hard invariant: zero dropped core decisions, verified KPIs, budget figures, or timeline commitments.\n- Prove empirically: include before/after slide/word counts, a retention map tying every kept metric to its original slide, and concrete counterevidence for each flaw."
       },
       payoff: {
         "zh-TW": "直接把上台前的「潤稿」升級成「高強度濃縮＋高層問答模擬」。",
-        en: "Upgrades cosmetic copy-editing into ruthless compression plus a live exec Q&A stress-test."
+        en: "Upgrades cosmetic copy-editing into strict compression plus a live exec Q&A stress-test."
       }
     },
     {
@@ -1827,7 +1874,7 @@ cd ~/zoo/skills/poteto-skill &amp;&amp; python3 scripts/validate.py
       },
       after: {
         "zh-TW": "- 直接從官方原始統計表與一次法規文本分析近三年台灣長照人力與社區照護變化（戶政司縣市單齡人口、衛福部長照服務與實際執業登錄表、勞動部社福移工月資料、審計部總決算查核報告），不使用二手簡報。\n- 先做分母與口徑稽核，區分領證、登錄與執業人力；再以 Kitagawa 分解分離「人口老化」與「給付使用率擴張」，檢驗居服磁吸效應與外籍看護替代兩項反假說。\n- 外部覆核標準：附上每項指標的部會原表名、期別與公式，讓獨立研究員重算縣市加總對中央彙總誤差 <= 0.5%，並與審計部近三年查核結論交叉比對。\n- 範圍邊界：嚴格限於近三年台灣公開統計與社區照護模式，不擴寫跨國比較或長照 3.0 政策白皮書，無法取得微資料處明標資料限制。",
-        en: "- Work directly from raw government tables and statutory texts (single-age municipal population, MOHW active-staffing & service tables, MOL caregiver data, NAO audit reports)—no press releases.\n- Reconcile denominators first (certified vs. registered vs. active staff), apply Kitagawa decomposition to separate aging from subsidy-driven utilization, and test two competing institutional hypotheses.\n- External check: attach an audit table with agency, raw table name, period, and formula so an independent analyst reproduces county sums within 0.5% of national totals and cross-checks against NAO findings.\n- Scope boundary: strictly last 3 full years of Taiwan community care; no international benchmarks or long-range forecasts; flag microdata gaps honestly."
+        en: "- Work directly from raw government tables and statutory texts (single-age municipal population, MOHW active-staffing & service tables, MOL caregiver data, NAO audit reports), with no press releases.\n- Reconcile denominators first (certified vs. registered vs. active staff), apply Kitagawa decomposition to separate aging from subsidy-driven utilization, and test two competing institutional hypotheses.\n- External check: attach an audit table with agency, raw table name, period, and formula so an independent analyst reproduces county sums within 0.5% of national totals and cross-checks against NAO findings.\n- Scope boundary: strictly last 3 full years of Taiwan community care; no international benchmarks or long-range forecasts; flag microdata gaps honestly."
       },
       payoff: {
         "zh-TW": "零工程腔、直攻一手原表與審計報告交叉驗證，完全貼合政策研究標準。",
@@ -1849,8 +1896,8 @@ cd ~/zoo/skills/poteto-skill &amp;&amp; python3 scripts/validate.py
         en: "First-idea trap: obediently building Kafka + admin UI creates far more ongoing maintenance than the 50 minutes/day it tries to save."
       },
       after: {
-        "zh-TW": "【退回真實問題】5 人團隊每日僅十幾筆 PR，真正目標是零手動掌握進度且把維運壓到最低。\n【三套結構比較】\n1. Direct：40 行 GitHub Actions YAML 排程跑 gh pr list 打 Slack Webhook。\n2. Upstream Elimination：裝官方 GitHub for Slack App + Scheduled Reminders（零自寫程式碼）。\n3. Move 37：PR 模板必填一行變更摘要，週五用 git-cliff 自動編譯分類週報兼 Release Notes。\n【誠實建議】直接先用方案 2 跑一週，不夠再退回方案 1，完全不要建 Kafka 與後台——簡單方案在成本與風險上明確勝出。",
-        en: "[Real Problem] A 5-person team generates ~10 PRs/day; the real goal is zero-manual visibility with near-zero ops.\n[3 Structural Moves]\n1. Direct: 40-line GitHub Actions cron running gh pr list to a Slack webhook.\n2. Upstream Elimination: Install official GitHub for Slack + Scheduled Reminders (0 custom code).\n3. Move 37: Require a 1-line summary in PR template and compile grouped weekly digests + release notes via git-cliff.\n[Honest Call] Start with Move 2, fall back to Move 1 if formatting falls short—skip Kafka and Move 37 because simpler wins decisively on cost and risk."
+        "zh-TW": "【退回真實問題】5 人團隊每日僅十幾筆 PR，真正目標是零手動掌握進度，並將維運降到最低。\n【三套結構比較】\n1. Direct：40 行 GitHub Actions YAML 排程跑 gh pr list 打 Slack Webhook。\n2. Upstream Elimination：裝官方 GitHub for Slack App + Scheduled Reminders（零自寫程式碼）。\n3. Move 37：PR 模板必填一行變更摘要，週五用 git-cliff 自動編譯分類週報兼 Release Notes。\n【誠實建議】先用方案 2 跑一週，不夠再退回方案 1，不要建 Kafka 與後台；簡單方案在成本與風險上明確勝出。",
+        en: "[Real Problem] A 5-person team generates ~10 PRs/day; the real goal is zero-manual visibility with near-zero ops.\n[3 Structural Moves]\n1. Direct: 40-line GitHub Actions cron running gh pr list to a Slack webhook.\n2. Upstream Elimination: Install official GitHub for Slack + Scheduled Reminders (0 custom code).\n3. Move 37: Require a 1-line summary in PR template and compile grouped weekly digests + release notes via git-cliff.\n[Honest Call] Start with Move 2, fall back to Move 1 if formatting falls short. Skip Kafka and Move 37 because simpler wins decisively on cost and risk."
       },
       payoff: {
         "zh-TW": "直接砍掉數週過度工程，且遵守「簡單贏了就直說」護欄，不為創新而創新。",
@@ -1869,11 +1916,11 @@ cd ~/zoo/skills/poteto-skill &amp;&amp; python3 scripts/validate.py
       },
       whyFail: {
         "zh-TW": "詞窮瓶頸：「有張力又不吵」太主觀，外包或 AI 根本不知道該調頻段、音軌層次還是動態範圍。",
-        en: "Vocabulary bottleneck: 'tense but not noisy' is too subjective—composers and models cannot map it to concrete audio mechanics."
+        en: "Vocabulary bottleneck: 'tense but not noisy' is too subjective. Composers and models cannot map it to concrete audio mechanics."
       },
       after: {
         "zh-TW": "【先解鎖核心術語】adaptive vertical remixing（依戰況疊加音軌）、ostinato（低音頑固動機）、spectral masking（避開人聲與音效的頻段遮蔽）、sparse low-mid arrangement（低中頻留白）、diegetic cues（場景內環境聲線索）。\n【改寫後精準指令】設計 3 層 vertical remixing 配樂（探索／警戒／交戰），以低音 ostinato 建立張力、於 250Hz–2kHz 留白避免與對白及特效發生 spectral masking，輸出 3 段可無縫循環音檔並附上頻譜圖與實機疊播檢核。",
-        en: "[Unlocked Terms] adaptive vertical remixing, ostinato, spectral masking, sparse low-mid arrangement, diegetic cues.\n[Rewritten Prompt] Design a 3-layer vertical remixing loop (explore / alert / combat) driven by a low ostinato with sparse 250Hz-2kHz arrangement to prevent spectral masking against dialogue and SFX; deliver 3 seamless stems plus spectrogram checks and in-engine playback verification."
+        en: "[Unlocked Terms] adaptive vertical remixing, ostinato, spectral masking, sparse low-mid arrangement, diegetic cues.\n[Rewritten Prompt] Design a 3-layer vertical remixing loop (explore / alert / combat) driven by a low ostinato with sparse 250Hz-2kHz arrangement to prevent spectral masking against dialogue and SFX; deliver 3 cleanly looping stems plus spectrogram checks and in-engine playback verification."
       },
       payoff: {
         "zh-TW": "把模糊感覺轉成可交付、可驗收的內行規格，同時學進一套新領域詞彙。",
@@ -1923,10 +1970,10 @@ cd ~/zoo/skills/poteto-skill &amp;&amp; python3 scripts/validate.py
       cat: "shortcut",
       pack: { "zh-TW": "獨立快捷", en: "SHORTCUT" },
       packCls: "",
-      tag: { "zh-TW": "同軸推高 10x–100x 或刪減 50%+，綁定不變量與實證防作弊", en: "Push 10x–100x or cut 50%+ on the same axis with invariants & empirical proof" },
-      code: { "zh-TW": "老模組瘦身重構、CI / 查詢效能加速、歷史 Bug 轉屬性測試、並發不變量反例", en: "Legacy slimming, CI/query speedups, git-log property tests, concurrency counterexamples" },
+      tag: { "zh-TW": "同軸推高 10x–100x 或刪減 50%+，綁定不變量與實證防作弊", en: "Push 10x-100x or cut 50%+ on the same axis with invariants & empirical proof" },
+      code: { "zh-TW": "老模組瘦身重構、CI / 查詢效能加速、歷史 Bug 轉屬性測試、並行不變量反例", en: "Legacy slimming, CI/query speedups, git-log property tests, concurrency counterexamples" },
       noncode: { "zh-TW": "提案簡報砍半＋高層邏輯攻防、合約找漏洞、SOP 關卡壓時、退稿防呆系統化", en: "Cutting decks 50% + logic flaws, contract loophole sweeps, SOP streamlining, audit checklists" },
-      gain: { "zh-TW": "打破 AI 最小補丁慣性，同時禁止刪測放寬斷言並要求前後原始數據與誠實下限。", en: "Breaks band-aid habits while blocking test-skipping and enforcing raw before/after proof + honest floor." },
+      gain: { "zh-TW": "打破 AI 最小補丁慣性，禁止刪測或放寬斷言，並要求附上前後原始資料與誠實下限。", en: "Breaks band-aid habits while blocking test-skipping and requiring raw before/after proof + honest floor." },
       avoid: { "zh-TW": "緊急單行止血熱修，或缺乏客觀驗證標準的純抒情安撫寫作。", en: "Conservative 1-line hotfixes or subjective lyrical/diplomatic prose." },
       lines: "93L"
     },
@@ -1938,8 +1985,8 @@ cd ~/zoo/skills/poteto-skill &amp;&amp; python3 scripts/validate.py
       tag: { "zh-TW": "鎖住範圍不膨脹，改從一手原件與專家方法往深處鑽", en: "Same scope, expert depth: raw primary sources, named methods & external check" },
       code: { "zh-TW": "線上延遲退化根因剖析、記憶體洩漏追蹤、安全稽核、資料庫執行計畫診斷", en: "SRE latency root cause, memory leak profiling, security audit, query plan forensics" },
       noncode: { "zh-TW": "公共政策與官方統計原表分析、RCT 臨床文獻檢視、財報與法規原文研究、調查報導", en: "Policy analysis from raw filings, RCT methodology reviews, financial filings, investigative research" },
-      gain: { "zh-TW": "跳開二手摘要、保留該領域自然語境，附上獨立可複算的外部驗證標準。", en: "Skips secondhand summaries, keeps natural domain voice, and sets independent reproducibility checks." },
-      avoid: { "zh-TW": "只需要 2 分鐘快速掃盲或簡短 TL;DR。", en: "Quick 2-minute overviews or casual TL;DR summaries." },
+      gain: { "zh-TW": "跳開二手摘要、保留該領域自然語境，並附上獨立可複算的外部驗證標準。", en: "Skips secondhand summaries, keeps natural domain voice, and sets independent reproducibility checks." },
+      avoid: { "zh-TW": "只需要 2 分鐘快速入門或簡短 TL;DR。", en: "Quick 2-minute overviews or casual TL;DR summaries." },
       lines: "69L"
     },
     {
@@ -1983,10 +2030,10 @@ cd ~/zoo/skills/poteto-skill &amp;&amp; python3 scripts/validate.py
       cat: "submode",
       pack: { "zh-TW": "子模式", en: "SUB-MODE" },
       packCls: "hub",
-      tag: { "zh-TW": "設計 2–3 個隔離最小原型與實跑記分板，終結紙上辯論", en: "2–3 isolated disposable prototypes + empirical scoreboard to end spec debates" },
+      tag: { "zh-TW": "設計 2–3 個隔離最小原型與實跑記分板，終結紙上辯論", en: "2-3 isolated disposable prototypes + empirical scoreboard to end spec debates" },
       code: { "zh-TW": "搜尋排序演算法、快取架構、狀態管理、資料管線與前端互動手感選型", en: "Search ranking, caching layers, state management, data pipelines, interactive UX feel" },
       noncode: { "zh-TW": "A/B 評估不同提示詞流程、摘要版型或資料視覺化方案的真實產出品質", en: "Comparing competing prompt workflows, report layouts, or visual storytelling prototypes" },
-      gain: { "zh-TW": "用實跑延遲、準確率與真實樣本取代空想風險，人類只做最終品味拍板。", en: "Settles empirical questions with measured runs so humans focus purely on taste and tradeoffs." },
+      gain: { "zh-TW": "用實測延遲、準確率與真實樣本取代空想風險，人類只做最終取捨。", en: "Settles empirical questions with measured runs so humans focus on taste and tradeoffs." },
       avoid: { "zh-TW": "查文件或讀程式碼就能直接算出的單純事實題。", en: "Questions answerable by reading docs or source code directly." },
       lines: "35L ref"
     },
@@ -1995,10 +2042,10 @@ cd ~/zoo/skills/poteto-skill &amp;&amp; python3 scripts/validate.py
       cat: "submode",
       pack: { "zh-TW": "子模式", en: "SUB-MODE" },
       packCls: "hub",
-      tag: { "zh-TW": "唯讀健檢專案規則檔與過時提示詞（A1–A6 跨模型規則）", en: "Read-only A1–A6 audit for bloated AGENTS.md, CLAUDE.md, skills & harness prompts" },
-      code: { "zh-TW": "瘦身專案規則檔、升格重複 prose 進 lint/CI、揪出破壞 Prompt Cache 的 harness 程式", en: "Pruning repo instruction files, promoting rules to lint/CI, catching cache-breaking loops" },
+      tag: { "zh-TW": "唯讀健檢專案規則檔與過時提示詞（A1–A6 跨模型規則）", en: "Read-only A1-A6 audit for bloated AGENTS.md, CLAUDE.md, skills & harness prompts" },
+      code: { "zh-TW": "瘦身專案規則檔、升格重複文字規則進 lint/CI、揪出破壞 Prompt Cache 的 harness 程式", en: "Pruning repo instruction files, promoting rules to lint/CI, catching cache-breaking loops" },
       noncode: { "zh-TW": "清理長期累積的團隊 SOP 提示詞庫、記憶筆記與互相打架的寫作規則", en: "Cleaning accumulated team prompt libraries, memory notes, and contradictory style rules" },
-      gain: { "zh-TW": "逐筆附 file:line 與處置建議（promote/remove/rewrite/test），永遠唯讀未核准絕不改檔。", en: "Reports exact file:line citations with concrete replacements; never edits without approval." },
+      gain: { "zh-TW": "逐筆附 file:line 與處置建議（promote/remove/rewrite/test），永遠唯讀，未核准絕不改檔。", en: "Reports exact file:line citations with concrete replacements; never edits without approval." },
       avoid: { "zh-TW": "剛起步還沒累積任何規則檔的新專案。", en: "Brand-new repos with no instruction files yet." },
       lines: "58L ref"
     },
@@ -2010,7 +2057,7 @@ cd ~/zoo/skills/poteto-skill &amp;&amp; python3 scripts/validate.py
       tag: { "zh-TW": "依個人學習檔深度解說＋原稿測驗＋SM-2 間隔複習排程", en: "Learner-profiled deep explanations + artifact-grounded quizzes + SM-2 review" },
       code: { "zh-TW": "精讀陌生開源程式碼庫、複雜大型 PR diff、底層協定與系統設計實作", en: "Deeply absorbing unfamiliar repos, large diffs, protocols, and systems internals" },
       noncode: { "zh-TW": "研讀學術論文、長篇 PDF、產業深度報告與專業專書並長期留存記憶", en: "Studying academic papers, long PDFs, technical essays, and domain books for retention" },
-      gain: { "zh-TW": "跳過你已懂的基礎、用熟悉領域類比、防灌水嚴格評分並跨專案累積 ~/.explain-this/。", en: "Skips what you already know, uses tailored analogies, grades strictly against the source, and schedules SM-2 reviews." },
+      gain: { "zh-TW": "跳過你已懂的基礎、用熟悉領域類比、防灌水嚴格評分，並跨專案累積 ~/.explain-this/。", en: "Skips what you already know, uses tailored analogies, grades strictly against the source, and schedules SM-2 reviews." },
       avoid: { "zh-TW": "只想看 3 行懶人包摘要、撰寫新文章或單純做程式碼缺陷審查。", en: "Quick TL;DR summaries, drafting new content, or defect code reviews." },
       lines: "112L · opt-in"
     }
@@ -2019,23 +2066,23 @@ cd ~/zoo/skills/poteto-skill &amp;&amp; python3 scripts/validate.py
   const COMBOS = [
     {
       steps: ["/poteto restate", "/be-delusional"],
-      when: { "zh-TW": "需求又長又亂，且準備進行大重構或徹底瘦身", en: "Messy brief heading into a major refactor or aggressive slimming" },
-      why: { "zh-TW": "先花 30 秒鎖定沒誤解真實目標，再拉高量級避免 AI 往錯方向狂衝。", en: "Lock alignment in 30 seconds before escalating 10x so the agent never sprints in the wrong direction." }
+      when: { "zh-TW": "需求又長又亂，準備大重構或徹底瘦身", en: "Messy brief heading into a major refactor or aggressive slimming" },
+      why: { "zh-TW": "先花 30 秒鎖定真實目標，再拉高量級，避免 AI 往錯方向狂衝。", en: "Lock alignment in 30 seconds before escalating 10x so the agent never sprints in the wrong direction." }
     },
     {
       steps: ["/reframe", "/poteto prototype"],
-      when: { "zh-TW": "陌生領域或關鍵架構選型，前兩名方案難分軒輊", en: "Key architecture or unfamiliar-domain call with 2 strong contenders" },
-      why: { "zh-TW": "先破框拿到內行詞彙與三套結構選項，再用隔離最小原型跑真實數據拍板。", en: "Unlock expert framing and structural moves first, then settle the top contenders with runnable numbers." }
+      when: { "zh-TW": "陌生領域或架構選型，前兩名方案難分軒輊", en: "Architecture or unfamiliar-domain choice between 2 strong options" },
+      why: { "zh-TW": "先破框拿到內行詞彙與三套結構選項，再用隔離最小原型跑真實資料拍板。", en: "Unlock expert framing and structural moves first, then settle the top options with runnable numbers." }
     },
     {
       steps: ["/poteto interview", "/be-delusional"],
-      when: { "zh-TW": "要把團隊重複性的每週人工作業自動化並砍掉冗餘關卡", en: "Automating a recurring team routine while cutting redundant steps" },
-      why: { "zh-TW": "先一次一題把隱性判斷與求助邊界問清楚，再把多餘步驟與耗時壓到極致。", en: "Extract implicit rules and escalation boundaries first, then slash unnecessary steps and runtime." }
+      when: { "zh-TW": "要把團隊重複的每週人工作業自動化，並砍掉冗餘關卡", en: "Automating a recurring team routine while cutting redundant steps" },
+      why: { "zh-TW": "先一次一題把隱性判斷與求助邊界問清楚，再把多餘步驟與耗時壓到極致。", en: "Extract implicit rules and escalation boundaries first, then cut unnecessary steps and runtime." }
     },
     {
       steps: ["/poteto audit", "Lint / Type / CI"],
       when: { "zh-TW": "專案規則檔越寫越長，AI 卻照樣反覆踩同一個雷", en: "Repo rule files keep growing while agents still repeat the same mistake" },
-      why: { "zh-TW": "先唯讀清掉過時防禦冗詞，再依信任槓桿金字塔把硬不變量升格到程式碼與 CI 鎖死。", en: "Prune stale prose first, then promote recurring invariants up the trust pyramid into types, lint, or CI." }
+      why: { "zh-TW": "先唯讀清掉過時防禦冗詞，再依信任槓桿金字塔把硬不變量升格進程式碼與 CI。", en: "Prune stale prose first, then promote recurring invariants up the trust pyramid into types, lint, or CI." }
     }
   ];
 
