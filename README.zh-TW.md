@@ -52,9 +52,11 @@
 * `~/.claude/skills`（Claude Code）
 * `~/.codex/skills`（Codex CLI）
 
+因採用符號連結安裝，請先切到不會隨手刪除的目錄再執行 clone。
+
 ```bash
-git clone https://github.com/aeopress/poteto-skill.git ~/zoo/skills/poteto-skill
-cd ~/zoo/skills/poteto-skill
+git clone https://github.com/aeopress/poteto-skill.git
+cd poteto-skill
 
 # 驗證 frontmatter、相對連結與精簡行數
 python3 scripts/validate.py

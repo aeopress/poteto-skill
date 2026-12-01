@@ -1,6 +1,6 @@
 # poteto-skill
 
-English | [繁體中文 (台灣)](README.zh-TW.md) | [Interactive Playbook (`docs/index.html`)](https://aeopress.github.io/poteto-skill/?lang=en)
+English | [繁體中文 (台灣)](README.zh-TW.md) | [Interactive Playbook (`docs/index.html`)](https://aeopress.github.io/poteto-skill/)
 
 ![poteto-skill: Turn timid asks into verifiable 4-element prompts](assets/readme-hero.png)
 
@@ -25,7 +25,7 @@ Every mode follows three defaults:
 
 ## Skills and modes
 
-Need an interactive weapon picker across code, proposal, and research scenarios? Open the single-file interactive playbook at [docs/index.html](docs/index.html) locally or on [GitHub Pages](https://aeopress.github.io/poteto-skill/?lang=en) (includes a ZH-TW / EN toggle, Before/After switcher, combo playbooks, and one-click template copy).
+Need an interactive weapon picker across code, proposal, and research scenarios? Open the single-file interactive playbook at [docs/index.html](docs/index.html) locally or on [GitHub Pages](https://aeopress.github.io/poteto-skill/) (includes a ZH-TW / EN toggle, Before/After switcher, combo playbooks, and one-click template copy).
 
 ![poteto-skill decision map: pick the sharpest mode for your task](assets/decision-map.png)
 
@@ -52,9 +52,11 @@ Need an interactive weapon picker across code, proposal, and research scenarios?
 * `~/.claude/skills` (Claude Code)
 * `~/.codex/skills` (Codex CLI)
 
+Clone into a directory you plan to keep, since `scripts/install.sh` creates symlinks pointing back to it.
+
 ```bash
-git clone https://github.com/aeopress/poteto-skill.git ~/zoo/skills/poteto-skill
-cd ~/zoo/skills/poteto-skill
+git clone https://github.com/aeopress/poteto-skill.git
+cd poteto-skill
 
 # Validate frontmatter, relative links, and line-count budget
 python3 scripts/validate.py

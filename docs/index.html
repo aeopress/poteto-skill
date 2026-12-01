@@ -1372,9 +1372,9 @@
 
         <div class="axiom-box">
           <h3 data-i18n="inst_title">四平台符號連結安裝</h3>
-          <pre class="install-code" id="install-code"><span class="cm"># 1. Clone &amp; validate</span>
-git clone https://github.com/aeopress/poteto-skill.git ~/zoo/skills/poteto-skill
-cd ~/zoo/skills/poteto-skill &amp;&amp; python3 scripts/validate.py
+          <pre class="install-code" id="install-code"><span class="cm"># 1. Clone into a permanent folder &amp; validate</span>
+git clone https://github.com/aeopress/poteto-skill.git
+cd poteto-skill &amp;&amp; python3 scripts/validate.py
 
 <span class="cm"># 2. Install 4 core skills (Antigravity / .agents / Claude / Codex)</span>
 ./scripts/install.sh
@@ -2086,7 +2086,17 @@ cd ~/zoo/skills/poteto-skill &amp;&amp; python3 scripts/validate.py
     }
   ];
 
-  let lang = (new URLSearchParams(window.location.search).get("lang") === "en" || localStorage.getItem("poteto_lang") === "en") ? "en" : "zh-TW";
+  function detectInitialLang() {
+    const param = (new URLSearchParams(window.location.search).get("lang") || "").toLowerCase();
+    if (param === "en") return "en";
+    if (param === "zh" || param === "zh-tw" || param === "zh-hant") return "zh-TW";
+    const saved = localStorage.getItem("poteto_lang");
+    if (saved === "en" || saved === "zh-TW") return saved;
+    const browserLang = (navigator.language || (navigator.languages && navigator.languages[0]) || "").toLowerCase();
+    return browserLang.startsWith("zh") ? "zh-TW" : "en";
+  }
+
+  let lang = detectInitialLang();
   let activePickerFilter = "all";
   let activeSymptomId = SYMPTOMS[1].id;
   let activeScenarioId = SCENARIOS[0].id;
@@ -2337,7 +2347,7 @@ cd ~/zoo/skills/poteto-skill &amp;&amp; python3 scripts/validate.py
   });
 
   document.getElementById("copy-install-btn").addEventListener("click", (e) => {
-    const cmd = "git clone https://github.com/aeopress/poteto-skill.git ~/zoo/skills/poteto-skill\ncd ~/zoo/skills/poteto-skill && ./scripts/install.sh";
+    const cmd = "git clone https://github.com/aeopress/poteto-skill.git\ncd poteto-skill && ./scripts/install.sh";
     copyText(cmd, e.currentTarget);
   });
 
