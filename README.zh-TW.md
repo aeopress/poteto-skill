@@ -4,7 +4,7 @@
 
 ![poteto-skill：將保守需求升級為可實證的 4 要素 Prompt](assets/readme-hero.png)
 
-這套工具箱整理自 Lauren Tan（`@poteto`）的提示詞與 AI 協作心法，並整合 `DannyMac180/skills` 中的 `be-delusional`、`be-ambitious`（重整為 `sharpen`）與 `move-37`（併入 `reframe`）。適用於 Antigravity、Claude Code、Codex CLI 與 `.agents` 等工具。
+這套工具箱整理自 Lauren Tan（`@poteto`）的提示詞與 AI 協作心法，並整合 `DannyMac180/skills` 的核心設計。適用於 Antigravity、Claude Code、Codex CLI 與 `.agents` 等工具。
 
 ## 設計理念
 
@@ -41,7 +41,7 @@
 
 ### 1. 透過符號連結安裝（推薦）
 
-`scripts/install.sh` 會將 4 個技能（`poteto`、`be-delusional`、`sharpen`、`reframe`）以符號連結同步掛載至四個全域目錄：
+`scripts/install.sh` 預設將 4 個核心技能（`poteto`、`be-delusional`、`sharpen`、`reframe`）以符號連結掛載至四個全域目錄；加上 `--with-explain-this` 可一併安裝選配的 `explain-this`：
 
 * `~/.gemini/config/skills`（Antigravity）
 * `~/.agents/skills`（通用 Agent 標準目錄）
@@ -152,11 +152,11 @@ cp -R skills/poteto skills/be-delusional skills/sharpen skills/reframe ~/.claude
 #### 7. 精簡專案規則檔與過時提示詞（`/poteto audit`）
 
 * **呼叫方式**：`/poteto audit 幫我健檢專案裡的 AGENTS.md、CLAUDE.md 與本地技能檔。`
-* **改寫效果**：先盤點所有指令面並逐檔讀全，標出該升格進 lint 或 CI 的文字規則（`A1`）、缺少範圍與理由的絕對禁令（`A2`）、舊模型防禦冗詞（`A3`）、無條件派發規則（`A4`）、破壞 Prompt Cache 的改寫（`A5`）與規則衝突（`A6`），逐筆附 `file:line` 後停等確認，絕不擅自改檔。
+* **改寫效果**：先盤點專案內所有指令檔與 harness 提示詞，再依 6 條規則（`A1` 至 `A6`）逐檔檢查：應升格進 lint 或 CI 的文字規則、缺範圍與理由的絕對禁令、舊模型防禦冗詞、無條件派發規則、破壞 Prompt Cache 的改寫與規則衝突。報告逐筆附上 `file:line` 後停等確認，不直接改檔。
 
 ### 非程式碼場景（寫作、提案、研究、營運流程）
 
-#### 8. 提案瘦身與邏輯壓力測試（`/be-delusional`）
+#### 8. 縮減提案篇幅與邏輯檢查（`/be-delusional`）
 
 * **原本寫法**：`幫我把這份 Q3 產品提案潤色得更有說服力。`
 * **呼叫方式**：`/be-delusional 幫我把這份 Q3 產品提案潤色得更有說服力。`
@@ -221,4 +221,4 @@ poteto-skill/
 ## 致謝與來源
 
 * Lauren Tan（`@poteto`）的公開推文與提示詞心法。
-* `DannyMac180/skills`（MIT License，Copyright (c) 2026 Dan McAteer）中的 `be-delusional`、`be-ambitious`（改編自 Felix Rieseberg）、`move-37`、`fable-5-2-prompt-audit` 的唯讀盤點審查結構，以及選配收錄的 `explain-this` 學習技能。
+* `DannyMac180/skills`（MIT License，Copyright (c) 2026 Dan McAteer）：參考其 `be-delusional`、`be-ambitious`（改編自 Felix Rieseberg）、`move-37` 與 `fable-5-2-prompt-audit` 的唯讀審查流程，並選配收錄 `explain-this` 學習技能。

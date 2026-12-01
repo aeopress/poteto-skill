@@ -4,7 +4,7 @@ English | [繁體中文 (台灣)](README.zh-TW.md)
 
 ![poteto-skill: Turn timid asks into verifiable 4-element prompts](assets/readme-hero.png)
 
-`poteto-skill` is a cross-platform agent skill suite based on Lauren Tan's (`@poteto`) prompting principles and `DannyMac180/skills` (`be-delusional`, `be-ambitious`, and `move-37`). It works across Antigravity, Claude Code, Codex CLI, and `.agents`-compatible tools.
+`poteto-skill` is a cross-platform agent skill suite based on Lauren Tan's (`@poteto`) prompting principles and `DannyMac180/skills`. It works across Antigravity, Claude Code, Codex CLI, and `.agents`-compatible tools.
 
 ## Why this suite exists
 
@@ -35,13 +35,13 @@ Every mode follows three defaults:
 | `/poteto interview` | Hub sub-mode | Decision rules and taste are still implicit in your head | One question at a time (decisions, ground truth, verification, escalation), 2-3 worked examples, then a 4-element spec; always stops |
 | `/poteto prototype` | Hub sub-mode | Abstract plan debates are spinning without code | 2-3 isolated minimal prototypes with a Pass/Fail empirical scoreboard |
 | `/poteto audit` | Hub sub-mode | `AGENTS.md`, `CLAUDE.md`, `SKILL.md`, or harness prompts feel bloated or stale | Read-only 6-check audit (`A1`-`A6`) with `file:line` findings, `promote`/`remove`/`rewrite`/`test` actions, and clean-surface inventory; always stops |
-| `explain-this` *(optional)* | Opt-in standalone skill | You want to deeply understand a paper, PDF, article, code diff, or repo instead of skimming a summary | Learner-profiled explanation (`~/.explain-this/LEARNER.md`), artifact-grounded comprehension quiz, and SM-2 spaced-repetition cards |
+| `explain-this` *(optional)* | Opt-in standalone skill | You want to study a paper, PDF, article, code diff, or repo instead of reading a summary | Learner-profiled explanation (`~/.explain-this/LEARNER.md`), artifact-grounded comprehension quiz, and SM-2 spaced-repetition cards |
 
 ## Installation
 
 ### 1. Clone and install via symlinks (recommended)
 
-`scripts/install.sh` links all 4 skills (`poteto`, `be-delusional`, `sharpen`, `reframe`) into four global directories:
+`scripts/install.sh` links the 4 core skills (`poteto`, `be-delusional`, `sharpen`, `reframe`) into four global directories by default. Add `--with-explain-this` to also link the optional `explain-this` skill:
 
 * `~/.gemini/config/skills` (Antigravity)
 * `~/.agents/skills` (Shared agent standard)
@@ -149,14 +149,14 @@ Append `--run` (or explicitly say "execute right after rewriting") if you want t
 * **Invoke**: `/poteto prototype Our search ranking team keeps arguing between BM25 + vector hybrid vs. LLM reranker.`
 * **Result**: The skill designs 2-3 isolated minimal prototypes on a fixed evaluation query set with Pass/Fail latency and NDCG metrics, so measured numbers settle the decision instead of review threads.
 
-#### 7. Pruning bloated repo instructions and harness prompts (`/poteto audit`)
+#### 7. Auditing repo instructions and harness prompts (`/poteto audit`)
 
 * **Invoke**: `/poteto audit Review AGENTS.md, CLAUDE.md, and our local skills for stale rules.`
-* **Result**: The skill inventories every instruction surface, flags prose rules that belong in lint or CI (`A1`), scope-less `NEVER` rules (`A2`), stale micromanagement (`A3`), blanket delegation rules (`A4`), cache-breaking mutations (`A5`), and conflicts (`A6`) with `file:line` citations, then stops without editing any file.
+* **Result**: The skill inventories every instruction file and harness prompt, then checks them against six rules (`A1`-`A6`): prose rules that belong in lint or CI, scope-less `NEVER` rules, stale micromanagement, blanket delegation rules, cache-breaking mutations, and conflicts. It reports each finding with a `file:line` citation and stops without editing any file.
 
 ### Non-code scenarios (writing, strategy, research, operations)
 
-#### 8. Cutting proposal bloat and stress-testing logic (`/be-delusional`)
+#### 8. Trimming a proposal and checking its logic (`/be-delusional`)
 
 * **Before**: `Polish this Q3 product proposal so it sounds more convincing.`
 * **Invoke**: `/be-delusional Polish this Q3 product proposal so it sounds more convincing.`
@@ -221,4 +221,4 @@ poteto-skill/
 ## Credits and sources
 
 * Prompting and AI collaboration principles by Lauren Tan (`@poteto`).
-* Structural inspiration and vendored optional skill from `DannyMac180/skills` (MIT License, Copyright (c) 2026 Dan McAteer): `be-delusional`, `be-ambitious` (adapted from Felix Rieseberg), `move-37`, the read-only inventory audit workflow from `fable-5-2-prompt-audit`, and the opt-in `explain-this` learning skill.
+* Upstream skills and audit structure from `DannyMac180/skills` (MIT License, Copyright (c) 2026 Dan McAteer): `be-delusional`, `be-ambitious` (adapted from Felix Rieseberg), `move-37`, the read-only audit flow from `fable-5-2-prompt-audit`, and the optional `explain-this` skill.
