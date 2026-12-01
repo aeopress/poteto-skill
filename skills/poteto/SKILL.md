@@ -60,10 +60,11 @@ first one and suggest the next step in one line.
 Read [references/axioms.md](./references/axioms.md) when auditing prompt quality
 or advising on workflow guardrails. Apply these three rules in every mode:
 
-1. **4-Element Crisp Prompt**: Every rewritten prompt stays tight and hits four
-   hard elements: (a) concrete target, (b) Pass/Fail acceptance criterion,
-   (c) real execution evidence to show (test output, benchmark, screenshot, diff),
-   (d) explicit boundary/invariant.
+1. **4-Element Crisp Prompt (`be empirical`)**: Every rewritten prompt stays
+   tight and hits four hard elements: (a) concrete target, (b) Pass/Fail
+   acceptance criterion, (c) empirical execution evidence (raw before/after
+   metrics, test output with no deleted/skipped assertions, fail-then-pass logs
+   for fixes), (d) explicit boundary/invariant.
 2. **Quick Fixes Considered Harmful**: Never optimize for "smallest/fastest patch"
    when a root fix is warranted—band-aid code gets copied by every future agent.
 3. **Codebase Is Memory**: If the user is correcting the same agent mistake for

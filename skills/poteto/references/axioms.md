@@ -12,9 +12,12 @@ and make sure every rewritten prompt specifies four hard elements:
    or metric).
 2. **Verifiable Pass/Fail bar**: Objective acceptance criteria—never vague wishes
    like "make it cleaner" or "better UX."
-3. **Required evidence**: Real proof the agent must present (passing test output,
-   before/after benchmark numbers, reproduction log, screenshot, or diff stat).
-   "It compiles" does not count as proof.
+3. **Empirical evidence (`be empirical` / `prove empirically`)**: Real proof
+   the agent must present—before/after line counts or benchmark numbers, raw
+   test output with test integrity intact (never deleting, skipping, or
+   weakening assertions to force a pass), red-to-green fail-then-pass logs for
+   bug/invariant work, screenshots, or exact source citations for prose. "It
+   compiles" or verbal claims do not count as proof.
 4. **Explicit boundary / invariant**: What must not be touched or broken (e.g.,
    "read-only first", "zero behavior regressions", "preserve public API").
 

@@ -35,6 +35,9 @@ breed copy-pasted band-aids. Push the target by an order of magnitude on the
   or rigor—never bolt on unrelated features.
 - **Extreme target + ironclad invariant**: Without a hard guardrail, extreme
   targets invite vandalism; with one, they force algorithmic or structural wins.
+- **Empirical proof, zero reward hacking (`be empirical`)**: Forbid deleting,
+  skipping, or weakening existing tests/assertions to manufacture a pass. Demand
+  raw before/after numbers, test counts, and execution output—never verbal claims.
 - **Reject band-aid framing**: Replace "smallest/fastest patch" thinking with
   root-cause elimination or structural simplification.
 - **Concrete and falsifiable**: Ban vague fluff ("world-class", "much better").
@@ -51,27 +54,31 @@ Before rewriting, answer four items concisely:
    state the exact target:
    - **10x-100x leap** — Push a measurable metric (latency, throughput, memory,
      build/CI time, cost, bundle size, token usage) past what tuning can reach.
-   - **Radical subtraction** — Delete 50%+ of code, config, dependencies, or
-     steps while preserving every required behavior.
+   - **Radical subtraction** — Delete 50%+ of code, config, dependencies, steps,
+     or (for prose/proposals/decks) words and slides while preserving every
+     required behavior, core claim, and data point.
    - **Total systematization** — Turn an entire bug history or surface (every
      past bug in git log, every endpoint, every flag) into permanent property
      tests, types, or automated checks.
    - **Exhaustive proof or counterexample** — Extract implicit invariants and
-     formally prove them, fuzz them, or surface concrete counterexamples.
+     formally prove them, fuzz them, or surface concrete counterexamples (for
+     docs/strategy: expose the sharpest logical holes or objections, each cited
+     to exact source lines/paragraphs).
 3. **The hard invariant**: What must stay strictly true so the agent cannot
-   cheat by dropping edge cases or breaking callers?
-4. **The proof bar & honest floor**: What objective measurement, test suite,
-   diff stat, or counterexample search proves success? State the **honest
-   floor**: if the 10x-100x goal hits a real physical or algorithmic ceiling,
-   what evidence proves that true ceiling so the agent stops honestly instead of
-   faking it?
+   cheat by dropping edge cases, breaking callers, or deleting/weakening tests?
+4. **The proof bar & honest floor (`prove empirically`)**: What objective
+   measurement, before/after diff stat, raw test output (with unchanged or
+   higher test count), or red-to-green reproduction (fail first, then pass)
+   proves success? State the **honest floor**: if the 10x-100x goal hits a real
+   physical or algorithmic ceiling, what evidence proves that true ceiling so
+   the agent stops honestly instead of faking it?
 
 ## Rewrite & Stop
 
 Write the upgraded prompt in a single fenced block hitting all 4 hard elements
-(concrete target + baseline, verifiable Pass/Fail bar, required real execution
-evidence, hard invariant + honest-floor requirement). Keep it punchy and in the
-user's voice.
+(concrete target + baseline, verifiable Pass/Fail bar, explicit `be empirical`
+/ `prove empirically` raw-evidence requirement, hard invariant + honest-floor
+requirement). Keep it punchy and in the user's voice.
 
 **Stop after the rewrite** and offer in one line to run it. Only execute
 immediately if the user explicitly passed `--run` or asked to run right away.

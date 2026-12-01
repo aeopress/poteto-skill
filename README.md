@@ -7,7 +7,7 @@
 * **混合架構**：1 個主入口 `/poteto` 負責路由 6 套武器與自動判讀，另拆出 3 個最高頻快捷技能 `/be-delusional`、`/sharpen`、`/reframe`，全域只佔 4 個技能格位。
 * **越強的模型指令越短**：精簡英文撰寫 `SKILL.md` 本文並附中英雙語觸發詞；分析與改寫結果跟隨使用者輸入語言（中文輸入採用台灣繁體中文，保留精準英文術語）。
 * **預設先停頓再動手**：所有改寫與規劃模式產出結果後皆停下來等待確認；僅在使用者明確附加 `--run` 或「直接執行」時才立即開工，且 `restate` 與 `interview` 永遠先確認不跳過。
-* **內建三項共用原則**：每份改寫後的 prompt 皆對齊「4 要素極短 Prompt」（明確目標、可檢驗 Pass/Fail 標準、實跑證據、約束邊界）、拒絕創可貼式小修小補（Quick fixes considered harmful），並提醒將重複糾正的規則固化進型別、Lint、CI 或架構（Codebase is memory）。
+* **內建三項共用原則**：每份改寫後的 prompt 皆對齊「4 要素極短 Prompt」（明確目標、可檢驗 Pass/Fail 標準、`be empirical` 實跑證據與測試完整性防作弊、約束邊界）、拒絕創可貼式小修小補（Quick fixes considered harmful），並提醒將重複糾正的規則固化進型別、Lint、CI 或架構（Codebase is memory）。
 
 ## 技能與模式一覽
 
@@ -25,6 +25,7 @@
 
 ```text
 /be-delusional 目前 CI 測試要跑 12 分鐘，幫我加速一下。
+/be-delusional 把這份提案字數砍掉一半但核心結論與資料零遺漏，並找出 5 個最致命邏輯漏洞標出原稿出處。
 /sharpen 查出結帳頁面為什麼上週突然變慢。
 /reframe 我不懂遊戲配樂，但想要有張力又不吵的背景音樂。
 /reframe 報表查詢要 8 秒，幫我加一層 Redis 快取。
