@@ -1,6 +1,6 @@
 # poteto-skill
 
-English | [繁體中文 (台灣)](README.zh-TW.md)
+English | [繁體中文 (台灣)](README.zh-TW.md) | [Interactive Playbook (`docs/index.html`)](https://aeopress.github.io/poteto-skill/?lang=en)
 
 ![poteto-skill: Turn timid asks into verifiable 4-element prompts](assets/readme-hero.png)
 
@@ -24,6 +24,8 @@ Every mode follows three defaults:
    * **Codebase is memory**: follow the trust-leverage pyramid (`Architecture & strong types > Static analysis / Lint / CI / formal checks > Prompt / Skill prose > Human line-by-line review`). After correcting the same agent mistake twice, move the rule into code, types, lint, or CI.
 
 ## Skills and modes
+
+Need a quick visual picker across code, proposal, and research scenarios? Open the single-file interactive guide at [docs/index.html](docs/index.html) locally or on [GitHub Pages](https://aeopress.github.io/poteto-skill/?lang=en) (includes a ZH-TW / EN toggle, Before/After switcher, combo playbooks, and one-click template copy).
 
 | Command / Mode | Packaging | When to use | Core output |
 | --- | --- | --- | --- |
@@ -193,6 +195,8 @@ poteto-skill/
 ├── assets/
 │   ├── readme-hero.png
 │   └── social-preview.png
+├── docs/
+│   └── index.html          # single-file bilingual interactive weapon picker
 ├── scripts/
 │   ├── install.sh
 │   └── validate.py

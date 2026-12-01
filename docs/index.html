@@ -1,0 +1,2301 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>poteto-skill — 互動技能武器指南 / Interactive Playbook</title>
+<meta name="description" content="Interactive prompt-craft weapon picker and bilingual playbook for poteto-skill (4 core skills, 7 modes + optional explain-this)." />
+<style>
+  :root {
+    --cream: #F4EFE1;
+    --cream-deep: #E8E0CC;
+    --paper: #FBF8F0;
+    --ink: #141413;
+    --ink-soft: #3B3831;
+    --ink-muted: #6A6457;
+    --vermilion: #D94420;
+    --vermilion-dark: #B53415;
+    --ochre: #E6AD38;
+    --ochre-soft: #F3D998;
+    --sage: #2E6B4E;
+    --sans: "Avenir Next", "Helvetica Neue", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, sans-serif;
+    --mono: "JetBrainsMono NF", "JetBrains Mono", "SF Mono", "Menlo", "Consolas", monospace;
+    --radius: 0px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+    background-image: radial-gradient(rgba(20, 20, 19, 0.06) 1px, transparent 1px);
+    background-size: 18px 18px;
+    overflow-x: hidden;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    color: inherit;
+  }
+
+  code, pre {
+    font-family: var(--mono);
+  }
+
+  .wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* STICKY TOP NAV */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--cream);
+    border-bottom: 3px solid var(--ink);
+  }
+
+  .topbar-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--mono);
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: -0.02em;
+  }
+
+  .brand-tag {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 4px 9px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .brand-sq {
+    width: 10px;
+    height: 10px;
+    background: var(--vermilion);
+    display: inline-block;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+
+  .nav-links a {
+    padding: 4px 2px;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .nav-links a:hover {
+    border-bottom-color: var(--vermilion);
+    color: var(--vermilion);
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .lang-switch {
+    display: inline-flex;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+
+  .lang-btn {
+    border: none;
+    background: transparent;
+    padding: 5px 11px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .lang-btn.active {
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  .repo-btn {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    background: var(--vermilion);
+    color: var(--paper);
+    border: 2px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+  }
+
+  .repo-btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+
+  /* HERO */
+  .hero {
+    border-bottom: 3px solid var(--ink);
+    background: var(--cream);
+    padding: 44px 0 42px;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 36px;
+    align-items: center;
+  }
+
+  .hero-grid > * {
+    min-width: 0;
+  }
+
+  .kicker {
+    display: inline-block;
+    background: var(--vermilion);
+    color: var(--paper);
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 11px;
+    border: 2px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+    margin-bottom: 18px;
+  }
+
+  .hero h1 {
+    font-size: clamp(28px, 4.1vw, 54px);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 .hl {
+    box-shadow: inset 0 -10px 0 var(--ochre);
+  }
+
+  .hero-lead {
+    font-size: 18px;
+    color: var(--ink-soft);
+    max-width: 560px;
+    margin-bottom: 24px;
+    line-height: 1.65;
+  }
+
+  .hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .stat-chip {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 11px;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+
+  .stat-chip.dark {
+    background: var(--ink);
+    color: var(--cream);
+    box-shadow: 3px 3px 0 var(--vermilion);
+  }
+
+  /* HERO SVG FLOW CARD */
+  .flow-card {
+    background: var(--ochre);
+    border: 3px solid var(--ink);
+    box-shadow: 8px 8px 0 var(--ink);
+    padding: 20px;
+    position: relative;
+  }
+
+  .flow-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .flow-badge {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 3px 8px;
+  }
+
+  .flow-svg-wrap {
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    padding: 12px;
+  }
+
+  .flow-svg-wrap svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* SECTION SHELL */
+  section.block {
+    padding: 56px 0;
+    border-bottom: 3px solid var(--ink);
+  }
+
+  section.block.alt {
+    background: var(--paper);
+  }
+
+  section.block.dark-band {
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+
+  .sec-num {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--vermilion);
+    margin-bottom: 6px;
+  }
+
+  .sec-title {
+    font-size: clamp(26px, 3.2vw, 36px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+  }
+
+  .sec-desc {
+    max-width: 520px;
+    font-size: 15px;
+    color: var(--ink-soft);
+  }
+
+  .dark-band .sec-desc {
+    color: #CFC8B8;
+  }
+
+  /* FILTER PILLS */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+
+  .filter-btn {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 7px 14px;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+    transition: transform 0.1s ease, background 0.15s ease, color 0.15s ease;
+  }
+
+  .filter-btn:hover {
+    transform: translate(-1px, -1px);
+  }
+
+  .filter-btn.active {
+    background: var(--ink);
+    color: var(--cream);
+    box-shadow: 3px 3px 0 var(--vermilion);
+  }
+
+  /* INTERACTIVE PICKER */
+  .picker-layout {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 28px;
+    align-items: start;
+  }
+
+  .symptom-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .symptom-btn {
+    text-align: left;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+    padding: 14px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: transform 0.1s ease, background 0.15s ease, box-shadow 0.1s ease;
+  }
+
+  .symptom-btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--ink);
+    background: #FFFDF7;
+  }
+
+  .symptom-btn.active {
+    background: var(--ochre-soft);
+    border-color: var(--ink);
+    box-shadow: 5px 5px 0 var(--vermilion);
+  }
+
+  .symptom-btn.hidden {
+    display: none;
+  }
+
+  .symptom-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+  }
+
+  .symptom-cmd {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 2px 7px;
+    font-size: 11px;
+  }
+
+  .symptom-btn.active .symptom-cmd {
+    background: var(--vermilion);
+    color: var(--paper);
+  }
+
+  .symptom-q {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+
+  .symptom-sub {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.45;
+  }
+
+  /* RESULT CONSOLE */
+  .console {
+    position: sticky;
+    top: 78px;
+    background: var(--ink);
+    color: var(--cream);
+    border: 3px solid var(--ink);
+    box-shadow: 8px 8px 0 var(--vermilion);
+    padding: 24px;
+  }
+
+  .console-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .c-badge {
+    background: var(--vermilion);
+    color: var(--paper);
+    padding: 3px 9px;
+  }
+
+  .c-gate {
+    color: var(--ochre);
+  }
+
+  .console-cmd-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-bottom: 14px;
+    border-bottom: 1.5px solid rgba(244, 239, 225, 0.22);
+    margin-bottom: 16px;
+  }
+
+  .console-cmd {
+    font-family: var(--mono);
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--paper);
+    letter-spacing: -0.02em;
+  }
+
+  .console-mode-name {
+    font-size: 14px;
+    color: var(--ochre);
+    font-weight: 700;
+  }
+
+  .console-section {
+    margin-bottom: 15px;
+  }
+
+  .console-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ochre);
+    margin-bottom: 5px;
+  }
+
+  .console-text {
+    font-size: 14.5px;
+    color: #EAE4D6;
+    line-height: 1.55;
+  }
+
+  .prompt-box {
+    background: #1F1E1C;
+    border: 1.5px solid rgba(244, 239, 225, 0.28);
+    padding: 12px 14px;
+    margin-top: 6px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--paper);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .console-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+
+  .copy-btn {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 800;
+    padding: 8px 14px;
+    background: var(--ochre);
+    color: var(--ink);
+    border: 2px solid var(--paper);
+    transition: background 0.15s ease;
+  }
+
+  .copy-btn:hover {
+    background: var(--ochre-soft);
+  }
+
+  .copy-btn.copied {
+    background: var(--sage);
+    color: var(--paper);
+  }
+
+  .console-pitfall {
+    border-top: 1.5px solid rgba(244, 239, 225, 0.2);
+    padding-top: 13px;
+    margin-top: 16px;
+    font-size: 13px;
+    color: #D2CBB9;
+  }
+
+  .console-pitfall strong {
+    color: #FF8C6B;
+  }
+
+  /* BEFORE / AFTER SWITCHER */
+  .scenario-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 24px;
+  }
+
+  .scenario-tab {
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 8px 14px;
+    background: var(--cream);
+    border: 2px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .scenario-tab.active {
+    background: var(--ink);
+    color: var(--cream);
+    box-shadow: 3px 3px 0 var(--vermilion);
+  }
+
+  .tab-tag {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    padding: 1px 6px;
+    background: var(--ochre);
+    color: var(--ink);
+  }
+
+  .scenario-tab.active .tab-tag {
+    background: var(--vermilion);
+    color: var(--paper);
+  }
+
+  .ba-grid {
+    display: grid;
+    grid-template-columns: 0.9fr auto 1.15fr;
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  .ba-card {
+    border: 3px solid var(--ink);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .ba-card.before {
+    background: var(--cream);
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+
+  .ba-card.after {
+    background: var(--ink);
+    color: var(--cream);
+    box-shadow: 7px 7px 0 var(--vermilion);
+  }
+
+  .ba-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .ba-pill-before {
+    background: var(--paper);
+    border: 1.5px solid var(--ink);
+    padding: 2px 8px;
+  }
+
+  .ba-pill-after {
+    background: var(--vermilion);
+    color: var(--paper);
+    padding: 3px 9px;
+  }
+
+  .ba-quote-before {
+    font-family: var(--mono);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.5;
+    text-decoration: line-through;
+    text-decoration-color: var(--vermilion);
+    text-decoration-thickness: 2px;
+  }
+
+  .ba-why-fail {
+    font-size: 14px;
+    color: var(--ink-soft);
+    background: var(--paper);
+    border-left: 4px solid var(--vermilion);
+    padding: 10px 12px;
+  }
+
+  .ba-arrow-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .ba-arrow-chip {
+    background: var(--vermilion);
+    color: var(--paper);
+    border: 2.5px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 8px 12px;
+    white-space: nowrap;
+  }
+
+  .ba-after-prompt {
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.65;
+    background: #1F1E1C;
+    border: 1.5px solid rgba(244, 239, 225, 0.25);
+    padding: 14px;
+    color: var(--paper);
+    white-space: pre-wrap;
+  }
+
+  .ba-payoff {
+    font-size: 14px;
+    color: var(--ochre-soft);
+    border-top: 1.5px solid rgba(244, 239, 225, 0.2);
+    padding-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  /* ARSENAL GRID */
+  .arsenal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .weapon-card {
+    background: var(--paper);
+    border: 2.5px solid var(--ink);
+    box-shadow: 5px 5px 0 var(--ink);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .weapon-card.hidden {
+    display: none;
+  }
+
+  .weapon-card.optin {
+    background: #F7F2E4;
+    border-style: dashed;
+  }
+
+  .w-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .w-cmd {
+    font-family: var(--mono);
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .w-pack {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    background: var(--ink);
+    color: var(--cream);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .w-pack.hub {
+    background: var(--ochre);
+    color: var(--ink);
+  }
+
+  .w-pack.opt {
+    background: var(--vermilion);
+    color: var(--paper);
+  }
+
+  .w-tagline {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .w-block-title {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--vermilion);
+    margin-bottom: 3px;
+  }
+
+  .w-text {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  .w-foot {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1.5px solid var(--cream-deep);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--ink-muted);
+  }
+
+  .mini-copy {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 9px;
+    background: var(--cream);
+    border: 1.5px solid var(--ink);
+  }
+
+  .mini-copy:hover {
+    background: var(--ochre);
+  }
+
+  /* COMBOS & AXIOMS */
+  .combo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 42px;
+  }
+
+  .combo-card {
+    background: #1E1D1B;
+    border: 2px solid #4A463E;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .combo-chain {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 13.5px;
+    font-weight: 800;
+  }
+
+  .combo-step {
+    background: var(--cream);
+    color: var(--ink);
+    padding: 4px 10px;
+  }
+
+  .combo-step.accent {
+    background: var(--vermilion);
+    color: var(--paper);
+  }
+
+  .combo-arrow {
+    color: var(--ochre);
+    font-size: 16px;
+  }
+
+  .combo-when {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--paper);
+  }
+
+  .combo-why {
+    font-size: 13.5px;
+    color: #CFC8B8;
+  }
+
+  /* PYRAMID + INSTALL */
+  .axioms-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .axiom-box {
+    background: #1E1D1B;
+    border: 2px solid #4A463E;
+    padding: 22px;
+  }
+
+  .axiom-box h3 {
+    font-size: 18px;
+    color: var(--ochre);
+    margin-bottom: 14px;
+  }
+
+  .pyramid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .tier {
+    padding: 10px 14px;
+    font-size: 13.5px;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border: 1.5px solid var(--ink);
+  }
+
+  .tier.t1 { background: var(--vermilion); color: var(--paper); }
+  .tier.t2 { background: var(--ochre); color: var(--ink); margin: 0 14px; }
+  .tier.t3 { background: var(--cream); color: var(--ink); margin: 0 28px; }
+  .tier.t4 { background: #3A3730; color: #D8D1C1; margin: 0 42px; }
+
+  .tier span.rank {
+    font-family: var(--mono);
+    font-size: 11px;
+    opacity: 0.9;
+    white-space: nowrap;
+  }
+
+  .install-code {
+    background: #0F0F0E;
+    border: 1.5px solid #4A463E;
+    padding: 14px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: var(--cream);
+    overflow-x: auto;
+    margin-bottom: 12px;
+  }
+
+  .install-code .cm {
+    color: #8E8779;
+  }
+
+  footer {
+    background: var(--cream);
+    padding: 26px 0;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 980px) {
+    .hero-grid,
+    .picker-layout,
+    .axioms-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .console {
+      position: static;
+    }
+
+    .ba-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ba-arrow-col {
+      flex-direction: row;
+    }
+
+    .arsenal-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .wrap,
+    .topbar-inner {
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    .nav-links {
+      display: none;
+    }
+
+    .symptom-grid,
+    .arsenal-grid,
+    .combo-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tier.t2, .tier.t3, .tier.t4 {
+      margin: 0;
+    }
+
+    .flow-card {
+      padding: 14px;
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+
+    .hero {
+      padding: 24px 0 30px;
+    }
+
+    section.block {
+      padding: 38px 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="#top" class="brand">
+      <span class="brand-sq"></span>
+      <span>poteto-skill</span>
+      <span class="brand-tag">4 SKILLS · 7 MODES</span>
+    </a>
+    <nav class="nav-links" aria-label="Section navigation">
+      <a href="#picker" data-i18n="nav_picker">互動選刀器</a>
+      <a href="#scenarios" data-i18n="nav_scenarios">實戰對照</a>
+      <a href="#arsenal" data-i18n="nav_arsenal">完整圖鑑</a>
+      <a href="#combos" data-i18n="nav_combos">組合技與安裝</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button class="lang-btn active" id="btn-zh" type="button">繁中</button>
+        <button class="lang-btn" id="btn-en" type="button">EN</button>
+      </div>
+      <a class="repo-btn" href="https://github.com/aeopress/poteto-skill" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="kicker" data-i18n="hero_kicker">STOP QUICK FIXES. PROVE EMPIRICALLY.</div>
+        <h1 data-i18n-html="hero_title">10 秒選對武器，<br /><span class="hl">把保守需求變實證指令</span></h1>
+        <p class="hero-lead" data-i18n="hero_lead">
+          整理自 Lauren Tan（@poteto）提示詞心法與 Move 37 破框架構。涵蓋工程開發與提案研究，先判斷你此刻卡在哪，再決定該出哪一把刀，原話已夠明確就直接裸跑。
+        </p>
+        <div class="hero-stats">
+          <span class="stat-chip dark" data-i18n="stat_1">4 核心技能 · 7 模式</span>
+          <span class="stat-chip" data-i18n="stat_2">單檔 69–97 行（上限 130）</span>
+          <span class="stat-chip" data-i18n="stat_3">預設停等確認 · --run 才直跑</span>
+          <span class="stat-chip" data-i18n="stat_4">+ 選配 explain-this</span>
+        </div>
+      </div>
+
+      <!-- INLINE SVG PIPELINE DIAGRAM -->
+      <div class="flow-card">
+        <div class="flow-header">
+          <span class="flow-badge" data-i18n="flow_badge">DECISION FLOW</span>
+          <span data-i18n="flow_sub">ANTIGRAVITY · CLAUDE · CODEX · .AGENTS</span>
+        </div>
+        <div class="flow-svg-wrap">
+          <svg viewBox="0 0 520 278" role="img" aria-label="poteto-skill decision workflow">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#141413" />
+              </marker>
+              <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#D94420" />
+              </marker>
+            </defs>
+
+            <!-- Step 1: Raw Ask -->
+            <rect x="14" y="16" width="144" height="54" fill="#F4EFE1" stroke="#141413" stroke-width="2.5" />
+            <text x="86" y="39" text-anchor="middle" font-size="11" font-weight="800" fill="#6A6457" font-family="monospace">01 INPUT</text>
+            <text id="svg-raw" x="86" y="57" text-anchor="middle" font-size="13.5" font-weight="800" fill="#141413">你的原始需求</text>
+
+            <!-- Arrow to Gate -->
+            <line x1="158" y1="43" x2="196" y2="43" stroke="#141413" stroke-width="2.5" marker-end="url(#arr)" />
+
+            <!-- Step 2: Fast Exit Gate -->
+            <rect x="200" y="12" width="150" height="62" fill="#F3D998" stroke="#141413" stroke-width="2.5" />
+            <text x="275" y="34" text-anchor="middle" font-size="10.5" font-weight="800" fill="#141413" font-family="monospace">FAST EXIT CHECK</text>
+            <text id="svg-gate1" x="275" y="51" text-anchor="middle" font-size="12.5" font-weight="800" fill="#141413">已具體、有邊界、</text>
+            <text id="svg-gate2" x="275" y="66" text-anchor="middle" font-size="12.5" font-weight="800" fill="#141413">且可驗證？</text>
+
+            <!-- YES -> Run As-Is -->
+            <line x1="350" y1="43" x2="394" y2="43" stroke="#2E6B4E" stroke-width="2.5" marker-end="url(#arr)" />
+            <text id="svg-yes" x="372" y="34" text-anchor="middle" font-size="10.5" font-weight="800" fill="#2E6B4E" font-family="monospace">YES</text>
+            <rect x="398" y="16" width="108" height="54" fill="#2E6B4E" stroke="#141413" stroke-width="2.5" />
+            <text id="svg-run1" x="452" y="40" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FBF8F0">直接裸跑</text>
+            <text id="svg-run2" x="452" y="57" text-anchor="middle" font-size="10.5" font-weight="700" fill="#F3D998" font-family="monospace">START LEAN</text>
+
+            <!-- NO -> Down to 7 Modes -->
+            <line x1="275" y1="74" x2="275" y2="108" stroke="#D94420" stroke-width="2.5" marker-end="url(#arr-red)" />
+            <text id="svg-no" x="296" y="96" text-anchor="start" font-size="10.5" font-weight="800" fill="#D94420" font-family="monospace">NO · PICK 1 MODE</text>
+
+            <!-- Step 3: 7 Modes Box -->
+            <rect x="14" y="112" width="492" height="68" fill="#141413" stroke="#141413" stroke-width="2.5" />
+            <text id="svg-m-title" x="260" y="132" text-anchor="middle" font-size="11" font-weight="800" fill="#E6AD38" font-family="monospace">02 ROUTE BY BOTTLENECK (/poteto OR SHORTCUT)</text>
+            <text x="260" y="153" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FBF8F0" font-family="monospace">/be-delusional · /sharpen · /reframe</text>
+            <text x="260" y="171" text-anchor="middle" font-size="11.5" font-weight="700" fill="#D8D3C7" font-family="monospace">restate · interview · prototype · audit</text>
+
+            <!-- Down to Output -->
+            <line x1="260" y1="180" x2="260" y2="208" stroke="#141413" stroke-width="2.5" marker-end="url(#arr)" />
+
+            <!-- Step 4: Stop Gate + Empirical Output -->
+            <rect x="14" y="212" width="234" height="54" fill="#D94420" stroke="#141413" stroke-width="2.5" />
+            <text x="131" y="233" text-anchor="middle" font-size="10.5" font-weight="800" fill="#F3D998" font-family="monospace">03 STOP GATE</text>
+            <text id="svg-stop" x="131" y="253" text-anchor="middle" font-size="13" font-weight="800" fill="#FBF8F0">停等審查（--run 才續跑）</text>
+
+            <line x1="248" y1="239" x2="278" y2="239" stroke="#141413" stroke-width="2.5" marker-end="url(#arr)" />
+
+            <rect x="282" y="212" width="224" height="54" fill="#F4EFE1" stroke="#141413" stroke-width="2.5" />
+            <text x="394" y="233" text-anchor="middle" font-size="10.5" font-weight="800" fill="#D94420" font-family="monospace">04 BE EMPIRICAL</text>
+            <text id="svg-proof" x="394" y="253" text-anchor="middle" font-size="11.5" font-weight="800" fill="#141413">原始數據 · 零刪測 · 誠實下限</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: INTERACTIVE WEAPON PICKER -->
+  <section id="picker" class="block alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-num" data-i18n="s1_num">01 / INTERACTIVE WEAPON PICKER</div>
+          <h2 class="sec-title" data-i18n="s1_title">你現在卡在哪裡？點一下直接配刀</h2>
+        </div>
+        <p class="sec-desc" data-i18n="s1_desc">
+          依當下處境篩選並點擊左側卡片，右側立即給出對應指令、獲益、避坑邊界與可直接複製的起手模板。
+        </p>
+      </div>
+
+      <div class="filter-bar" id="picker-filters" role="tablist">
+        <button class="filter-btn active" data-filter="all" type="button" data-i18n="f_all">全部情境 (10)</button>
+        <button class="filter-btn" data-filter="code" type="button" data-i18n="f_code">工程開發</button>
+        <button class="filter-btn" data-filter="noncode" type="button" data-i18n="f_noncode">提案・研究・營運</button>
+        <button class="filter-btn" data-filter="meta" type="button" data-i18n="f_meta">對齊・維護・學習</button>
+      </div>
+
+      <div class="picker-layout">
+        <div class="symptom-grid" id="symptom-grid"></div>
+
+        <aside class="console" id="picker-console" aria-live="polite">
+          <div class="console-meta">
+            <span class="c-badge" id="c-pack">CORE SHORTCUT</span>
+            <span class="c-gate" id="c-gate">STOP GATE · --run OPT-IN</span>
+          </div>
+          <div class="console-cmd-row">
+            <div class="console-cmd" id="c-cmd">/be-delusional</div>
+            <div class="console-mode-name" id="c-name">同軸量級躍升</div>
+          </div>
+
+          <div class="console-section">
+            <div class="console-label" data-i18n="c_lbl_why">為什麼出這把刀</div>
+            <p class="console-text" id="c-why"></p>
+          </div>
+
+          <div class="console-section">
+            <div class="console-label" data-i18n="c_lbl_gain">跟直接問 AI 相比的實質獲益</div>
+            <p class="console-text" id="c-gain"></p>
+          </div>
+
+          <div class="console-section">
+            <div class="console-label" data-i18n="c_lbl_tpl">起手指令模板（可直接改字套用）</div>
+            <div class="prompt-box" id="c-tpl"></div>
+            <div class="console-actions">
+              <button class="copy-btn" id="c-copy-btn" type="button" data-i18n="btn_copy_tpl">複製起手模板</button>
+            </div>
+          </div>
+
+          <div class="console-pitfall">
+            <strong data-i18n="c_lbl_avoid">避坑邊界：</strong><span id="c-avoid"></span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: BEFORE / AFTER REAL SCENARIOS -->
+  <section id="scenarios" class="block">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-num" data-i18n="s2_num">02 / BEFORE &amp; AFTER TRANSFORMATIONS</div>
+          <h2 class="sec-title" data-i18n="s2_title">實際改寫前後對照（程式碼＋非程式碼）</h2>
+        </div>
+        <p class="sec-desc" data-i18n="s2_desc">
+          切換不同日常場景，直接看保守需求如何被升級成帶硬約束與實證門檻的高張力提示詞。
+        </p>
+      </div>
+
+      <div class="scenario-tabs" id="scenario-tabs"></div>
+
+      <div class="ba-grid" id="ba-stage">
+        <div class="ba-card before">
+          <div>
+            <div class="ba-label-row">
+              <span class="ba-pill-before" data-i18n="ba_before">BEFORE · 原本問法</span>
+              <span id="ba-domain">CODE</span>
+            </div>
+          </div>
+          <div class="ba-quote-before" id="ba-before-quote"></div>
+          <div class="ba-why-fail" id="ba-why-fail"></div>
+        </div>
+
+        <div class="ba-arrow-col">
+          <div class="ba-arrow-chip" id="ba-skill-chip">↓ /be-delusional</div>
+        </div>
+
+        <div class="ba-card after">
+          <div class="ba-label-row">
+            <span class="ba-pill-after" data-i18n="ba_after">AFTER · 4 要素改寫</span>
+            <span style="color:#E6AD38;" id="ba-gate-note">STOP GATE</span>
+          </div>
+          <div class="ba-after-prompt" id="ba-after-prompt"></div>
+          <div class="ba-payoff">
+            <span id="ba-payoff-text"></span>
+            <button class="copy-btn" id="ba-copy-btn" type="button" data-i18n="btn_copy_prompt">複製改寫範例</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: FULL ARSENAL -->
+  <section id="arsenal" class="block alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-num" data-i18n="s3_num">03 / FULL SKILL ARSENAL</div>
+          <h2 class="sec-title" data-i18n="s3_title">全部 4 核心技能（7 模式）+ 選配學習武器</h2>
+        </div>
+        <p class="sec-desc" data-i18n="s3_desc">
+          每張卡涵蓋工程與非工程適用任務、核心獲益與不適用邊界，方便快速查閱與比對。
+        </p>
+      </div>
+
+      <div class="filter-bar" id="arsenal-filters">
+        <button class="filter-btn active" data-af="all" type="button" data-i18n="af_all">全部 (9)</button>
+        <button class="filter-btn" data-af="shortcut" type="button" data-i18n="af_shortcut">主入口與獨立快捷 (4)</button>
+        <button class="filter-btn" data-af="submode" type="button" data-i18n="af_submode">/poteto 子模式 (4)</button>
+        <button class="filter-btn" data-af="optin" type="button" data-i18n="af_optin">選配附帶技能 (1)</button>
+      </div>
+
+      <div class="arsenal-grid" id="arsenal-grid"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: COMBOS, TRUST PYRAMID & INSTALL -->
+  <section id="combos" class="block dark-band">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-num" data-i18n="s4_num">04 / COMBO PLAYBOOKS &amp; GUARDRAILS</div>
+          <h2 class="sec-title" data-i18n="s4_title">高頻雙步組合技、信任槓桿與一鍵安裝</h2>
+        </div>
+        <p class="sec-desc" data-i18n="s4_desc">
+          多數複雜問題只靠兩招串接就能徹底解開；同一個錯誤糾正兩次，就往金字塔上層固化。
+        </p>
+      </div>
+
+      <div class="combo-grid" id="combo-grid"></div>
+
+      <div class="axioms-grid">
+        <div class="axiom-box">
+          <h3 data-i18n="pyr_title">程式碼庫即記憶：信任槓桿倒金字塔</h3>
+          <div class="pyramid">
+            <div class="tier t1">
+              <span data-i18n="pyr_1">1. 架構與強型別（讓錯誤狀態根本無法表達）</span>
+              <span class="rank">MAX LEVERAGE</span>
+            </div>
+            <div class="tier t2">
+              <span data-i18n="pyr_2">2. 靜態分析 / Lint / CI / 屬性測試與形式驗證</span>
+              <span class="rank">AUTOMATED</span>
+            </div>
+            <div class="tier t3">
+              <span data-i18n="pyr_3">3. Prompt / SKILL.md / AGENTS.md 文字規則</span>
+              <span class="rank">PROSE</span>
+            </div>
+            <div class="tier t4">
+              <span data-i18n="pyr_4">4. 人工逐行 Review（保留給品味與最終取捨）</span>
+              <span class="rank">LOWEST</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="axiom-box">
+          <h3 data-i18n="inst_title">四平台符號連結安裝</h3>
+          <pre class="install-code" id="install-code"><span class="cm"># 1. Clone &amp; validate</span>
+git clone https://github.com/aeopress/poteto-skill.git ~/zoo/skills/poteto-skill
+cd ~/zoo/skills/poteto-skill &amp;&amp; python3 scripts/validate.py
+
+<span class="cm"># 2. Install 4 core skills (Antigravity / .agents / Claude / Codex)</span>
+./scripts/install.sh
+
+<span class="cm"># 3. Optional: include companion explain-this skill</span>
+./scripts/install.sh --with-explain-this</pre>
+          <button class="copy-btn" id="copy-install-btn" type="button" data-i18n="btn_copy_install">複製安裝指令</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span data-i18n="foot_left">poteto-skill · Distilled from Lauren Tan (@poteto) &amp; DannyMac180/skills</span>
+    <span data-i18n="foot_right">Single-file zero-dependency playbook · Works offline &amp; on GitHub Pages</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  "use strict";
+
+  const UI = {
+    "zh-TW": {
+      nav_picker: "互動選刀器",
+      nav_scenarios: "實戰對照",
+      nav_arsenal: "完整圖鑑",
+      nav_combos: "組合技與安裝",
+      hero_kicker: "STOP QUICK FIXES. PROVE EMPIRICALLY.",
+      hero_title: '10 秒選對武器，<br /><span class="hl">把保守需求變實證指令</span>',
+      hero_lead: "整理自 Lauren Tan（@poteto）提示詞心法與 Move 37 破框架構。涵蓋工程開發與提案研究，先判斷你此刻卡在哪，再決定該出哪一把刀，原話已夠明確就直接裸跑。",
+      stat_1: "4 核心技能 · 7 模式",
+      stat_2: "單檔 69–97 行（上限 130）",
+      stat_3: "預設停等確認 · --run 才直跑",
+      stat_4: "+ 選配 explain-this",
+      flow_badge: "決策流程",
+      flow_sub: "ANTIGRAVITY · CLAUDE · CODEX · .AGENTS",
+      svg_raw: "你的原始需求",
+      svg_gate1: "已具體、有邊界、",
+      svg_gate2: "且可驗證？",
+      svg_yes: "YES",
+      svg_run1: "直接裸跑",
+      svg_run2: "START LEAN",
+      svg_no: "NO · 挑 1 種模式",
+      svg_m_title: "02 依卡關瓶頸分流（/poteto 或獨立快捷）",
+      svg_stop: "停等審查（--run 才續跑）",
+      svg_proof: "原始數據 · 零刪測 · 誠實下限",
+      s1_num: "01 / INTERACTIVE WEAPON PICKER",
+      s1_title: "你現在卡在哪裡？點一下直接配刀",
+      s1_desc: "依當下處境篩選並點擊左側卡片，右側立即給出對應指令、獲益、避坑邊界與可直接複製的起手模板。",
+      f_all: "全部情境 (10)",
+      f_code: "工程開發",
+      f_noncode: "提案・研究・營運",
+      f_meta: "對齊・維護・學習",
+      c_lbl_why: "為什麼出這把刀",
+      c_lbl_gain: "跟直接問 AI 相比的實質獲益",
+      c_lbl_tpl: "起手指令模板（可直接改字套用）",
+      c_lbl_avoid: "避坑邊界：",
+      btn_copy_tpl: "複製起手模板",
+      btn_copy_prompt: "複製改寫範例",
+      btn_copy_install: "複製安裝指令",
+      btn_copied: "已複製！",
+      btn_copy_cmd: "複製指令",
+      s2_num: "02 / BEFORE & AFTER TRANSFORMATIONS",
+      s2_title: "實際改寫前後對照（程式碼＋非程式碼）",
+      s2_desc: "切換不同日常場景，直接看保守需求如何被升級成帶硬約束與實證門檻的高張力提示詞。",
+      ba_before: "BEFORE · 原本問法",
+      ba_after: "AFTER · 4 要素改寫",
+      s3_num: "03 / FULL SKILL ARSENAL",
+      s3_title: "全部 4 核心技能（7 模式）+ 選配學習武器",
+      s3_desc: "每張卡涵蓋工程與非工程適用任務、核心獲益與不適用邊界，方便快速查閱與比對。",
+      af_all: "全部 (9)",
+      af_shortcut: "主入口與獨立快捷 (4)",
+      af_submode: "/poteto 子模式 (4)",
+      af_optin: "選配附帶技能 (1)",
+      w_code: "工程場景",
+      w_noncode: "非工程場景",
+      w_gain: "實質獲益",
+      w_avoid: "避坑邊界",
+      s4_num: "04 / COMBO PLAYBOOKS & GUARDRAILS",
+      s4_title: "高頻雙步組合技、信任槓桿與一鍵安裝",
+      s4_desc: "多數複雜問題只靠兩招串接就能徹底解開；同一個錯誤糾正兩次，就往金字塔上層固化。",
+      pyr_title: "程式碼庫即記憶：信任槓桿倒金字塔",
+      pyr_1: "1. 架構與強型別（讓錯誤狀態根本無法表達）",
+      pyr_2: "2. 靜態分析 / Lint / CI / 屬性測試與形式驗證",
+      pyr_3: "3. Prompt / SKILL.md / AGENTS.md 文字規則",
+      pyr_4: "4. 人工逐行 Review（保留給品味與最終取捨）",
+      inst_title: "四平台符號連結安裝",
+      foot_left: "poteto-skill · 整理自 Lauren Tan (@poteto) 與 DannyMac180/skills",
+      foot_right: "單檔零相依互動指南 · 支援離線開啟與 GitHub Pages"
+    },
+    en: {
+      nav_picker: "Weapon Picker",
+      nav_scenarios: "Before / After",
+      nav_arsenal: "Full Arsenal",
+      nav_combos: "Combos & Install",
+      hero_kicker: "STOP QUICK FIXES. PROVE EMPIRICALLY.",
+      hero_title: 'Pick the right weapon in 10s.<br /><span class="hl">Turn timid asks into empirical prompts.</span>',
+      hero_lead: "Distilled from Lauren Tan's (@poteto) prompting craft and Move 37 structural reframing. Covers engineering, proposals, and research—start from your bottleneck, or run lean when your ask is already sharp.",
+      stat_1: "4 Core Skills · 7 Modes",
+      stat_2: "69–97 Lines / Skill (≤130 Cap)",
+      stat_3: "Stop Gate Default · --run Opt-In",
+      stat_4: "+ Opt-In explain-this",
+      flow_badge: "DECISION FLOW",
+      flow_sub: "ANTIGRAVITY · CLAUDE · CODEX · .AGENTS",
+      svg_raw: "Your Raw Ask",
+      svg_gate1: "Concrete, bounded,",
+      svg_gate2: "and verifiable?",
+      svg_yes: "YES",
+      svg_run1: "Run As-Is",
+      svg_run2: "START LEAN",
+      svg_no: "NO · PICK 1 MODE",
+      svg_m_title: "02 ROUTE BY BOTTLENECK (/poteto OR SHORTCUT)",
+      svg_stop: "Stop & Review (--run opt-in)",
+      svg_proof: "Raw Logs · 0 Skips · Honest Floor",
+      s1_num: "01 / INTERACTIVE WEAPON PICKER",
+      s1_title: "Where are you stuck right now? Click to pick.",
+      s1_desc: "Filter by domain and click any situation on the left. The console gives you the exact command, payoff, boundaries, and a ready-to-copy starter prompt.",
+      f_all: "All Situations (10)",
+      f_code: "Engineering",
+      f_noncode: "Proposals · Research · Ops",
+      f_meta: "Align · Audit · Study",
+      c_lbl_why: "Why this weapon fits",
+      c_lbl_gain: "Payoff vs. asking AI directly",
+      c_lbl_tpl: "Ready-to-copy starter template",
+      c_lbl_avoid: "Do not use when: ",
+      btn_copy_tpl: "Copy starter template",
+      btn_copy_prompt: "Copy rewritten example",
+      btn_copy_install: "Copy install commands",
+      btn_copied: "Copied!",
+      btn_copy_cmd: "Copy cmd",
+      s2_num: "02 / BEFORE & AFTER TRANSFORMATIONS",
+      s2_title: "Real Before / After rewrites (Code + Non-Code)",
+      s2_desc: "Switch scenarios to see how timid, generic requests turn into crisp 4-element prompts with hard invariants and empirical checks.",
+      ba_before: "BEFORE · TIMID ASK",
+      ba_after: "AFTER · 4-ELEMENT REWRITE",
+      s3_num: "03 / FULL SKILL ARSENAL",
+      s3_title: "All 4 core skills (7 modes) + optional study skill",
+      s3_desc: "Each card maps engineering and non-code scenarios, tangible gains, and boundaries so you never grab the wrong tool.",
+      af_all: "All (9)",
+      af_shortcut: "Hub & Shortcuts (4)",
+      af_submode: "/poteto Sub-Modes (4)",
+      af_optin: "Opt-In Companion (1)",
+      w_code: "Code & Engineering",
+      w_noncode: "Non-Code Scenarios",
+      w_gain: "Key Payoff",
+      w_avoid: "Boundary",
+      s4_num: "04 / COMBO PLAYBOOKS & GUARDRAILS",
+      s4_title: "Two-step combos, trust pyramid & installation",
+      s4_desc: "Most tough problems yield to a clean two-step sequence. Once you correct the same agent mistake twice, promote the rule up the pyramid.",
+      pyr_title: "Codebase Is Memory: Trust Leverage Pyramid",
+      pyr_1: "1. Architecture & strong types (make invalid states unrepresentable)",
+      pyr_2: "2. Static analysis / Lint / CI / property tests & formal checks",
+      pyr_3: "3. Prompt / SKILL.md / AGENTS.md prose rules",
+      pyr_4: "4. Human line-by-line review (reserve for taste & final calls)",
+      inst_title: "4-Platform Symlink Install",
+      foot_left: "poteto-skill · Distilled from Lauren Tan (@poteto) & DannyMac180/skills",
+      foot_right: "Single-file zero-dependency playbook · Offline & GitHub Pages ready"
+    }
+  };
+
+  const SYMPTOMS = [
+    {
+      id: "fast-exit",
+      tags: ["code", "noncode", "meta"],
+      cmd: "直接裸跑",
+      cmdEn: "Run as-is",
+      pack: { "zh-TW": "FAST EXIT · 先裸跑", en: "FAST EXIT · START LEAN" },
+      gate: { "zh-TW": "不需召喚技能", en: "NO REWRITE NEEDED" },
+      name: { "zh-TW": "Start with nothing（直接執行）", en: "Start with nothing (Run as-is)" },
+      q: { "zh-TW": "原話已具體、範圍清楚且附驗證指令", en: "My ask is already concrete, bounded, and verifiable" },
+      sub: { "zh-TW": "例如改單一檔案某行常數並跑指定單元測試", en: "e.g., edit one constant in one file and run a specific test" },
+      why: {
+        "zh-TW": "@poteto 強調先從零開始裸跑。當任務已具備明確目標、邊界與驗收指令時，硬套改寫技能只會平白增加延遲與文字噪音；即使呼叫 /poteto 也會一句話直接放行。",
+        en: "@poteto advises starting lean. When your prompt already states exact target, boundary, and test command, rewriting only adds latency—calling /poteto triggers its 1-line fast exit."
+      },
+      gain: {
+        "zh-TW": "省下整輪改寫往復與 token，保留技能的火力給真正模糊、保守或高風險的任務。",
+        en: "Saves an entire round-trip and keeps the toolkit reserved for timid, vague, or high-stakes work."
+      },
+      tpl: {
+        "zh-TW": "把 src/auth/jwt.ts 第 42 行的預設過期時間從 15m 改成 30m，不動其他檔案，並執行 npm test -- auth/jwt.test.ts 貼出原始通過輸出。",
+        en: "Change the default expiry on line 42 of src/auth/jwt.ts from 15m to 30m without touching other files, then run npm test -- auth/jwt.test.ts and paste raw output."
+      },
+      avoid: {
+        "zh-TW": "如果你其實隱約覺得方向沒想透、效能差一個量級，或同類 Bug 已經修第三次，就別再裸跑打補丁。",
+        en: "Do not just patch blindly if the same bug keeps recurring, performance is off by 10x, or the spec is still fuzzy."
+      }
+    },
+    {
+      id: "delusional-code",
+      tags: ["code"],
+      cmd: "/be-delusional",
+      cmdEn: "/be-delusional",
+      pack: { "zh-TW": "獨立快捷技能", en: "STANDALONE SHORTCUT" },
+      gate: { "zh-TW": "預設停等 · 可加 --run", en: "STOP GATE · --run OPT-IN" },
+      name: { "zh-TW": "同軸量級躍升（工程版）", en: "Order-of-Magnitude Escalation (Code)" },
+      q: { "zh-TW": "怕 AI 只做小修小補（效能慢、舊程式肥、老 Bug 復發）", en: "AI keeps giving timid band-aid patches on slow or bloated code" },
+      sub: { "zh-TW": "CI 跑 12 分鐘、1800 行舊模組、修完又爆的並發競態", en: "12-min CI suite, 1800-line legacy service, recurring race bugs" },
+      why: {
+        "zh-TW": "溫和問法只換來抽 helper 或微調快取。這個技能在同軸線把目標推高 10x 到 100x、刪掉 50% 以上程式碼或把 git log 歷史 Bug 轉成屬性測試，並綁定硬性不變量。",
+        en: "Modest asks yield minor tweaks. This pushes 10x-100x on the same axis—radical subtraction, algorithmic leaps, or sweeping git log into property tests—locked to an unbreakable invariant."
+      },
+      gain: {
+        "zh-TW": "逼出結構級重寫與根本解，同時用 be empirical 禁刪或放寬測試、要求 red-to-green 與前後原始指標，杜絕偷工減料。",
+        en: "Forces real structural wins while blocking reward hacking (zero deleted/skipped assertions, raw before/after metrics, red-to-green logs, and honest-floor proof)."
+      },
+      tpl: {
+        "zh-TW": "/be-delusional 我們後端有個約 1800 行的舊 webhook 服務，結構凌亂又常漏掉重試，幫我整理一下讓它比較好維護。",
+        en: "/be-delusional Our 1,800-line legacy webhook service is messy and keeps dropping retries; clean it up so it is easier to maintain."
+      },
+      avoid: {
+        "zh-TW": "緊急線上單行止血、或根本沒有測試基準可驗證的純主觀改動。",
+        en: "Emergency conservative 1-line hotfixes where minimal blast radius is genuinely required."
+      }
+    },
+    {
+      id: "delusional-doc",
+      tags: ["noncode"],
+      cmd: "/be-delusional",
+      cmdEn: "/be-delusional",
+      pack: { "zh-TW": "獨立快捷技能", en: "STANDALONE SHORTCUT" },
+      gate: { "zh-TW": "預設停等 · 可加 --run", en: "STOP GATE · --run OPT-IN" },
+      name: { "zh-TW": "提案簡報瘦身與漏洞攻防", en: "Proposal Slimming & Adversarial Audit" },
+      q: { "zh-TW": "提案簡報太冗長、合約或策略書想抓出致命邏輯破綻", en: "My deck/proposal feels bloated, or I want ruthless logic stress-testing" },
+      sub: { "zh-TW": "Pitch Deck、Q3 立項書、合約審查、SOP 關卡瘦身", en: "Pitch decks, Q3 proposals, contract review, SOP streamlining" },
+      why: {
+        "zh-TW": "直接請 AI 潤稿只會換形容詞。/be-delusional 套用激進刪減與反例檢查，強制篇幅砍半且結論數據零遺漏，再逐段抓出決策者最可能當場擊穿的 5 到 10 個邏輯漏洞。",
+        en: "Asking AI to 'polish' only swaps adjectives. Radical subtraction cuts length by 50%+ with zero dropped claims/data, while counterexample search exposes concrete executive objections cited to exact paragraphs."
+      },
+      gain: {
+        "zh-TW": "把口頭稱讚變成逐頁原句舉證的硬派壓測，在上台或簽約前先修掉真正會翻車的盲點。",
+        en: "Turns vague praise into paragraph-cited adversarial review before executives, investors, or legal reviewers ever see the draft."
+      },
+      tpl: {
+        "zh-TW": "/be-delusional 幫我把這份 Q3 產品提案簡報潤色得更有說服力，準備明天向高層報告。",
+        en: "/be-delusional Polish this Q3 product proposal deck so it sounds more convincing for tomorrow's executive review."
+      },
+      avoid: {
+        "zh-TW": "抒情文學、需委婉顧及情緒的道歉信或公關安撫稿。",
+        en: "Lyrical creative writing or delicate diplomatic/apology notes with no objective pass bar."
+      }
+    },
+    {
+      id: "sharpen",
+      tags: ["code", "noncode"],
+      cmd: "/sharpen",
+      cmdEn: "/sharpen",
+      pack: { "zh-TW": "獨立快捷技能", en: "STANDALONE SHORTCUT" },
+      gate: { "zh-TW": "預設停等 · 可加 --run", en: "STOP GATE · --run OPT-IN" },
+      name: { "zh-TW": "專家級深化（變深不變大）", en: "Expert Depth (Deeper, Not Bigger)" },
+      q: { "zh-TW": "怕 AI 只給網路二手摘要，想要領域專家級深度分析", en: "AI gives shallow blog summaries; I need primary-source expert rigor" },
+      sub: { "zh-TW": "政策研究、論文判讀、財報拆解、線上慢查詢根因調查", en: "Policy analysis, RCT papers, filings, SRE latency root-cause" },
+      why: {
+        "zh-TW": "鎖住原任務範圍不加無關交付物，先點出專業領域，再要求從最原始的一手資料（原表、法規、HAR trace、論文方法節）出發，用具名方法與外部覆核標準驗證。",
+        en: "Locks scope while raising rigor: names the exact discipline, demands raw primary sources (datasets, statutory filings, HAR traces, paper methods), applies named tools, and defines an external Pass/Fail check."
+      },
+      gain: {
+        "zh-TW": "跳過二手雜訊並維持該領域自然語氣（不亂套工程術語），產出可直接交給資深專家或研究團隊複算檢驗。",
+        en: "Cuts out secondhand noise and keeps natural domain idiom so senior practitioners can verify and reproduce every claim."
+      },
+      tpl: {
+        "zh-TW": "/sharpen 幫我整理最近三年台灣高齡化對長照人力與社區照護模式的影響，寫一份給政策研究團隊看的分析。",
+        en: "/sharpen Analyze how the last 3 years of demographic aging affected long-term care staffing and community care models for our policy team."
+      },
+      avoid: {
+        "zh-TW": "只是想花 2 分鐘看懂大意或要一段簡短 TL;DR 摘要。",
+        en: "Quick 2-minute overviews or casual TL;DR summaries."
+      }
+    },
+    {
+      id: "reframe-a",
+      tags: ["noncode", "code"],
+      cmd: "/reframe",
+      cmdEn: "/reframe",
+      pack: { "zh-TW": "獨立快捷 · Track A", en: "STANDALONE · TRACK A" },
+      gate: { "zh-TW": "預設停等 · 可加 --run", en: "STOP GATE · --run OPT-IN" },
+      name: { "zh-TW": "詞窮破框（補 8–12 個專家術語）", en: "Vocabulary Unlock (8–12 Specialist Terms)" },
+      q: { "zh-TW": "跨進陌生領域詞窮，有感覺卻講不出內行術語", en: "I lack domain vocabulary and can only describe a fuzzy feel" },
+      sub: { "zh-TW": "遊戲配樂、排版視覺、供應鏈排程、風控與設計語言", en: "Game audio, typography, supply-chain scheduling, risk modeling" },
+      why: {
+        "zh-TW": "你只能 Prompt 出你能命名的東西。Track A 先盤點目標與鄰近學科的 8 到 12 個精準機制術語並附白話解釋，再用最關鍵的 3 到 5 個重寫你的需求。",
+        en: "You can only prompt what you can name. Track A surfaces 8-12 specialist mechanisms with plain definitions, then rewrites your ask using the sharpest 3-5 terms."
+      },
+      gain: {
+        "zh-TW": "一次消除外行描述造成的溝通誤差，同時把學到的內行詞彙變成你自己的長期認知資產。",
+        en: "Eliminates vague guesswork on the first try while compounding your own domain vocabulary."
+      },
+      tpl: {
+        "zh-TW": "/reframe 我不懂音樂，但想幫懸疑遊戲做有張力、能隨玩家血量變化又不吵的背景配樂。",
+        en: "/reframe I know nothing about music, but I want tense game background audio that reacts to player health without feeling noisy."
+      },
+      avoid: {
+        "zh-TW": "領域術語與實作規格都已經很精準的既有任務。",
+        en: "Settled tasks where exact domain terms and specs are already known."
+      }
+    },
+    {
+      id: "reframe-b",
+      tags: ["code", "noncode"],
+      cmd: "/reframe",
+      cmdEn: "/reframe",
+      pack: { "zh-TW": "獨立快捷 · Track B", en: "STANDALONE · TRACK B" },
+      gate: { "zh-TW": "預設停等 · 選案後動手", en: "STOP GATE · PICK A MOVE" },
+      name: { "zh-TW": "Move 37 結構破框（換架構思考）", en: "Move 37 Structural Reframing" },
+      q: { "zh-TW": "我已經先想到一個解法，但怕過度設計或被第一直覺框死", en: "I proposed a concrete solution, but fear over-engineering or tunnel vision" },
+      sub: { "zh-TW": "想加 Redis 快取、建 Kafka 微服務、做 40 欄位權限後台", en: "Adding Redis, building a Kafka microservice, 40-flag admin UI" },
+      why: {
+        "zh-TW": "Track B 先把你提的實作拆回真正問題、掀出 2 到 3 個隱藏假設，再並列比較 Direct、Upstream Elimination 與具體可落地的 Move 37，各附 1 個低成本驗證實驗。",
+        en: "Track B separates outcome from implementation, surfaces hidden assumptions, and compares Direct vs. Upstream Elimination vs. a grounded Move 37—each with a cheap first test."
+      },
+      gain: {
+        "zh-TW": "常直接砍掉好幾週根本不該寫的基礎設施；如果簡單直球方案最划算，也會誠實直說絕不硬推花俏方案。",
+        en: "Often saves weeks of unnecessary infrastructure; stays brutally honest when the Direct or Elimination move beats novelty."
+      },
+      tpl: {
+        "zh-TW": "/reframe 我們 5 人團隊每天花 10 分鐘把 GitHub PR 貼到 Slack 週報，幫我寫一個微服務加 Kafka 和管理後台自動化。",
+        en: "/reframe Our 5-person team spends 10 minutes daily pasting GitHub PR links to Slack; build a microservice with Kafka and an admin panel."
+      },
+      avoid: {
+        "zh-TW": "單純語法排版、或架構早已拍板只需執行細節。",
+        en: "Routine formatting or architectures already locked by team decision."
+      }
+    },
+    {
+      id: "restate",
+      tags: ["code", "noncode", "meta"],
+      cmd: "/poteto restate",
+      cmdEn: "/poteto restate",
+      pack: { "zh-TW": "主入口子模式", en: "HUB SUB-MODE" },
+      gate: { "zh-TW": "永遠停等 · 忽略 --run", en: "ALWAYS STOPS · IGNORES --run" },
+      name: { "zh-TW": "動手前白話複述對齊", en: "Plain-Language Alignment" },
+      q: { "zh-TW": "背景又長又雜（語音稿、會議紀錄、高風險改動），怕 AI 理解歪掉", en: "Long messy brain dump or high-stakes change—fear AI will misread it" },
+      sub: { "zh-TW": "資料遷移、跨部門需求單、多步驟權限調整", en: "DB migrations, messy transcripts, multi-step permission changes" },
+      why: {
+        "zh-TW": "強制按住 AI 禁止寫程式或動檔案，先用零術語白話重述你的真實目標、要解的問題與完成邊界，並標出 1 到 3 個真正關鍵的盲點等你確認。",
+        en: "Stops the agent from touching files until it restates your real goal, underlying problem, boundaries, and 1-3 genuine ambiguities in plain language."
+      },
+      gain: {
+        "zh-TW": "花 30 秒抓出認知落差，避免 AI 埋頭改完 15 個檔案才發現根本解錯題。",
+        en: "Catches fatal misunderstandings in one turn before the agent rewrites 15 files in the wrong direction."
+      },
+      tpl: {
+        "zh-TW": "/poteto restate 以下是我剛口述整理的一段背景與需求，先別動手，用白話複述並指出模糊點：[貼上長段文字]",
+        en: "/poteto restate Here is a rough transcript of what we need. Do not execute yet—restate the goal and flag ambiguities: [paste notes]"
+      },
+      avoid: {
+        "zh-TW": "一句話就能講清楚的單純小修改。",
+        en: "Short, crystal-clear one-line tasks."
+      }
+    },
+    {
+      id: "interview",
+      tags: ["noncode", "code", "meta"],
+      cmd: "/poteto interview",
+      cmdEn: "/poteto interview",
+      pack: { "zh-TW": "主入口子模式", en: "HUB SUB-MODE" },
+      gate: { "zh-TW": "永遠停等 · 忽略 --run", en: "ALWAYS STOPS · IGNORES --run" },
+      name: { "zh-TW": "一次一題反向採訪", en: "One-Question-at-a-Time Discovery" },
+      q: { "zh-TW": "判斷標準都在我腦中，想把每週手動流程自動化", en: "My judgment rules are still implicit; I want to automate a recurring workflow" },
+      sub: { "zh-TW": "發版週報、客訴分流、報帳檢核、個人 Agent 工作流", en: "Friday release digest, ticket triage, expense checks, custom agent flows" },
+      why: {
+        "zh-TW": "先查完既有檔案避免問蠢問題，再一次只問 1 題釐清決策規則、一手資料源、品質判準與求助邊界，最後用 2 到 3 個真實邊界例子校準品味後才出規格。",
+        en: "Checks existing context first, asks ONE sharp question at a time across decisions, ground truth, verification, and escalation, validates with 2-3 edge examples, then writes a 4-element spec."
+      },
+      gain: {
+        "zh-TW": "不再被 AI 一次丟 15 題轟炸，也不用怕自動化上線後在邊界情境自作主張出包。",
+        en: "Replaces 15-question interrogation and silent guesswork with calibrated edge-case boundaries before any automation code is written."
+      },
+      tpl: {
+        "zh-TW": "/poteto interview 幫我把每週五整理發版週報與通知客戶的人工流程自動化，先採訪我釐清判斷規則。",
+        en: "/poteto interview Help me automate how I compile our Friday release digest and customer updates—interview me first."
+      },
+      avoid: {
+        "zh-TW": "已經寫好完整規格與驗收測試的明確開發工單。",
+        en: "Tasks that already have a complete spec and acceptance suite."
+      }
+    },
+    {
+      id: "prototype",
+      tags: ["code"],
+      cmd: "/poteto prototype",
+      cmdEn: "/poteto prototype",
+      pack: { "zh-TW": "主入口子模式", en: "HUB SUB-MODE" },
+      gate: { "zh-TW": "預設停等 · 可加 --run", en: "STOP GATE · --run OPT-IN" },
+      name: { "zh-TW": "原型即規劃（用實跑數據拍板）", en: "Prototyping Is Planning, With Code" },
+      q: { "zh-TW": "團隊或 AI 對幾個技術方案在紙上爭論不休、空轉假設", en: "We are spinning on abstract design debates with zero runnable code" },
+      sub: { "zh-TW": "搜尋排序選型、前端互動手感、快取與資料管線比較", en: "BM25 vs. reranker, UI interaction feel, caching/pipeline tradeoffs" },
+      why: {
+        "zh-TW": "把無止盡的文件辯論轉成 2 到 3 個隔離、可拋棄的最小原型，綁定同一份測試集與 Pass / Fail 實證記分板，直接用實跑延遲、準確率與樣本做決定。",
+        en: "Replaces speculative spec critique with 2-3 isolated disposable prototypes benchmarked on the same evaluation set and Pass/Fail scoreboard."
+      },
+      gain: {
+        "zh-TW": "1 小時拿到真實數字終結 3 天會議爭論，人類只需要看實跑結果做最終品味取捨。",
+        en: "Turns 3 days of hypothetical debate into 1 hour of measured numbers so humans only make the final taste call."
+      },
+      tpl: {
+        "zh-TW": "/poteto prototype 我們一直在爭論搜尋排序該用 BM25 混向量還是 LLM reranker，幫我設計隔離原型和評測記分板。",
+        en: "/poteto prototype Our team keeps debating BM25 + vector hybrid vs. LLM reranker—design isolated prototypes and an empirical scoreboard."
+      },
+      avoid: {
+        "zh-TW": "讀程式碼或查文件就能直接算清楚的單純事實問題。",
+        en: "Questions that can be settled directly by reading existing code or docs."
+      }
+    },
+    {
+      id: "audit-study",
+      tags: ["meta"],
+      cmd: "/poteto audit / explain-this",
+      cmdEn: "/poteto audit / explain-this",
+      pack: { "zh-TW": "維護與選配學習", en: "AUDIT & OPT-IN STUDY" },
+      gate: { "zh-TW": "audit 永遠唯讀停等", en: "AUDIT ALWAYS READ-ONLY" },
+      name: { "zh-TW": "規則檔瘦身健檢 / 深度閱讀內化", en: "Instruction Pruning / Deep Artifact Study" },
+      q: { "zh-TW": "規則檔越寫越肥想健檢，或想真正讀懂論文與陌生程式碼庫", en: "Prune bloated AGENTS.md / skills, or genuinely absorb a paper/codebase" },
+      sub: { "zh-TW": "/poteto audit（6 條唯讀健檢）或選配 explain-this（個人學習檔 + SM-2 複習）", en: "/poteto audit (read-only A1–A6) or opt-in explain-this (learner profile + SM-2)" },
+      why: {
+        "zh-TW": "規則肥大用 /poteto audit 逐筆抓出 file:line、把該進 lint/CI 的規則往上提且絕不自動改檔；想讀懂硬核論文或專案則用選配 explain-this，依 ~/.explain-this/LEARNER.md 解說並出原稿測驗。",
+        en: "Use /poteto audit for read-only A1–A6 pruning with file:line citations. Use opt-in explain-this for profile-shaped explanations, artifact-grounded quizzes, and SM-2 spaced repetition."
+      },
+      gain: {
+        "zh-TW": "前者清掉稀釋模型注意力的過時提示詞與快取殺手；後者杜絕看完摘要轉頭就忘的假性理解。",
+        en: "Audit removes stale rules and cache-breakers; explain-this turns passive skimming into retained understanding."
+      },
+      tpl: {
+        "zh-TW": "/poteto audit 幫我唯讀健檢這個專案裡的 AGENTS.md、CLAUDE.md 與本地 SKILL.md。\n\n# 或啟用選配學習技能後：\n帶我讀懂這篇論文，並出題考我：[貼上路徑或連結]",
+        en: "/poteto audit Run a read-only audit on AGENTS.md, CLAUDE.md, and local skills in this repo.\n\n# Or with opt-in explain-this:\nexplain this paper and quiz me: [path or link]"
+      },
+      avoid: {
+        "zh-TW": "audit 絕不自動套用修改；explain-this 不適用於只想看 3 行 TL;DR 懶人包。",
+        en: "audit never edits without per-item sign-off; explain-this is not for quick TL;DR skimming."
+      }
+    }
+  ];
+
+  const SCENARIOS = [
+    {
+      id: "legacy-code",
+      tag: { "zh-TW": "工程", en: "CODE" },
+      title: { "zh-TW": "舊模組瘦身重構", en: "Legacy Module Slimming" },
+      skill: "/be-delusional",
+      gate: { "zh-TW": "預設停頓 · 附實證", en: "STOP GATE · EMPIRICAL" },
+      before: {
+        "zh-TW": "「我們後端有個約 1800 行的舊 webhook 服務，跑起來很亂又常漏掉重試，幫我整理一下讓它比較好維護。」",
+        en: '"Our 1,800-line legacy webhook service is messy and keeps dropping retries; clean it up so it is easier to maintain."'
+      },
+      whyFail: {
+        "zh-TW": "溫和上限：AI 只會拆幾個 helper、改命名、外包一層 try/catch，1800 行照舊，重啟掉單的結構漏洞完全沒消失。",
+        en: "Tame ceiling: AI extracts a few helpers and wraps a try/catch; the 1,800 lines and restart-drop bug class remain untouched."
+      },
+      after: {
+        "zh-TW": "- 先量測 1800 行基線、既有測試與 git log 歷史重試 bug，以單一持久化狀態機取代散落分支，刪除至少 60% 有效程式碼壓到 <= 700 行，不新增無關功能。\n- 把歷史 bug 與崩潰重啟、timeout、5xx、429、重複投遞、亂序全部轉為自動化屬性與故障注入測試，漏重試為 0。\n- 硬不變量：既有路由、簽章、狀態碼與冪等語意 100% 等價；嚴禁刪除、跳過或放寬既有測試，也禁止靠壓行湊數。\n- 務必 be empirical / prove empirically：貼出前後 LOC 與 git diff --stat、測試數只增不減的原始輸出、red-to-green 紀錄；撞上不可刪減的外部協議上限時逐檔舉證停在誠實下限。",
+        en: "- Measure baseline LOC, test count, and git log retry bugs first; collapse scattered handlers into one durable state machine, cutting 60%+ non-comment lines to <= 700 LOC with zero unrelated features.\n- Turn every historical retry bug plus crash, timeout, 5xx, 429, duplicate, and out-of-order delivery into property/fault-injection tests with 0 dropped retries.\n- Hard invariant: 100% identical routes, signatures, status codes, and idempotency; zero deleted, skipped, or weakened tests and no formatting tricks.\n- Be empirical / prove empirically: attach before/after LOC, git diff --stat, raw test output (count >= baseline), and red-to-green logs; if protocol rules cap deletion, prove the honest floor per file."
+      },
+      payoff: {
+        "zh-TW": "實測盲測效果：解除 50% 機械錨定、零客套廢話、防作弊護欄完整。",
+        en: "Verified in blind A/B test: bold, concise 4-bullet prompt with full anti-reward-hacking proof bar."
+      }
+    },
+    {
+      id: "proposal-deck",
+      tag: { "zh-TW": "非工程", en: "NON-CODE" },
+      title: { "zh-TW": "提案簡報砍半＋漏洞攻防", en: "Proposal Cut + Logic Stress-Test" },
+      skill: "/be-delusional",
+      gate: { "zh-TW": "激進刪減＋反例", en: "SUBTRACTION + PROOF" },
+      before: {
+        "zh-TW": "「幫我把這份 28 頁的 Q3 產品提案潤色得更有說服力，準備向管理層報告。」",
+        en: '"Polish this 28-slide Q3 product proposal so it sounds more convincing for leadership."'
+      },
+      whyFail: {
+        "zh-TW": "溫和上限：AI 只會換幾個高級詞彙、把語氣寫得更澎湃，28 頁依然臃腫，邏輯斷層原封不動帶進會議室。",
+        en: "Tame ceiling: AI swaps adjectives for buzzwords; all 28 bloated slides and every weak assumption walk straight into the exec room."
+      },
+      after: {
+        "zh-TW": "- 將這份 28 頁 Q3 提案砍掉至少 50% 頁數與字數（壓到 12 頁以內），刪盡鋪陳廢話與重複背景，但不準新增原稿以外的假設功能。\n- 抽出整份提案中決策者最可能當場擊穿的 5 到 7 個致命邏輯漏洞、分母陷阱或資源缺口，逐條附上原稿頁碼與原文引句。\n- 硬不變量：原本的核心決策請求、全部實測 KPI 數字、預算口徑與時程承諾零遺漏。\n- 務必 prove empirically：附上刪減前後頁數與字數統計、每項保留數據對應原稿頁碼的核對清單，以及每個邏輯漏洞的具體反證；若某頁法遵資訊無法壓縮，明列理由停在誠實下限。",
+        en: "- Cut this 28-slide Q3 proposal by 50%+ in both slides and words (<= 12 slides), stripping filler while adding zero unrequested initiatives.\n- Expose the 5-7 sharpest logical flaws, denominator traps, or resourcing gaps an executive would challenge live, citing exact slide numbers and quotes.\n- Hard invariant: zero dropped core decisions, verified KPIs, budget figures, or timeline commitments.\n- Prove empirically: include before/after slide/word counts, a retention map tying every kept metric to its original slide, and concrete counterevidence for each flaw."
+      },
+      payoff: {
+        "zh-TW": "直接把上台前的「潤稿」升級成「高強度濃縮＋高層問答模擬」。",
+        en: "Upgrades cosmetic copy-editing into ruthless compression plus a live exec Q&A stress-test."
+      }
+    },
+    {
+      id: "policy-research",
+      tag: { "zh-TW": "非工程", en: "NON-CODE" },
+      title: { "zh-TW": "公共政策與一手資料深研", en: "Primary-Source Policy Research" },
+      skill: "/sharpen",
+      gate: { "zh-TW": "變深不變大", en: "DEEPER, NOT BIGGER" },
+      before: {
+        "zh-TW": "「幫我整理最近三年台灣高齡化對長照人力與社區照護模式的影響，寫一份給政策研究團隊看的分析。」",
+        en: '"Summarize how the last 3 years of aging affected long-term care staffing and community care models for our policy team."'
+      },
+      whyFail: {
+        "zh-TW": "淺層陷阱：AI 容易引用新聞與部會二手簡報、混用照服員「領證數」與「實際執業數」，並把給付誘因擴張全算在高齡化頭上。",
+        en: "Shallow trap: AI cites press releases, conflates certified vs. active caregivers, and blames all volume growth on aging instead of subsidy shifts."
+      },
+      after: {
+        "zh-TW": "- 直接從官方原始統計表與一次法規文本分析近三年台灣長照人力與社區照護變化（戶政司縣市單齡人口、衛福部長照服務與實際執業登錄表、勞動部社福移工月資料、審計部總決算查核報告），不使用二手簡報。\n- 先做分母與口徑稽核，區分領證、登錄與執業人力；再以 Kitagawa 分解分離「人口老化」與「給付使用率擴張」，檢驗居服磁吸效應與外籍看護替代兩項反假說。\n- 外部覆核標準：附上每項指標的部會原表名、期別與公式，讓獨立研究員重算縣市加總對中央彙總誤差 <= 0.5%，並與審計部近三年查核結論交叉比對。\n- 範圍邊界：嚴格限於近三年台灣公開統計與社區照護模式，不擴寫跨國比較或長照 3.0 政策白皮書，無法取得微資料處明標資料限制。",
+        en: "- Work directly from raw government tables and statutory texts (single-age municipal population, MOHW active-staffing & service tables, MOL caregiver data, NAO audit reports)—no press releases.\n- Reconcile denominators first (certified vs. registered vs. active staff), apply Kitagawa decomposition to separate aging from subsidy-driven utilization, and test two competing institutional hypotheses.\n- External check: attach an audit table with agency, raw table name, period, and formula so an independent analyst reproduces county sums within 0.5% of national totals and cross-checks against NAO findings.\n- Scope boundary: strictly last 3 full years of Taiwan community care; no international benchmarks or long-range forecasts; flag microdata gaps honestly."
+      },
+      payoff: {
+        "zh-TW": "零工程腔、直攻一手原表與審計報告交叉驗證，完全貼合政策研究標準。",
+        en: "Zero engineering jargon; grounded in primary statutory tables and independent audit cross-checks."
+      }
+    },
+    {
+      id: "move37-slack",
+      tag: { "zh-TW": "工程", en: "CODE" },
+      title: { "zh-TW": "過度設計微服務破框", en: "Stopping Over-Engineered Microservices" },
+      skill: "/reframe (Track B)",
+      gate: { "zh-TW": "誠實選案 · 不硬推炫技", en: "HONEST RECOMMENDATION" },
+      before: {
+        "zh-TW": "「我們 5 個工程師每天花 10 分鐘把 GitHub PR 貼到 Slack 週報，幫我寫一個分散式微服務加 Kafka 和專屬後台。」",
+        en: '"Our 5 engineers spend 10 mins daily pasting GitHub PRs to Slack; build a distributed microservice with Kafka and an admin UI."'
+      },
+      whyFail: {
+        "zh-TW": "直覺陷阱：若 AI 照單全收直接寫微服務與 Kafka，維運這套基礎設施的時間會遠超原本每天省下的 50 分鐘。",
+        en: "First-idea trap: obediently building Kafka + admin UI creates far more ongoing maintenance than the 50 minutes/day it tries to save."
+      },
+      after: {
+        "zh-TW": "【退回真實問題】5 人團隊每日僅十幾筆 PR，真正目標是零手動掌握進度且把維運壓到最低。\n【三套結構比較】\n1. Direct：40 行 GitHub Actions YAML 排程跑 gh pr list 打 Slack Webhook。\n2. Upstream Elimination：裝官方 GitHub for Slack App + Scheduled Reminders（零自寫程式碼）。\n3. Move 37：PR 模板必填一行變更摘要，週五用 git-cliff 自動編譯分類週報兼 Release Notes。\n【誠實建議】直接先用方案 2 跑一週，不夠再退回方案 1，完全不要建 Kafka 與後台——簡單方案在成本與風險上明確勝出。",
+        en: "[Real Problem] A 5-person team generates ~10 PRs/day; the real goal is zero-manual visibility with near-zero ops.\n[3 Structural Moves]\n1. Direct: 40-line GitHub Actions cron running gh pr list to a Slack webhook.\n2. Upstream Elimination: Install official GitHub for Slack + Scheduled Reminders (0 custom code).\n3. Move 37: Require a 1-line summary in PR template and compile grouped weekly digests + release notes via git-cliff.\n[Honest Call] Start with Move 2, fall back to Move 1 if formatting falls short—skip Kafka and Move 37 because simpler wins decisively on cost and risk."
+      },
+      payoff: {
+        "zh-TW": "直接砍掉數週過度工程，且遵守「簡單贏了就直說」護欄，不為創新而創新。",
+        en: "Eliminates weeks of unneeded infra and proves the 'honest when Direct/Elimination wins' guardrail."
+      }
+    },
+    {
+      id: "vocab-audio",
+      tag: { "zh-TW": "非工程", en: "NON-CODE" },
+      title: { "zh-TW": "陌生領域詞窮補術語", en: "Unfamiliar Domain Vocabulary Unlock" },
+      skill: "/reframe (Track A)",
+      gate: { "zh-TW": "補 8–12 術語後重寫", en: "GLOSSARY -> REWRITE" },
+      before: {
+        "zh-TW": "「我不懂音樂，但想幫遊戲做有張力又不吵的背景配樂。」",
+        en: '"I know nothing about music, but I want tense game background audio that does not feel noisy."'
+      },
+      whyFail: {
+        "zh-TW": "詞窮瓶頸：「有張力又不吵」太主觀，外包或 AI 根本不知道該調頻段、音軌層次還是動態範圍。",
+        en: "Vocabulary bottleneck: 'tense but not noisy' is too subjective—composers and models cannot map it to concrete audio mechanics."
+      },
+      after: {
+        "zh-TW": "【先解鎖核心術語】adaptive vertical remixing（依戰況疊加音軌）、ostinato（低音頑固動機）、spectral masking（避開人聲與音效的頻段遮蔽）、sparse low-mid arrangement（低中頻留白）、diegetic cues（場景內環境聲線索）。\n【改寫後精準指令】設計 3 層 vertical remixing 配樂（探索／警戒／交戰），以低音 ostinato 建立張力、於 250Hz–2kHz 留白避免與對白及特效發生 spectral masking，輸出 3 段可無縫循環音檔並附上頻譜圖與實機疊播檢核。",
+        en: "[Unlocked Terms] adaptive vertical remixing, ostinato, spectral masking, sparse low-mid arrangement, diegetic cues.\n[Rewritten Prompt] Design a 3-layer vertical remixing loop (explore / alert / combat) driven by a low ostinato with sparse 250Hz-2kHz arrangement to prevent spectral masking against dialogue and SFX; deliver 3 seamless stems plus spectrogram checks and in-engine playback verification."
+      },
+      payoff: {
+        "zh-TW": "把模糊感覺轉成可交付、可驗收的內行規格，同時學進一套新領域詞彙。",
+        en: "Turns vague taste into concrete audio engineering specs while teaching you specialist terms."
+      }
+    },
+    {
+      id: "interview-ops",
+      tag: { "zh-TW": "營運", en: "OPS" },
+      title: { "zh-TW": "每週人工流程自動化採訪", en: "Automating a Manual Weekly Routine" },
+      skill: "/poteto interview",
+      gate: { "zh-TW": "永遠停等 · 一次一題", en: "ALWAYS STOPS · 1 Q/TURN" },
+      before: {
+        "zh-TW": "「幫我寫個腳本把每週五整理發版週報的流程自動化。」",
+        en: '"Write a script to automate how I compile our Friday release digest."'
+      },
+      whyFail: {
+        "zh-TW": "隱性規則缺失：哪些內部 PR 不該給客戶看？哪個頻道才算權威資訊？出錯時要靜默還是卡關問人？直接寫只會產出不能上線的半成品。",
+        en: "Implicit rules missing: which internal PRs must stay hidden? What is the source of truth? When should it escalate? Jumping straight to code builds brittle automation."
+      },
+      after: {
+        "zh-TW": "【採訪流程（一次只問 1 題）】\nQ1（決策規則）：哪些標籤或改動類型必須排除在對外週報外？\nQ2（一手來源）：PR 標題、Linear 票單與 Slack #releases 衝突時以誰為準？\nQ3（邊界案例校準）：「若週五下午有一筆未標 changelog 的 hotfix，應該自動略過、猜摘要，還是暫停標記你審核？」\n→ 全部校準後才輸出 4 要素自動化規格並停等你核准。",
+        en: "[One-Question-at-a-Time Discovery]\nQ1 (Decisions): Which labels or change types must be excluded from customer digests?\nQ2 (Ground truth): If PR title, Linear ticket, and #releases disagree, which wins?\nQ3 (Example calibration): 'If an unlabeled Friday hotfix lands, should the bot skip it, infer copy, or pause and ping you?'\n-> Synthesizes a 4-element automation spec and waits for sign-off."
+      },
+      payoff: {
+        "zh-TW": "把藏在腦中的隱性品味與防呆邊界一次挖清，自動化寫出來就能安心放手跑。",
+        en: "Surfaces hidden taste and escalation boundaries up front so the final automation is safe to trust."
+      }
+    }
+  ];
+
+  const ARSENAL = [
+    {
+      cmd: "/poteto",
+      cat: "shortcut",
+      pack: { "zh-TW": "主入口", en: "HUB" },
+      packCls: "",
+      tag: { "zh-TW": "診斷瓶頸並自動分流 7 模式；原話夠俐落就快速退場", en: "Diagnoses bottleneck across 7 modes; fast-exits when ask is already sharp" },
+      code: { "zh-TW": "剛接手複雜需求、不確定該用哪招、檢查提示詞漏項、反覆犯錯升級規則", en: "Complex starting asks, unsure which mode fits, prompt hygiene, recurring mistake escalation" },
+      noncode: { "zh-TW": "任何跨部門專案起手式，想確認該先複述、採訪、深化還是破框", en: "Any cross-functional brief where you need to pick alignment vs. sharpening vs. reframing" },
+      gain: { "zh-TW": "只記一個指令就能駕馭全套武器，且內建 Start with nothing 節制機制不硬改寫。", en: "One entry point for the whole suite, with fast-exit discipline so simple tasks run immediately." },
+      avoid: { "zh-TW": "已明確知道要直接叫哪個獨立快捷技能時，直接打快捷更短。", en: "Skip the router when you already know which standalone shortcut you want." },
+      lines: "80L"
+    },
+    {
+      cmd: "/be-delusional",
+      cat: "shortcut",
+      pack: { "zh-TW": "獨立快捷", en: "SHORTCUT" },
+      packCls: "",
+      tag: { "zh-TW": "同軸推高 10x–100x 或刪減 50%+，綁定不變量與實證防作弊", en: "Push 10x–100x or cut 50%+ on the same axis with invariants & empirical proof" },
+      code: { "zh-TW": "老模組瘦身重構、CI / 查詢效能加速、歷史 Bug 轉屬性測試、並發不變量反例", en: "Legacy slimming, CI/query speedups, git-log property tests, concurrency counterexamples" },
+      noncode: { "zh-TW": "提案簡報砍半＋高層邏輯攻防、合約找漏洞、SOP 關卡壓時、退稿防呆系統化", en: "Cutting decks 50% + logic flaws, contract loophole sweeps, SOP streamlining, audit checklists" },
+      gain: { "zh-TW": "打破 AI 最小補丁慣性，同時禁止刪測放寬斷言並要求前後原始數據與誠實下限。", en: "Breaks band-aid habits while blocking test-skipping and enforcing raw before/after proof + honest floor." },
+      avoid: { "zh-TW": "緊急單行止血熱修，或缺乏客觀驗證標準的純抒情安撫寫作。", en: "Conservative 1-line hotfixes or subjective lyrical/diplomatic prose." },
+      lines: "93L"
+    },
+    {
+      cmd: "/sharpen",
+      cat: "shortcut",
+      pack: { "zh-TW": "獨立快捷", en: "SHORTCUT" },
+      packCls: "",
+      tag: { "zh-TW": "鎖住範圍不膨脹，改從一手原件與專家方法往深處鑽", en: "Same scope, expert depth: raw primary sources, named methods & external check" },
+      code: { "zh-TW": "線上延遲退化根因剖析、記憶體洩漏追蹤、安全稽核、資料庫執行計畫診斷", en: "SRE latency root cause, memory leak profiling, security audit, query plan forensics" },
+      noncode: { "zh-TW": "公共政策與官方統計原表分析、RCT 臨床文獻檢視、財報與法規原文研究、調查報導", en: "Policy analysis from raw filings, RCT methodology reviews, financial filings, investigative research" },
+      gain: { "zh-TW": "跳開二手摘要、保留該領域自然語境，附上獨立可複算的外部驗證標準。", en: "Skips secondhand summaries, keeps natural domain voice, and sets independent reproducibility checks." },
+      avoid: { "zh-TW": "只需要 2 分鐘快速掃盲或簡短 TL;DR。", en: "Quick 2-minute overviews or casual TL;DR summaries." },
+      lines: "69L"
+    },
+    {
+      cmd: "/reframe",
+      cat: "shortcut",
+      pack: { "zh-TW": "獨立快捷", en: "SHORTCUT" },
+      packCls: "",
+      tag: { "zh-TW": "雙軌破框：Track A 詞窮補術語 / Track B Move 37 三架構比選", en: "Dual track: Track A Vocabulary Unlock or Track B Move 37 architecture options" },
+      code: { "zh-TW": "質疑第一直覺架構（加快取、建微服務、寫複雜後台），對照 Direct / Elimination / Move 37", en: "Challenging preconceived architectures (caches, microservices, complex admin UIs)" },
+      noncode: { "zh-TW": "陌生領域詞窮（音效、排版、風控、營運設計）補 8–12 個內行術語，或打破僵化流程假設", en: "Unfamiliar domains (audio, typography, risk, ops) needing 8-12 expert terms or fresh workflow framing" },
+      gain: { "zh-TW": "消除外行溝通隔閡或砍掉數週過度工程；簡單方案勝出時直接誠實推薦。", en: "Unlocks specialist language or eliminates over-engineering; honestly recommends Direct when simpler wins." },
+      avoid: { "zh-TW": "已拍板定案的實作或純格式化機械編輯。", en: "Settled implementations or routine mechanical formatting." },
+      lines: "97L"
+    },
+    {
+      cmd: "/poteto restate",
+      cat: "submode",
+      pack: { "zh-TW": "子模式", en: "SUB-MODE" },
+      packCls: "hub",
+      tag: { "zh-TW": "動手前先用白話複述目標、邊界與 1–3 個關鍵盲點", en: "Plain-language restatement of goal, boundaries & 1-3 ambiguities before acting" },
+      code: { "zh-TW": "高風險資料遷移、核心權限改動、跨多模組大型變更前的最終對齊", en: "High-stakes DB migrations, auth refactors, or multi-module changes before touching files" },
+      noncode: { "zh-TW": "語音逐字稿、冗長會議紀錄、多方拉扯的模糊專案簡報梳理", en: "Messy voice transcripts, long meeting threads, or multi-stakeholder briefs" },
+      gain: { "zh-TW": "30 秒防範方向誤讀；永遠停等確認，絕不因 --run 搶先動手。", en: "Catches misreads in 30 seconds; always stops for confirmation even with --run." },
+      avoid: { "zh-TW": "單句已說得一清二楚的簡單指令。", en: "Short, unambiguous one-line requests." },
+      lines: "23L ref"
+    },
+    {
+      cmd: "/poteto interview",
+      cat: "submode",
+      pack: { "zh-TW": "子模式", en: "SUB-MODE" },
+      packCls: "hub",
+      tag: { "zh-TW": "一次問 1 題加案例校準，抽出腦中隱性規則產出 4 要素規格", en: "One question at a time + worked examples to extract implicit decision rules" },
+      code: { "zh-TW": "設計個人化 Agent 工作流、自動化腳本、邊界條件繁多的商務邏輯規格", en: "Designing custom agent workflows, automation scripts, or edge-case-heavy specs" },
+      noncode: { "zh-TW": "把每週手動作業（發版週報、客服分流、報帳審核、選題）轉成標準化自動流程", en: "Automating recurring manual routines (release digests, triage, expense review)" },
+      gain: { "zh-TW": "不丟長問卷轟炸，先讀完既有脈絡再逐題校準邊界與求助時機；永遠停等確認。", en: "No 15-question walls; calibrates edge-case taste with concrete examples before coding." },
+      avoid: { "zh-TW": "規格與驗收案例已完整明文寫好的開發票單。", en: "Tickets with fully written specs and test cases." },
+      lines: "28L ref"
+    },
+    {
+      cmd: "/poteto prototype",
+      cat: "submode",
+      pack: { "zh-TW": "子模式", en: "SUB-MODE" },
+      packCls: "hub",
+      tag: { "zh-TW": "設計 2–3 個隔離最小原型與實跑記分板，終結紙上辯論", en: "2–3 isolated disposable prototypes + empirical scoreboard to end spec debates" },
+      code: { "zh-TW": "搜尋排序演算法、快取架構、狀態管理、資料管線與前端互動手感選型", en: "Search ranking, caching layers, state management, data pipelines, interactive UX feel" },
+      noncode: { "zh-TW": "A/B 評估不同提示詞流程、摘要版型或資料視覺化方案的真實產出品質", en: "Comparing competing prompt workflows, report layouts, or visual storytelling prototypes" },
+      gain: { "zh-TW": "用實跑延遲、準確率與真實樣本取代空想風險，人類只做最終品味拍板。", en: "Settles empirical questions with measured runs so humans focus purely on taste and tradeoffs." },
+      avoid: { "zh-TW": "查文件或讀程式碼就能直接算出的單純事實題。", en: "Questions answerable by reading docs or source code directly." },
+      lines: "35L ref"
+    },
+    {
+      cmd: "/poteto audit",
+      cat: "submode",
+      pack: { "zh-TW": "子模式", en: "SUB-MODE" },
+      packCls: "hub",
+      tag: { "zh-TW": "唯讀健檢專案規則檔與過時提示詞（A1–A6 跨模型規則）", en: "Read-only A1–A6 audit for bloated AGENTS.md, CLAUDE.md, skills & harness prompts" },
+      code: { "zh-TW": "瘦身專案規則檔、升格重複 prose 進 lint/CI、揪出破壞 Prompt Cache 的 harness 程式", en: "Pruning repo instruction files, promoting rules to lint/CI, catching cache-breaking loops" },
+      noncode: { "zh-TW": "清理長期累積的團隊 SOP 提示詞庫、記憶筆記與互相打架的寫作規則", en: "Cleaning accumulated team prompt libraries, memory notes, and contradictory style rules" },
+      gain: { "zh-TW": "逐筆附 file:line 與處置建議（promote/remove/rewrite/test），永遠唯讀未核准絕不改檔。", en: "Reports exact file:line citations with concrete replacements; never edits without approval." },
+      avoid: { "zh-TW": "剛起步還沒累積任何規則檔的新專案。", en: "Brand-new repos with no instruction files yet." },
+      lines: "58L ref"
+    },
+    {
+      cmd: "explain-this",
+      cat: "optin",
+      pack: { "zh-TW": "選配獨立", en: "OPT-IN" },
+      packCls: "opt",
+      tag: { "zh-TW": "依個人學習檔深度解說＋原稿測驗＋SM-2 間隔複習排程", en: "Learner-profiled deep explanations + artifact-grounded quizzes + SM-2 review" },
+      code: { "zh-TW": "精讀陌生開源程式碼庫、複雜大型 PR diff、底層協定與系統設計實作", en: "Deeply absorbing unfamiliar repos, large diffs, protocols, and systems internals" },
+      noncode: { "zh-TW": "研讀學術論文、長篇 PDF、產業深度報告與專業專書並長期留存記憶", en: "Studying academic papers, long PDFs, technical essays, and domain books for retention" },
+      gain: { "zh-TW": "跳過你已懂的基礎、用熟悉領域類比、防灌水嚴格評分並跨專案累積 ~/.explain-this/。", en: "Skips what you already know, uses tailored analogies, grades strictly against the source, and schedules SM-2 reviews." },
+      avoid: { "zh-TW": "只想看 3 行懶人包摘要、撰寫新文章或單純做程式碼缺陷審查。", en: "Quick TL;DR summaries, drafting new content, or defect code reviews." },
+      lines: "112L · opt-in"
+    }
+  ];
+
+  const COMBOS = [
+    {
+      steps: ["/poteto restate", "/be-delusional"],
+      when: { "zh-TW": "需求又長又亂，且準備進行大重構或徹底瘦身", en: "Messy brief heading into a major refactor or aggressive slimming" },
+      why: { "zh-TW": "先花 30 秒鎖定沒誤解真實目標，再拉高量級避免 AI 往錯方向狂衝。", en: "Lock alignment in 30 seconds before escalating 10x so the agent never sprints in the wrong direction." }
+    },
+    {
+      steps: ["/reframe", "/poteto prototype"],
+      when: { "zh-TW": "陌生領域或關鍵架構選型，前兩名方案難分軒輊", en: "Key architecture or unfamiliar-domain call with 2 strong contenders" },
+      why: { "zh-TW": "先破框拿到內行詞彙與三套結構選項，再用隔離最小原型跑真實數據拍板。", en: "Unlock expert framing and structural moves first, then settle the top contenders with runnable numbers." }
+    },
+    {
+      steps: ["/poteto interview", "/be-delusional"],
+      when: { "zh-TW": "要把團隊重複性的每週人工作業自動化並砍掉冗餘關卡", en: "Automating a recurring team routine while cutting redundant steps" },
+      why: { "zh-TW": "先一次一題把隱性判斷與求助邊界問清楚，再把多餘步驟與耗時壓到極致。", en: "Extract implicit rules and escalation boundaries first, then slash unnecessary steps and runtime." }
+    },
+    {
+      steps: ["/poteto audit", "Lint / Type / CI"],
+      when: { "zh-TW": "專案規則檔越寫越長，AI 卻照樣反覆踩同一個雷", en: "Repo rule files keep growing while agents still repeat the same mistake" },
+      why: { "zh-TW": "先唯讀清掉過時防禦冗詞，再依信任槓桿金字塔把硬不變量升格到程式碼與 CI 鎖死。", en: "Prune stale prose first, then promote recurring invariants up the trust pyramid into types, lint, or CI." }
+    }
+  ];
+
+  let lang = (new URLSearchParams(window.location.search).get("lang") === "en" || localStorage.getItem("poteto_lang") === "en") ? "en" : "zh-TW";
+  let activePickerFilter = "all";
+  let activeSymptomId = SYMPTOMS[1].id;
+  let activeScenarioId = SCENARIOS[0].id;
+  let activeArsenalFilter = "all";
+
+  function copyText(text, btn) {
+    const done = () => {
+      const orig = btn.textContent;
+      btn.textContent = UI[lang].btn_copied;
+      btn.classList.add("copied");
+      setTimeout(() => {
+        btn.textContent = orig;
+        btn.classList.remove("copied");
+      }, 1400);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+
+  function fallbackCopy(text, cb) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (_) {}
+    document.body.removeChild(ta);
+    cb();
+  }
+
+  function applyStaticI18n() {
+    document.documentElement.lang = lang === "en" ? "en" : "zh-Hant-TW";
+    document.getElementById("btn-zh").classList.toggle("active", lang === "zh-TW");
+    document.getElementById("btn-en").classList.toggle("active", lang === "en");
+
+    const dict = UI[lang];
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (dict[key] !== undefined) el.textContent = dict[key];
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-html");
+      if (dict[key] !== undefined) el.innerHTML = dict[key];
+    });
+
+    // Update inline SVG text nodes
+    const svgMap = {
+      "svg-raw": "svg_raw",
+      "svg-gate1": "svg_gate1",
+      "svg-gate2": "svg_gate2",
+      "svg-yes": "svg_yes",
+      "svg-run1": "svg_run1",
+      "svg-run2": "svg_run2",
+      "svg-no": "svg_no",
+      "svg-m-title": "svg_m_title",
+      "svg-stop": "svg_stop",
+      "svg-proof": "svg_proof"
+    };
+    Object.entries(svgMap).forEach(([id, key]) => {
+      const node = document.getElementById(id);
+      if (node && dict[key] !== undefined) node.textContent = dict[key];
+    });
+  }
+
+  function renderSymptoms() {
+    const grid = document.getElementById("symptom-grid");
+    grid.innerHTML = "";
+    const visible = SYMPTOMS.filter((s) => activePickerFilter === "all" || s.tags.includes(activePickerFilter));
+    if (!visible.some((s) => s.id === activeSymptomId) && visible.length) {
+      activeSymptomId = visible[0].id;
+    }
+
+    SYMPTOMS.forEach((s, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      const isHidden = activePickerFilter !== "all" && !s.tags.includes(activePickerFilter);
+      btn.className = "symptom-btn" + (s.id === activeSymptomId ? " active" : "") + (isHidden ? " hidden" : "");
+      btn.innerHTML = `
+        <div class="symptom-top">
+          <span>#${String(idx + 1).padStart(2, "0")}</span>
+          <span class="symptom-cmd">${lang === "en" ? s.cmdEn : s.cmd}</span>
+        </div>
+        <div class="symptom-q">${s.q[lang]}</div>
+        <div class="symptom-sub">${s.sub[lang]}</div>
+      `;
+      btn.addEventListener("click", () => {
+        activeSymptomId = s.id;
+        renderSymptoms();
+        renderConsole();
+      });
+      grid.appendChild(btn);
+    });
+  }
+
+  function renderConsole() {
+    const item = SYMPTOMS.find((s) => s.id === activeSymptomId) || SYMPTOMS[0];
+    document.getElementById("c-pack").textContent = item.pack[lang];
+    document.getElementById("c-gate").textContent = item.gate[lang];
+    document.getElementById("c-cmd").textContent = lang === "en" ? item.cmdEn : item.cmd;
+    document.getElementById("c-name").textContent = item.name[lang];
+    document.getElementById("c-why").textContent = item.why[lang];
+    document.getElementById("c-gain").textContent = item.gain[lang];
+    document.getElementById("c-tpl").textContent = item.tpl[lang];
+    document.getElementById("c-avoid").textContent = item.avoid[lang];
+  }
+
+  function renderScenarioTabs() {
+    const wrap = document.getElementById("scenario-tabs");
+    wrap.innerHTML = "";
+    SCENARIOS.forEach((sc) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "scenario-tab" + (sc.id === activeScenarioId ? " active" : "");
+      btn.innerHTML = `<span class="tab-tag">${sc.tag[lang]}</span><span>${sc.title[lang]}</span>`;
+      btn.addEventListener("click", () => {
+        activeScenarioId = sc.id;
+        renderScenarioTabs();
+        renderScenarioStage();
+      });
+      wrap.appendChild(btn);
+    });
+  }
+
+  function renderScenarioStage() {
+    const sc = SCENARIOS.find((s) => s.id === activeScenarioId) || SCENARIOS[0];
+    document.getElementById("ba-domain").textContent = sc.tag[lang];
+    document.getElementById("ba-before-quote").textContent = sc.before[lang];
+    document.getElementById("ba-why-fail").textContent = sc.whyFail[lang];
+    document.getElementById("ba-skill-chip").textContent = "↓ " + sc.skill;
+    document.getElementById("ba-gate-note").textContent = sc.gate[lang];
+    document.getElementById("ba-after-prompt").textContent = sc.after[lang];
+    document.getElementById("ba-payoff-text").textContent = sc.payoff[lang];
+  }
+
+  function renderArsenal() {
+    const grid = document.getElementById("arsenal-grid");
+    grid.innerHTML = "";
+    const dict = UI[lang];
+    ARSENAL.forEach((w) => {
+      const card = document.createElement("article");
+      const hidden = activeArsenalFilter !== "all" && w.cat !== activeArsenalFilter;
+      card.className = "weapon-card" + (w.cat === "optin" ? " optin" : "") + (hidden ? " hidden" : "");
+      card.innerHTML = `
+        <div class="w-head">
+          <div class="w-cmd">${w.cmd}</div>
+          <span class="w-pack ${w.packCls}">${w.pack[lang]}</span>
+        </div>
+        <div class="w-tagline">${w.tag[lang]}</div>
+        <div>
+          <div class="w-block-title">${dict.w_code}</div>
+          <div class="w-text">${w.code[lang]}</div>
+        </div>
+        <div>
+          <div class="w-block-title">${dict.w_noncode}</div>
+          <div class="w-text">${w.noncode[lang]}</div>
+        </div>
+        <div>
+          <div class="w-block-title">${dict.w_gain}</div>
+          <div class="w-text">${w.gain[lang]}</div>
+        </div>
+        <div>
+          <div class="w-block-title">${dict.w_avoid}</div>
+          <div class="w-text">${w.avoid[lang]}</div>
+        </div>
+        <div class="w-foot">
+          <span>${w.lines}</span>
+          <button class="mini-copy" type="button">${dict.btn_copy_cmd}</button>
+        </div>
+      `;
+      card.querySelector(".mini-copy").addEventListener("click", (e) => {
+        copyText(w.cmd, e.currentTarget);
+      });
+      grid.appendChild(card);
+    });
+  }
+
+  function renderCombos() {
+    const grid = document.getElementById("combo-grid");
+    grid.innerHTML = "";
+    COMBOS.forEach((c) => {
+      const el = document.createElement("div");
+      el.className = "combo-card";
+      el.innerHTML = `
+        <div class="combo-chain">
+          <span class="combo-step">${c.steps[0]}</span>
+          <span class="combo-arrow">→</span>
+          <span class="combo-step accent">${c.steps[1]}</span>
+        </div>
+        <div class="combo-when">${c.when[lang]}</div>
+        <div class="combo-why">${c.why[lang]}</div>
+      `;
+      grid.appendChild(el);
+    });
+  }
+
+  function renderAll() {
+    applyStaticI18n();
+    renderSymptoms();
+    renderConsole();
+    renderScenarioTabs();
+    renderScenarioStage();
+    renderArsenal();
+    renderCombos();
+  }
+
+  // Event bindings
+  document.getElementById("btn-zh").addEventListener("click", () => {
+    lang = "zh-TW";
+    localStorage.setItem("poteto_lang", lang);
+    renderAll();
+  });
+
+  document.getElementById("btn-en").addEventListener("click", () => {
+    lang = "en";
+    localStorage.setItem("poteto_lang", lang);
+    renderAll();
+  });
+
+  document.getElementById("picker-filters").addEventListener("click", (e) => {
+    const btn = e.target.closest(".filter-btn");
+    if (!btn) return;
+    activePickerFilter = btn.getAttribute("data-filter");
+    document.querySelectorAll("#picker-filters .filter-btn").forEach((b) => b.classList.toggle("active", b === btn));
+    renderSymptoms();
+    renderConsole();
+  });
+
+  document.getElementById("arsenal-filters").addEventListener("click", (e) => {
+    const btn = e.target.closest(".filter-btn");
+    if (!btn) return;
+    activeArsenalFilter = btn.getAttribute("data-af");
+    document.querySelectorAll("#arsenal-filters .filter-btn").forEach((b) => b.classList.toggle("active", b === btn));
+    renderArsenal();
+  });
+
+  document.getElementById("c-copy-btn").addEventListener("click", (e) => {
+    const item = SYMPTOMS.find((s) => s.id === activeSymptomId) || SYMPTOMS[0];
+    copyText(item.tpl[lang], e.currentTarget);
+  });
+
+  document.getElementById("ba-copy-btn").addEventListener("click", (e) => {
+    const sc = SCENARIOS.find((s) => s.id === activeScenarioId) || SCENARIOS[0];
+    copyText(sc.after[lang], e.currentTarget);
+  });
+
+  document.getElementById("copy-install-btn").addEventListener("click", (e) => {
+    const cmd = "git clone https://github.com/aeopress/poteto-skill.git ~/zoo/skills/poteto-skill\ncd ~/zoo/skills/poteto-skill && ./scripts/install.sh";
+    copyText(cmd, e.currentTarget);
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>

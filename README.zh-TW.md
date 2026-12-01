@@ -1,6 +1,6 @@
 # poteto-skill
 
-[English](README.md) | 繁體中文（台灣）
+[English](README.md) | 繁體中文（台灣） | [互動技能武器指南（`docs/index.html`）](https://aeopress.github.io/poteto-skill/)
 
 ![poteto-skill：將保守需求升級為可實證的 4 要素 Prompt](assets/readme-hero.png)
 
@@ -24,6 +24,8 @@
    * **程式碼庫即記憶（Codebase is memory）**：依信任槓桿倒金字塔由高到低設下規則（架構與強型別 > 靜態分析 / Lint / CI / 形式驗證 > Prompt / Skill 文字規則 > 人工逐行 Review）。同一個錯誤糾正兩次，就提議升格進程式碼、型別或 CI。
 
 ## 技能與模式一覽
+
+想依目前卡關處境快速挑選技能（涵蓋工程開發、提案簡報、政策研究與營運流程），可直接開啟單檔互動指南 [docs/index.html](docs/index.html) 或線上版 [GitHub Pages](https://aeopress.github.io/poteto-skill/)，內建繁中 / 英文即時切換、互動選刀器、Before / After 對照、組合技與一鍵複製模板。
 
 | 指令 / 模式 | 安裝形態 | 適用時機 | 核心產出 |
 | --- | --- | --- | --- |
@@ -193,6 +195,8 @@ poteto-skill/
 ├── assets/
 │   ├── readme-hero.png
 │   └── social-preview.png
+├── docs/
+│   └── index.html          # 單檔雙語互動選刀器與技能武器指南
 ├── scripts/
 │   ├── install.sh
 │   └── validate.py
