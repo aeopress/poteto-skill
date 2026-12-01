@@ -40,6 +40,10 @@ bloated checklists.
 
 Inspect the user's explicit subcommand or intent. If no task text follows, use
 the most recent request in the conversation (or ask for it in one line and stop).
+**Fast exit ("start with nothing")**: when called via `/poteto` without a named
+mode and the task is already concrete, bounded, and verifiable (or a routine
+mechanical edit), tell the user in one line that it is sharp enough to run
+as-is—do not rewrite for the sake of using the toolkit.
 Inside a codebase, briefly inspect relevant files, benchmarks, tests, or git log
 first so outputs cite real surfaces instead of guesses.
 

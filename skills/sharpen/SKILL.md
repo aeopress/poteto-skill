@@ -36,18 +36,19 @@ sources or tools well enough, say so honestly instead of inventing names.
 
 ## Steps
 
-Name the **specific domain/discipline** first (e.g., "SRE latency diagnosis",
-"systematic literature review", "PostgreSQL query optimization"), then answer
-four concrete questions:
+Name the **specific domain/discipline** first (e.g., "investigative journalism",
+"public policy analysis", "SRE latency diagnosis", "clinical pharmacology"),
+then answer four concrete questions:
 
 1. **What a top professional would do that was not asked for**: The 2-3 moves
    that separate expert work from competent work (e.g., stating the decision
    served, checking base rates, reproducing before patching, testing the
    strongest counter-hypothesis).
 2. **The rawest primary material**: The undigested sources an expert starts from
-   instead of summaries—the raw dataset, not the chart; the flamegraph/logs/code,
-   not the ticket summary; the paper's methods & appendix, not the abstract.
-   Name exact paths or locations when known.
+   instead of summaries—the raw dataset or statutory filing, not the chart or
+   press release; the flamegraph/logs/code, not the ticket summary; the paper's
+   methods & appendix, not the abstract. Name exact paths or locations when
+   known.
 3. **Specific methods and tools**: Named techniques, profilers, libraries,
    statistical tests, commands, or frameworks, and why each fits this task.
 4. **External Pass/Fail proof**: What—other than the user or the model—proves
@@ -57,10 +58,12 @@ four concrete questions:
 
 ## Rewrite & Stop
 
-Write the sharpened prompt in a single fenced block hitting all 4 hard elements
-(concrete target from raw material, named methods, verifiable Pass/Fail bar with
-required execution evidence, explicit scope boundary). Keep it direct and in the
-user's voice.
+Write the sharpened prompt in a single fenced block covering all 4 elements
+(concrete target from raw primary sources, named methods/tools, external
+Pass/Fail check with required evidence, explicit scope boundary). Keep it
+compact—1-2 tight paragraphs or 4-6 bullets with no multi-section spec headers.
+Match the domain's natural idiom and the user's voice—avoid forcing
+software-engineering jargon onto policy, research, or writing tasks.
 
 **Stop after the rewrite** and offer in one line to run it. Only execute
 immediately if the user explicitly passed `--run` or asked to run right away.

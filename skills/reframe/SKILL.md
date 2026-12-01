@@ -36,8 +36,9 @@ Diagnose the bottleneck in one line and choose Track A, Track B, or both:
   feel/taste in an unfamiliar domain, or asks "how do experts call/solve this?").
 - **Track B — Structural Move 37** (user already suggested a concrete solution
   like "add a cache", "build a 40-flag permissions UI", or "patch this service").
-- **Combined** (user has both fuzzy domain vocabulary and a shaky first idea):
-  run a compact Track A glossary first, then Track B's 3 structural moves.
+- **Combined** (only when the user explicitly lacks domain vocabulary *and*
+  proposed a shaky first idea): run a compact Track A glossary first, then
+  Track B's 3 structural moves. Otherwise commit to one track.
 
 ## Track A: Vocabulary Unlock (`@poteto` /reframe)
 
@@ -48,7 +49,8 @@ Diagnose the bottleneck in one line and choose Track A, Track B, or both:
    buzzwords).
 3. **Rewrite the prompt** in a single fenced block using the sharpest 3-5 of
    those terms, hitting the 4 hard elements (concrete target, verifiable
-   Pass/Fail bar, required evidence, explicit boundaries).
+   Pass/Fail bar, required evidence, explicit boundaries). Keep it to 1-2 tight
+   paragraphs or 3-5 crisp bullets—never a multi-section spec.
 
 ## Track B: Structural Move 37
 
@@ -63,9 +65,9 @@ Diagnose the bottleneck in one line and choose Track A, Track B, or both:
      approach so novelty is earned.
    - **Move 2 — The Upstream / Elimination Move**: Dissolve the problem upstream,
      delete a layer, or remove the root condition.
-   - **Move 3 — Move 37 (Non-Obvious Move)**: A grounded, surprising mechanism
-     (cross-discipline borrowing, control-flow inversion, codegen, formal specs,
-     or agent-native leverage). Surprising and concrete—never sci-fi hand-waving.
+   - **Move 3 — Move 37 (Non-Obvious Move)**: A genuinely surprising, structurally
+     different mechanism (cross-discipline borrowing, control-flow inversion,
+     codegen, formal specs, or agent-native leverage).
 
    For each move, give:
    - **Core move**: Concrete build/change (real files, libs, or workflows).
@@ -73,8 +75,19 @@ Diagnose the bottleneck in one line and choose Track A, Track B, or both:
    - **Why it wins**: Specific leverage over baseline.
    - **Biggest risk**: Sharpest failure mode.
    - **First cheap test**: One small check or prototype to validate it first.
-4. **Recommend in 2 sentences**: Pick the best move (or hybrid)—be honest if the
-   Direct Move wins.
+
+### Rules for Move 37
+
+- **Surprising, not absurd**: Legal, grounded, and buildable today—never sci-fi
+  hand-waving, giant rewrites without payoff, or novelty for its own sake.
+- **Concrete, not vague**: Name real files, mechanisms, libraries, or
+  workflows—never generic advice like "use AI agents to rethink the workflow."
+- **Honest when Direct or Elimination wins**: If Move 1 or Move 2 clearly beats
+  Move 37 on cost, speed, or risk, recommend it plainly instead of forcing
+  novelty.
+
+4. **Recommend in 2 sentences**: Pick the best move (or hybrid) and state why
+   plainly.
 
 ## Stop Rule
 

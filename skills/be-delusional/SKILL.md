@@ -20,6 +20,13 @@ Incremental prompts get incremental patches, and "minimal/quickest fix" asks
 breed copy-pasted band-aids. Push the target by an order of magnitude on the
 **same axis**—locked to an unbreakable invariant and an objective proof bar.
 
+Calibrate ambition and tone to `@poteto`'s bar (scale examples, not fixed
+quotas—size the target to the real headroom):
+- "make this 100x faster"
+- "delete half the codebase without breaking anything"
+- "turn every bug we've ever fixed into a property test"
+- "find all implicit invariants, formally prove them or find counterexamples"
+
 ## Input & Grounding
 
 - Use whatever follows `/be-delusional`, or the most recent request in this
@@ -78,7 +85,9 @@ Before rewriting, answer four items concisely:
 Write the upgraded prompt in a single fenced block hitting all 4 hard elements
 (concrete target + baseline, verifiable Pass/Fail bar, explicit `be empirical`
 / `prove empirically` raw-evidence requirement, hard invariant + honest-floor
-requirement). Keep it punchy and in the user's voice.
+requirement). Keep it compact—1-2 dense paragraphs or 3-6 crisp bullets with
+no multi-section spec headers; cut polite hedging and corporate filler while
+keeping all 4 elements intact so the prompt itself feels a little delusional.
 
 **Stop after the rewrite** and offer in one line to run it. Only execute
 immediately if the user explicitly passed `--run` or asked to run right away.
