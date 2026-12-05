@@ -10,8 +10,9 @@ description: >-
   USE WHEN: /be-delusional, "be delusional", "10x this", "100x this prompt",
   "push this harder", "stop quick fixes", 妄想級目標、拉高量級、別小修小補、
   刪掉一半程式碼、全面系統化.
-  NOT FOR: routine mechanical edits, unrelated feature bloat, or tasks where a
-  strictly minimal conservative patch is genuinely required.
+  NOT FOR: routine mechanical edits, unrelated feature bloat, strictly minimal
+  conservative patches, or untested high-risk production paths unless staged
+  behind characterization tests first.
 ---
 
 # Be Delusional
@@ -31,8 +32,8 @@ quotas—size the target to the real headroom):
 
 - Use whatever follows `/be-delusional`, or the most recent request in this
   conversation (if none, ask for the task in one line and stop).
-- Inside a codebase, briefly inspect the relevant files, benchmarks, git log, or
-  test suite first so baseline numbers and surfaces are real.
+- Inside a codebase, briefly inspect target files, benchmarks, git log, and test
+  coverage first so baseline numbers, surfaces, and thin coverage are real.
 - **Mirror input language**: match the user's language (for Traditional Chinese,
   use natural Taiwan phrasing while keeping exact English technical terms).
 
@@ -47,9 +48,12 @@ quotas—size the target to the real headroom):
   raw before/after numbers, test counts, and execution output—never verbal claims.
 - **Reject band-aid framing**: Replace "smallest/fastest patch" thinking with
   root-cause elimination or structural simplification.
-- **Concrete and falsifiable**: Ban vague fluff ("world-class", "much better").
-  Use numbers (`10x`, `100x`, `50%` deleted, `0` remaining), universal scope
-  (`every`, `all`), or formal criteria.
+- **Thin-test gate & safe isolation**: On code with zero or thin tests, never
+  cut 50%+ directly—stage Phase 1 (lock current behavior with characterization
+  or golden tests) before Phase 2 (radical rewrite). Run large refactors in a
+  dedicated branch or `git worktree` and merge only after proofs pass.
+- **Concrete and falsifiable**: Ban fluff ("world-class", "much better"); use
+  numbers (`10x`, `100x`, `50%`, `0`), universal scope (`every`, `all`), or formal criteria.
 
 ## Steps
 
@@ -73,21 +77,21 @@ Before rewriting, answer four items concisely:
      to exact source lines/paragraphs).
 3. **The hard invariant**: What must stay strictly true so the agent cannot
    cheat by dropping edge cases, breaking callers, or deleting/weakening tests?
+   (If test coverage is thin, lock Phase 1 characterization tests into this bar.)
 4. **The proof bar & honest floor (`prove empirically`)**: What objective
-   measurement, before/after diff stat, raw test output (with unchanged or
-   higher test count), or red-to-green reproduction (fail first, then pass)
-   proves success? State the **honest floor**: if the 10x-100x goal hits a real
-   physical or algorithmic ceiling, what evidence proves that true ceiling so
-   the agent stops honestly instead of faking it?
+   measurement, before/after diff stat, raw test output (unchanged or higher
+   test count), or red-to-green reproduction proves success? State the **honest
+   floor** (evidence of a real physical/algorithmic ceiling) so the agent stops
+   honestly instead of faking it.
 
 ## Rewrite & Stop
 
 Write the upgraded prompt in a single fenced block hitting all 4 hard elements
-(concrete target + baseline, verifiable Pass/Fail bar, explicit `be empirical`
-/ `prove empirically` raw-evidence requirement, hard invariant + honest-floor
-requirement). Keep it compact—1-2 dense paragraphs or 3-6 crisp bullets with
-no multi-section spec headers; cut polite hedging and corporate filler while
-keeping all 4 elements intact so the prompt itself feels a little delusional.
+(concrete target + baseline, verifiable Pass/Fail bar, `be empirical` / `prove
+empirically` raw evidence, hard invariant + honest floor + branch/worktree
+isolation for large rewrites). Keep it compact—1-2 dense paragraphs or 3-6 crisp
+bullets, no multi-section headers; cut polite hedging and corporate filler so
+the prompt itself feels a little delusional.
 
 **Stop after the rewrite** and offer in one line to run it. Only execute
 immediately if the user explicitly passed `--run` or asked to run right away.

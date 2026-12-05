@@ -121,7 +121,7 @@ cp -R skills/poteto skills/be-delusional skills/sharpen skills/reframe ~/.claude
 
 * **原本寫法**：`幫我整理舊的計費模組，讓它比較好維護。`
 * **呼叫方式**：`/be-delusional 幫我整理舊的計費模組，讓它比較好維護。`
-* **改寫效果**：目標拉高為「砍掉 50% 以上程式碼與冗餘抽象」，鎖定外部介面與既有測試全數不變，不得刪除或 skip 任何斷言。最後須貼出前後行數、`git diff --stat` 與完整測試輸出（`be empirical`）。
+* **改寫效果**：目標拉高為在獨立分支或 `git worktree` 中砍掉 50% 以上程式碼與冗餘抽象。若既有測試薄弱，先補 characterization test 鎖住現有行為基線才開始刪減，鎖定外部介面與既有測試全數不變，不得刪除或 skip 任何斷言。最後須貼出前後行數、`git diff --stat` 與完整測試輸出（`be empirical`）。
 
 #### 2. CI 與系統效能最佳化（`/be-delusional`）
 

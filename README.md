@@ -121,7 +121,7 @@ Append `--run` (or explicitly say "execute right after rewriting") if you want t
 
 * **Before**: `Clean up the legacy billing module so it is easier to maintain.`
 * **Invoke**: `/be-delusional Clean up the legacy billing module so it is easier to maintain.`
-* **Result**: The rewrite escalates the goal to deleting 50%+ of lines and redundant abstractions. It locks public interfaces and existing tests as a hard invariant (no deleted or skipped assertions) and requires raw `git diff --stat`, before/after line counts, and full test output (`be empirical`).
+* **Result**: The rewrite escalates the goal to deleting 50%+ of lines and redundant abstractions in an isolated branch or `git worktree`. If test coverage is thin, it stages characterization tests first before deleting code, locks public interfaces and existing tests as a hard invariant (no deleted or skipped assertions), and requires raw `git diff --stat`, before/after line counts, and full test output (`be empirical`).
 
 #### 2. CI and performance optimization (`/be-delusional`)
 
