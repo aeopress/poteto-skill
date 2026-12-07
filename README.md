@@ -34,7 +34,7 @@ Need an interactive weapon picker across code, proposal, and research scenarios?
 | `/poteto` | Main hub skill | You are unsure which mode fits, or want to invoke any of the 7 modes | Diagnoses the bottleneck, routes to one mode, and applies shared axioms |
 | `/be-delusional` | Standalone shortcut | The prompt is timid or incremental ("make it slightly faster/cleaner") | Tame ceiling, 10x-100x lever (leap, radical subtraction, systematization, proof/counterexample), hard invariant, empirical proof bar, and honest floor |
 | `/sharpen` | Standalone shortcut | The prompt is shallow or generic and needs expert rigor without scope creep | Named domain, 2-3 top-practitioner moves, rawest primary source material, named methods and tools, and an external Pass/Fail check |
-| `/reframe` | Standalone shortcut | You lack domain vocabulary or are locked into a preconceived solution | Auto-routes: Track A (8-12 specialist terms, adjacent fields, and a rewritten prompt) or Track B (`Move 37`: real problem, hidden assumptions, and Direct vs. Upstream/Elimination vs. Move 37) |
+| `/reframe` | Standalone shortcut | You lack domain vocabulary or are locked into a preconceived solution | Auto-routes: Track A (disambiguates competing framings, ranks 8-12 specialist terms by impact with agent asks, analogy breaks, blind spots, and 8 on-demand domain lexicons via `references/INDEX.md`) or Track B (`Move 37`: real problem, hidden assumptions, and Direct vs. Upstream/Elimination vs. Move 37) |
 | `/poteto restate` | Hub sub-mode | Long context dump, messy voice transcript, or high-stakes request | Plain-language restatement of goal, problem, workflow boundaries, and 1-3 ambiguities; always stops |
 | `/poteto interview` | Hub sub-mode | Decision rules and taste are still implicit in your head | One question at a time (decisions, ground truth, verification, escalation), 2-3 worked examples, then a 4-element spec; always stops |
 | `/poteto prototype` | Hub sub-mode | Abstract plan debates are spinning without code | 2-3 isolated minimal prototypes with a Pass/Fail empirical scoreboard |
@@ -150,42 +150,48 @@ Append `--run` (or explicitly say "execute right after rewriting") if you want t
   2. **Upstream / Elimination Move**: Pre-aggregated materialized views or incremental rollups updated on write.
   3. **Move 37**: Embedded DuckDB or SQLite read snapshots synced to the edge or client so reads put zero load on the reporting database.
 
-#### 6. Replacing spec debates with code experiments (`/poteto prototype`)
+#### 6. Naming UI/UX feel and interaction bugs (`/reframe` Track A + on-demand lexicon)
+
+* **Before**: `Our dropdown menu feels finicky, the live numbers jump around, and the page shifts when images load.`
+* **Invoke**: `/reframe Our dropdown menu feels finicky, the live numbers jump around, and the page shifts when images load.`
+* **Result**: Track A consults `skills/reframe/references/ui-ux-lexicon.md` on demand, disambiguates pointer vs. layout vs. typography issues, ranks exact terms by implementation impact (`Steering law` / `hover intent` / `hysteresis`, `tabular-nums`, `scroll anchoring`, `interruptible animation`), notes where game-feel analogies like `coyote time` break on utility menus, flags blind spots (`focus management`, `pointercancel`), and rewrites a verifiable 4-element frontend prompt.
+
+#### 7. Replacing spec debates with code experiments (`/poteto prototype`)
 
 * **Invoke**: `/poteto prototype Our search ranking team keeps arguing between BM25 + vector hybrid vs. LLM reranker.`
 * **Result**: The skill designs 2-3 isolated minimal prototypes on a fixed evaluation query set with Pass/Fail latency and NDCG metrics, so measured numbers settle the decision instead of review threads.
 
-#### 7. Auditing repo instructions and harness prompts (`/poteto audit`)
+#### 8. Auditing repo instructions and harness prompts (`/poteto audit`)
 
 * **Invoke**: `/poteto audit Review AGENTS.md, CLAUDE.md, and our local skills for stale rules.`
 * **Result**: The skill inventories every instruction file and harness prompt, then checks them against six rules (`A1`-`A6`): prose rules that belong in lint or CI, scope-less `NEVER` rules, stale micromanagement, blanket delegation rules, cache-breaking mutations, and conflicts. It reports each finding with a `file:line` citation and stops without editing any file.
 
 ### Non-code scenarios (writing, strategy, research, operations)
 
-#### 8. Trimming a proposal and checking its logic (`/be-delusional`)
+#### 9. Trimming a proposal and checking its logic (`/be-delusional`)
 
 * **Before**: `Polish this Q3 product proposal so it sounds more convincing.`
 * **Invoke**: `/be-delusional Polish this Q3 product proposal so it sounds more convincing.`
 * **Result**: The rewrite calls for cutting word or slide count by 50% with zero dropped conclusions or data points, and listing 5 concrete logical flaws an executive reviewer could challenge, each cited to exact paragraphs in the draft (`prove empirically`).
 
-#### 9. Primary-source literature or market research (`/sharpen`)
+#### 10. Primary-source literature or market research (`/sharpen`)
 
 * **Before**: `Summarize the latest research on intermittent fasting.`
 * **Invoke**: `/sharpen Summarize the latest research on intermittent fasting.`
 * **Result**: The skill shifts the scope from blog summaries to raw primary material (randomized controlled trials, methods sections, attrition rates, effect sizes, and pre-registered endpoints) and defines external verification checks such as cross-checking sample sizes and funding disclosures.
 
-#### 10. Working in an unfamiliar domain when you lack vocabulary (`/reframe` Track A: Vocabulary Unlock)
+#### 11. Working in an unfamiliar domain when you lack vocabulary (`/reframe` Track A: Vocabulary Unlock)
 
 * **Before**: `I know nothing about music, but I want tense game background audio that does not feel noisy.`
 * **Invoke**: `/reframe I know nothing about music, but I want tense game background audio that does not feel noisy.`
-* **Result**: The skill surfaces 8-12 specialist terms from game audio and film scoring (such as adaptive vertical remixing, ostinato, spectral masking, dynamic range compression, sparse low-mid arrangement, and diegetic cues) with plain definitions, then rewrites the prompt using the most relevant terms.
+* **Result**: The skill disambiguates competing audio problems, ranks 8-12 specialist terms from game audio and film scoring (such as adaptive vertical remixing, ostinato, spectral masking, dynamic range compression, sparse low-mid arrangement, and diegetic cues) with plain definitions and agent asks, maps neighboring-field analogy breaks, and rewrites the prompt using the sharpest terms.
 
-#### 11. Aligning on a messy brief (`/poteto restate`)
+#### 12. Aligning on a messy brief (`/poteto restate`)
 
 * **Invoke**: `/poteto restate` followed by a rough brain dump or voice transcript.
 * **Result**: The skill restates your goal, underlying problem, boundaries, and 1-3 ambiguities in plain language, then waits for confirmation before drafting or executing.
 
-#### 12. Automating a recurring manual routine (`/poteto interview`)
+#### 13. Automating a recurring manual routine (`/poteto interview`)
 
 * **Invoke**: `/poteto interview Help me automate how I compile our Friday release digest.`
 * **Result**: The skill asks one question at a time on decision rules, source-of-truth channels, quality checks, and escalation criteria, walks through 2-3 concrete examples, and produces a 4-element automation spec before writing scripts.
@@ -221,7 +227,17 @@ poteto-skill/
     ├── sharpen/
     │   └── SKILL.md
     ├── reframe/
-    │   └── SKILL.md
+    │   ├── SKILL.md
+    │   └── references/
+    │       ├── INDEX.md
+    │       ├── ui-ux-lexicon.md
+    │       ├── swe-systems-lexicon.md
+    │       ├── writing-lexicon.md
+    │       ├── learning-pkm-lexicon.md
+    │       ├── k12-edtech-lexicon.md
+    │       ├── genai-media-avatar-lexicon.md
+    │       ├── llm-posttrain-data-lexicon.md
+    │       └── speech-audio-lexicon.md
     └── explain-this/       # optional companion skill (--with-explain-this)
         ├── LICENSE
         ├── SKILL.md
@@ -235,5 +251,6 @@ This repository is licensed under the [MIT License](LICENSE) (`Copyright (c) 202
 
 ## Credits and sources
 
-* Prompting and AI collaboration principles by Lauren Tan (`@poteto`).
+* Prompting and AI collaboration principles by Lauren Tan (`@poteto`), including Cursor `pstack`'s `/reframe` workflow.
+* UI/UX interaction vocabulary list in `skills/reframe/references/ui-ux-lexicon.md` inspired by Lauren Tan (`@poteto`) and Jace (`@JaceSpidoodle`).
 * Upstream skills and audit structure from `DannyMac180/skills` (MIT License, Copyright (c) 2026 Dan McAteer): `be-delusional`, `be-ambitious` (adapted from Felix Rieseberg), `move-37`, the read-only audit flow from `fable-5-2-prompt-audit`, and the optional `explain-this` skill.

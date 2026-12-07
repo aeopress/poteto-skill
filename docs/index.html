@@ -1581,16 +1581,16 @@ cd poteto-skill &amp;&amp; python3 scripts/validate.py
         en: "Modest asks yield minor tweaks. This pushes 10x-100x on the same axis (radical subtraction, algorithmic leaps, or sweeping git log into property tests), locked to a hard invariant."
       },
       gain: {
-        "zh-TW": "逼出結構重寫與根本解法，同時以 be empirical 禁止刪除或放寬測試，並要求附上 red-to-green 與前後原始指標。",
-        en: "Drives structural rewrites while blocking reward hacking: zero deleted or skipped assertions, raw before/after metrics, red-to-green logs, and honest-floor proof."
+        "zh-TW": "逼出結構重寫與根本解法，同時以 be empirical 禁止刪除或放寬測試，要求附上 red-to-green 與前後原始指標；薄測試模組先補 characterization tests 再大改，並在獨立分支或 git worktree 驗證後才合併。",
+        en: "Drives structural rewrites while blocking reward hacking: zero deleted or skipped assertions, raw before/after metrics, red-to-green logs, honest-floor proof, Phase 1 characterization tests on thin coverage, and branch or git worktree isolation."
       },
       tpl: {
         "zh-TW": "/be-delusional 我們後端有個約 1800 行的舊 webhook 服務，結構凌亂又常漏掉重試，幫我整理一下讓它比較好維護。",
         en: "/be-delusional Our 1,800-line legacy webhook service is messy and keeps dropping retries; clean it up so it is easier to maintain."
       },
       avoid: {
-        "zh-TW": "緊急線上單行止血，或沒有測試基準可驗證的純主觀改動。",
-        en: "Emergency conservative 1-line hotfixes where minimal blast radius is genuinely required."
+        "zh-TW": "緊急線上單行止血、缺乏客觀基準的純主觀改動，或尚未先補 characterization tests 的高風險無測試正式路徑。",
+        en: "Emergency conservative 1-line hotfixes, or untested high-risk production paths unless staged behind characterization tests first."
       }
     },
     {
@@ -1654,20 +1654,20 @@ cd poteto-skill &amp;&amp; python3 scripts/validate.py
       cmdEn: "/reframe",
       pack: { "zh-TW": "獨立快捷 · Track A", en: "STANDALONE · TRACK A" },
       gate: { "zh-TW": "預設停等 · 可加 --run", en: "STOP GATE · --run OPT-IN" },
-      name: { "zh-TW": "詞窮破框（補 8–12 個專家術語）", en: "Vocabulary unlock (8-12 specialist terms)" },
-      q: { "zh-TW": "跨進陌生領域詞窮，有感覺卻講不出內行術語", en: "I lack domain vocabulary and can only describe a fuzzy feel" },
-      sub: { "zh-TW": "遊戲配樂、排版視覺、供應鏈排程、風控與設計語言", en: "Game audio, typography, supply-chain scheduling, risk modeling" },
+      name: { "zh-TW": "詞窮破框（拆歧義＋補 8–12 內行術語）", en: "Vocabulary unlock (disambiguate + 8-12 expert terms)" },
+      q: { "zh-TW": "跨進陌生領域或描述 UI/UX 手感詞窮，講不出內行術語", en: "I lack domain or UI/UX vocabulary and can only describe a fuzzy feel" },
+      sub: { "zh-TW": "UI/UX、程式開發、寫作、學習建構、K-12 互動教材、AI 影音數位人、LLM 後訓練與語音研究", en: "UI/UX, systems SWE, writing, learning/PKM, K-12 EdTech, AI media/avatars, LLM post-training, speech" },
       why: {
-        "zh-TW": "你能命名的概念，才寫得進 Prompt。Track A 先整理目標與鄰近學科的 8 到 12 個精準機制術語並附白話解釋，再挑最關鍵的 3 到 5 個重寫需求。",
-        en: "You can only prompt what you can name. Track A surfaces 8-12 specialist mechanisms with plain definitions, then rewrites your ask using the sharpest 3-5 terms."
+        "zh-TW": "你能想像並命名的概念，才要求得到。Track A 融合 Cursor pstack/reframe 流程：先拆解歧義、依實作影響力排序 8 到 12 個術語（附對 Agent 提問方式）、點出鄰近領域類比失效邊界與盲點，並經 references/INDEX.md 兩層漸進揭露按需載入對應的 8 大領域詞庫之一。",
+        en: "You can only ask for what you can imagine and name. Track A adopts pstack/reframe: disambiguates competing problems, ranks 8-12 terms by impact with agent asks, maps neighboring-field analogy breaks and blind spots, and loads at most one matching lexicon from 8 domains via references/INDEX.md."
       },
       gain: {
-        "zh-TW": "一次消除外行描述造成的溝通落差，也把學到的內行詞彙留作長期累積。",
-        en: "Eliminates vague guesswork on the first try while expanding your own domain vocabulary."
+        "zh-TW": "消除外行描述落差、避免套錯類比或編造引用，並把學到的精準英文原詞留作長期積累。",
+        en: "Replaces vague descriptions with verifiable specialist asks, flags where analogies break, and expands your own technical vocabulary."
       },
       tpl: {
-        "zh-TW": "/reframe 我不懂音樂，但想幫懸疑遊戲做有張力、能隨玩家血量變化又不吵的背景配樂。",
-        en: "/reframe I know nothing about music, but I want tense game background audio that reacts to player health without feeling noisy."
+        "zh-TW": "/reframe 下拉選單滑鼠斜移很容易不小心關掉、即時數字一直左右跳動，圖片載入時閱讀位置也會往下跳。",
+        en: "/reframe Our dropdown menu closes on diagonal mouse movement, live counters jitter horizontally, and lazy images push my reading position down."
       },
       avoid: {
         "zh-TW": "領域術語與實作規格都已經很精準的既有任務。",
@@ -1827,12 +1827,12 @@ cd poteto-skill &amp;&amp; python3 scripts/validate.py
         en: "Tame ceiling: AI extracts a few helpers and wraps a try/catch; the 1,800 lines and restart-drop bug class remain untouched."
       },
       after: {
-        "zh-TW": "- 先量測 1800 行基線、既有測試與 git log 歷史重試 bug，以單一持久化狀態機取代散落分支，刪除至少 60% 有效程式碼壓到 <= 700 行，不新增無關功能。\n- 把歷史 bug 與崩潰重啟、timeout、5xx、429、重複投遞、亂序全部轉為自動化屬性與故障注入測試，漏重試為 0。\n- 硬不變量：既有路由、簽章、狀態碼與冪等語意 100% 等價；嚴禁刪除、跳過或放寬既有測試，也禁止靠壓行湊數。\n- 務必 be empirical / prove empirically：貼出前後 LOC 與 git diff --stat、測試數只增不減的原始輸出、red-to-green 紀錄；撞上不可刪減的外部協議上限時逐檔舉證停在誠實下限。",
-        en: "- Measure baseline LOC, test count, and git log retry bugs first; collapse scattered handlers into one durable state machine, cutting 60%+ non-comment lines to <= 700 LOC with zero unrelated features.\n- Turn every historical retry bug plus crash, timeout, 5xx, 429, duplicate, and out-of-order delivery into property/fault-injection tests with 0 dropped retries.\n- Hard invariant: 100% identical routes, signatures, status codes, and idempotency; zero deleted, skipped, or weakened tests and no formatting tricks.\n- Be empirical / prove empirically: attach before/after LOC, git diff --stat, raw test output (count >= baseline), and red-to-green logs; if protocol rules cap deletion, prove the honest floor per file."
+        "zh-TW": "- 在獨立分支或 git worktree 先量測 1800 行基線、測試覆蓋率與 git log 歷史重試 bug；若既有測試薄弱，先於 Phase 1 補 characterization tests 鎖住行為基線，再進 Phase 2 以單一持久化狀態機刪除至少 60% 有效程式碼壓到 <= 700 行，不新增無關功能。\n- 把歷史 bug 與崩潰重啟、timeout、5xx、429、重複投遞、亂序全部轉為自動化屬性與故障注入測試，漏重試為 0。\n- 硬不變量：既有路由、簽章、狀態碼與冪等語意 100% 等價；嚴禁刪除、跳過或放寬既有測試，也禁止靠壓行湊數。\n- 務必 be empirical / prove empirically：貼出前後 LOC 與 git diff --stat、測試數只增不減的原始輸出與 red-to-green 紀錄，全部通過才合併；撞上不可刪減的外部協議上限時逐檔舉證停在誠實下限。",
+        en: "- Work in a dedicated branch or git worktree. Measure baseline LOC, test coverage, and git log retry bugs first; if tests are thin, lock current behavior with Phase 1 characterization tests before Phase 2 collapses scattered handlers into one durable state machine, cutting 60%+ non-comment lines to <= 700 LOC with zero unrelated features.\n- Turn every historical retry bug plus crash, timeout, 5xx, 429, duplicate, and out-of-order delivery into property/fault-injection tests with 0 dropped retries.\n- Hard invariant: 100% identical routes, signatures, status codes, and idempotency; zero deleted, skipped, or weakened tests and no formatting tricks.\n- Be empirical / prove empirically: attach before/after LOC, git diff --stat, raw test output (count >= baseline), and red-to-green logs before merging; if protocol rules cap deletion, prove the honest floor per file."
       },
       payoff: {
-        "zh-TW": "實測盲測效果：解除 50% 機械錨定、零客套廢話、防作弊護欄完整。",
-        en: "Verified in blind A/B test: bold, concise 4-bullet prompt with full anti-reward-hacking proof bar."
+        "zh-TW": "實測盲測效果：解除 50% 機械錨定、補齊薄測試前置閘門與 worktree 隔離，防作弊護欄完整。",
+        en: "Verified in blind tests: stages characterization tests on thin coverage, isolates in a worktree, and enforces full anti-reward-hacking proof."
       }
     },
     {
@@ -1905,6 +1905,29 @@ cd poteto-skill &amp;&amp; python3 scripts/validate.py
       }
     },
     {
+      id: "vocab-uiux",
+      tag: { "zh-TW": "UI/UX", en: "UI/UX" },
+      title: { "zh-TW": "UI/UX 手感詞窮命名", en: "Naming UI/UX Feel & Bugs" },
+      skill: "/reframe (Track A)",
+      gate: { "zh-TW": "拆歧義 · 按需 UI 詞庫", en: "DISAMBIGUATE · LEXICON" },
+      before: {
+        "zh-TW": "「下拉選單滑鼠斜移就誤關、即時數字一直左右跳動、圖片載入時閱讀位置往下推。」",
+        en: '"Our dropdown closes on diagonal mouse moves, live numbers jitter sideways, and loading images shove my scroll position down."'
+      },
+      whyFail: {
+        "zh-TW": "詞窮瓶頸：「修一下手感、讓介面更順」只會換來隨便加 setTimeout 或固定寬度，漏掉真正的瀏覽器與 HCI 機制。",
+        en: "Vocabulary bottleneck: 'fix the feel and make it smoother' produces brittle setTimeout hacks while missing the real HCI and browser mechanisms."
+      },
+      after: {
+        "zh-TW": "【先拆歧義＋依影響力排序術語（按需載入 ui-ux-lexicon.md）】\n1. Steering law + hover intent + hysteresis（斜移安全三角與進退不同門檻，取代硬寫延遲）\n2. scroll anchoring（overflow-anchor 與預留圖片長寬比，消除 CLS 跳動）\n3. tabular-nums（font-variant-numeric: tabular-nums 鎖定等寬數字）\n【鄰近領域邊界】遊戲手感的 coyote time 概念可借進選單寬限期，但 hitstop 停頓不可套進工具選單。\n【盲點提醒】補上鍵盤 focus management 與觸控 pointercancel 回滾。\n【4 要素改寫】在 NavMenu 與 LiveTable 實作安全三角 hover intent、tabular-nums 與圖片預留尺寸；驗收標準為斜移 20 次 0 誤關、CLS = 0、數字寬度 0 抖動，並附 Playwright 實測與錄影證據。",
+        en: "[Disambiguate + Impact-Ranked Terms (via on-demand ui-ux-lexicon.md)]\n1. Steering law + hover intent + hysteresis (safe-triangle corridor and separate enter/exit thresholds)\n2. scroll anchoring (overflow-anchor + intrinsic image dimensions to eliminate layout shift)\n3. tabular-nums (font-variant-numeric: tabular-nums to stop digit jitter)\n[Analogy Break] Game feel's coyote time transfers as a grace window, but hitstop breaks utility menu speed.\n[Blind Spots] Add keyboard focus management and pointercancel rollback.\n[4-Element Rewrite] Implement safe-triangle hover intent, tabular-nums, and reserved media dimensions in NavMenu and LiveTable; Pass bar: 0/20 diagonal mis-closes, CLS = 0, 0px counter jitter, verified empirically with Playwright traces."
+      },
+      payoff: {
+        "zh-TW": "兩層漸進揭露：非相關領域零負擔，命中 8 大詞庫（含 UI/UX、K-12 互動教材、LLM 後訓練、語音等）才按需讀取單一參考檔。",
+        en: "Two-tier progressive disclosure: zero cost on unrelated domains, loading at most one of 8 domain lexicons on demand."
+      }
+    },
+    {
       id: "vocab-audio",
       tag: { "zh-TW": "非工程", en: "NON-CODE" },
       title: { "zh-TW": "陌生領域詞窮補術語", en: "Unfamiliar Domain Vocabulary Unlock" },
@@ -1973,9 +1996,9 @@ cd poteto-skill &amp;&amp; python3 scripts/validate.py
       tag: { "zh-TW": "同軸推高 10x–100x 或刪減 50%+，綁定不變量與實證防作弊", en: "Push 10x-100x or cut 50%+ on the same axis with invariants & empirical proof" },
       code: { "zh-TW": "老模組瘦身重構、CI / 查詢效能加速、歷史 Bug 轉屬性測試、並行不變量反例", en: "Legacy slimming, CI/query speedups, git-log property tests, concurrency counterexamples" },
       noncode: { "zh-TW": "提案簡報砍半＋高層邏輯攻防、合約找漏洞、SOP 關卡壓時、退稿防呆系統化", en: "Cutting decks 50% + logic flaws, contract loophole sweeps, SOP streamlining, audit checklists" },
-      gain: { "zh-TW": "打破 AI 最小補丁慣性，禁止刪測或放寬斷言，並要求附上前後原始資料與誠實下限。", en: "Breaks band-aid habits while blocking test-skipping and requiring raw before/after proof + honest floor." },
-      avoid: { "zh-TW": "緊急單行止血熱修，或缺乏客觀驗證標準的純抒情安撫寫作。", en: "Conservative 1-line hotfixes or subjective lyrical/diplomatic prose." },
-      lines: "93L"
+      gain: { "zh-TW": "打破 AI 最小補丁慣性，薄測試先補 characterization tests 再大改、於獨立分支或 worktree 隔離驗證，嚴禁刪測或放寬斷言。", en: "Breaks band-aid habits, stages characterization tests on thin coverage, isolates refactors in a worktree, and blocks test-skipping." },
+      avoid: { "zh-TW": "緊急單行止血熱修、無測試基準的純主觀改動，或尚未補測的高風險正式路徑。", en: "Conservative 1-line hotfixes, subjective prose, or untested high-risk production paths without Phase 1 tests." },
+      lines: "97L"
     },
     {
       cmd: "/sharpen",
@@ -1994,12 +2017,12 @@ cd poteto-skill &amp;&amp; python3 scripts/validate.py
       cat: "shortcut",
       pack: { "zh-TW": "獨立快捷", en: "SHORTCUT" },
       packCls: "",
-      tag: { "zh-TW": "雙軌破框：Track A 詞窮補術語 / Track B Move 37 三架構比選", en: "Dual track: Track A Vocabulary Unlock or Track B Move 37 architecture options" },
-      code: { "zh-TW": "質疑第一直覺架構（加快取、建微服務、寫複雜後台），對照 Direct / Elimination / Move 37", en: "Challenging preconceived architectures (caches, microservices, complex admin UIs)" },
-      noncode: { "zh-TW": "陌生領域詞窮（音效、排版、風控、營運設計）補 8–12 個內行術語，或打破僵化流程假設", en: "Unfamiliar domains (audio, typography, risk, ops) needing 8-12 expert terms or fresh workflow framing" },
-      gain: { "zh-TW": "消除外行溝通隔閡或砍掉數週過度工程；簡單方案勝出時直接誠實推薦。", en: "Unlocks specialist language or eliminates over-engineering; honestly recommends Direct when simpler wins." },
+      tag: { "zh-TW": "雙軌破框：Track A 拆歧義補術語（含 8 大領域按需詞庫）/ Track B Move 37", en: "Dual track: Track A disambiguates & unlocks terms (+ 8 domain lexicons) / Track B Move 37" },
+      code: { "zh-TW": "UI/UX、系統工程、AI 影音數位人、LLM 後訓練與資料集、語音模型詞窮命名，或質疑第一直覺架構比選三方案", en: "Naming UI/UX, SWE, AI media/avatars, LLM post-training, or speech terms on demand, or challenging preconceived architectures" },
+      noncode: { "zh-TW": "寫作編輯、自主學習與知識建構、K-12 互動教學網頁／影片／診斷評量與測後補救，或陌生領域詞窮破框", en: "Writing, learning/PKM, K-12 interactive web lessons/videos/diagnostics/remediation, or any unfamiliar domain" },
+      gain: { "zh-TW": "依影響力排序術語、標出對 Agent 提問方式與類比界線；平時零詞表負擔，簡單方案勝出時直接誠實推薦。", en: "Impact-ranked specialist asks with analogy limits and zero idle context cost; honestly recommends Direct when simpler wins." },
       avoid: { "zh-TW": "已拍板定案的實作或純格式化機械編輯。", en: "Settled implementations or routine mechanical formatting." },
-      lines: "97L"
+      lines: "97L + 8 refs"
     },
     {
       cmd: "/poteto restate",

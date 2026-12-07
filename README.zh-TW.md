@@ -34,7 +34,7 @@
 | `/poteto` | 主入口技能 | 不確定該用哪種模式，或呼叫以下全部 7 種模式 | 診斷瓶頸並自動分流，執行共用原則與 `restate`、`interview`、`prototype`、`audit` 路由 |
 | `/be-delusional` | 獨立快捷技能 | 原本需求偏保守，只會換來局部小改動 | 保守上限、10x 至 100x 槓桿（量級躍升、激進刪減、全面系統化、證明或反例）、硬性不變量、實證門檻與誠實下限 |
 | `/sharpen` | 獨立快捷技能 | 需求太空泛太淺，想把任務變深但不膨脹範圍 | 指定領域、頂尖專家多做的 2 到 3 個動作、最原始一手材料、具名方法工具、外部 Pass/Fail 驗證 |
-| `/reframe` | 獨立快捷技能 | 詞窮不會描述，或一開頭就鎖死在直覺方案 | 自動分流：軌道 A 補 8 到 12 個專家術語與鄰近學科重寫；軌道 B 走 `Move 37`（真實問題、隱藏假設、Direct / Upstream / Move 37 三架構比選） |
+| `/reframe` | 獨立快捷技能 | 詞窮不會描述，或一開頭就鎖死在直覺方案 | 自動分流：軌道 A 拆解歧義、依實作影響力排序 8 到 12 個專家術語（附對 Agent 提問方式、鄰近領域類比失效邊界、盲點，以及經 `references/INDEX.md` 按需載入的 8 大領域詞庫）；軌道 B 走 `Move 37`（真實問題、隱藏假設、Direct / Upstream / Move 37 三架構比選） |
 | `/poteto restate` | 主入口子模式 | 背景很長、語音草稿雜亂或高風險需求 | 白話重述真實目標、解決的問題、流程邊界與 1 到 3 個盲點，永遠停等確認 |
 | `/poteto interview` | 主入口子模式 | 判斷標準與品味仍在腦中，尚未講清楚 | 一次問 1 題（決策、一手資料源、驗收標準、求助邊界），帶 2 到 3 個具體例子確認後輸出 4 要素規格 |
 | `/poteto prototype` | 主入口子模式 | 團隊或 Agent 對抽象計畫空轉辯論 | 設計 2 到 3 個隔離的最小可執行原型與實跑 Pass/Fail 記分板，用實測資料拍板 |
@@ -150,42 +150,48 @@ cp -R skills/poteto skills/be-delusional skills/sharpen skills/reframe ~/.claude
   2. **Upstream / Elimination Move**：在寫入端維護預先彙總表或 materialized view，直接免除耗時查詢。
   3. **Move 37**：將唯讀快照以 DuckDB / SQLite 同步至邊緣節點或客戶端，讀取時不佔用主資料庫負載。
 
-#### 6. 用可執行原型取代抽象計畫爭論（`/poteto prototype`）
+#### 6. 幫 UI/UX 互動手感與介面詞窮命名（`/reframe` 軌道 A + 按需詞庫）
+
+* **原本寫法**：`下拉選單很容易不小心關掉、即時數字一直跳動，而且圖片載入時畫面會整段往下跳。`
+* **呼叫方式**：`/reframe 下拉選單很容易不小心關掉、即時數字一直跳動，而且圖片載入時畫面會整段往下跳。`
+* **改寫效果**：軌道 A 按需載入 `skills/reframe/references/ui-ux-lexicon.md`，拆解指標互動、版面穩定度與字體排版三類問題，依實作影響力排序術語（`Steering law`、`hover intent`、`hysteresis`、`tabular-nums`、`scroll anchoring`、`interruptible animation`），點出遊戲手感如 `coyote time` 搬進工具選單時的類比界線與遺漏盲點（`focus management`、`pointercancel`），再重寫成可驗收的 4 要素前端指令。
+
+#### 7. 用可執行原型取代抽象計畫爭論（`/poteto prototype`）
 
 * **呼叫方式**：`/poteto prototype 搜尋排序一直爭論該用 BM25 混向量還是 LLM reranker。`
 * **改寫效果**：設計 2 到 3 個隔離的最小可執行原型，在固定評測查詢集上實跑延遲與 NDCG 指標，用實測資料拍板。
 
-#### 7. 精簡專案規則檔與過時提示詞（`/poteto audit`）
+#### 8. 精簡專案規則檔與過時提示詞（`/poteto audit`）
 
 * **呼叫方式**：`/poteto audit 幫我健檢專案裡的 AGENTS.md、CLAUDE.md 與本地技能檔。`
 * **改寫效果**：先盤點專案內所有指令檔與 harness 提示詞，再依 6 條規則（`A1` 至 `A6`）逐檔檢查：應升格進 lint 或 CI 的文字規則、缺範圍與理由的絕對禁令、舊模型防禦冗詞、無條件派發規則、破壞 Prompt Cache 的改寫與規則衝突。報告逐筆附上 `file:line` 後停等確認，不直接改檔。
 
 ### 非程式碼場景（寫作、提案、研究、營運流程）
 
-#### 8. 縮減提案篇幅與邏輯檢查（`/be-delusional`）
+#### 9. 縮減提案篇幅與邏輯檢查（`/be-delusional`）
 
 * **原本寫法**：`幫我把這份 Q3 產品提案潤色得更有說服力。`
 * **呼叫方式**：`/be-delusional 幫我把這份 Q3 產品提案潤色得更有說服力。`
 * **改寫效果**：要求字數或頁數砍半，且核心結論與關鍵資料不得遺漏。同時列出 5 個決策者最可能當場質疑的邏輯漏洞，逐條標出原稿段落出處（`prove empirically`）。
 
-#### 9. 深度文獻或產業研究（`/sharpen`）
+#### 10. 深度文獻或產業研究（`/sharpen`）
 
 * **原本寫法**：`幫我摘要間歇性斷食的最新研究。`
 * **呼叫方式**：`/sharpen 幫我摘要間歇性斷食的最新研究。`
 * **改寫效果**：避開二手科普文章，直接檢視原始臨床試驗（RCT）的方法章節、樣本脫落率、效果量與預註冊終點指標，並以樣本數與經費來源交叉核對作為外部驗證標準。
 
-#### 10. 陌生領域詞窮破框（`/reframe` 軌道 A：補專家術語）
+#### 11. 陌生領域詞窮破框（`/reframe` 軌道 A：補專家術語）
 
 * **原本寫法**：`我不懂音樂，但想幫遊戲做有張力又不吵的背景配樂。`
 * **呼叫方式**：`/reframe 我不懂音樂，但想幫遊戲做有張力又不吵的背景配樂。`
-* **改寫效果**：從遊戲音效與電影配樂抽出 8 到 12 個領域術語（如 adaptive vertical remixing、ostinato、spectral masking、動態壓縮、低中頻留白、diegetic cues）並附白話解釋。再挑出最關鍵的 3 到 5 個術語，重寫成明確需求。
+* **改寫效果**：先拆解可能對應的音效問題，從遊戲音效與電影配樂依影響力排序抽出 8 到 12 個領域術語（如 adaptive vertical remixing、ostinato、spectral masking、動態壓縮、低中頻留白、diegetic cues），附上白話定義、對 Agent 提問方式與鄰近領域類比邊界，再挑最關鍵的 3 到 5 個術語重寫成明確需求。
 
-#### 11. 雜亂背景與語音稿對齊（`/poteto restate`）
+#### 12. 雜亂背景與語音稿對齊（`/poteto restate`）
 
 * **呼叫方式**：`/poteto restate` 後貼上一大段口語脈絡或零散需求。
 * **改寫效果**：不急著動手，先用白話重述你的真實目標、要解的問題、範圍邊界與 1 到 3 個模糊點，等你確認後才執行。
 
-#### 12. 盤點隱性規則以自動化日常工作（`/poteto interview`）
+#### 13. 盤點隱性規則以自動化日常工作（`/poteto interview`）
 
 * **呼叫方式**：`/poteto interview 幫我把每週五整理發版週報的流程自動化。`
 * **改寫效果**：一次只問 1 題，逐步釐清決策規則、一手資訊來源、品質檢查方式與求助邊界。接著帶 2 到 3 個實際案例校準標準，最後產出 4 要素自動化規格。
@@ -221,7 +227,17 @@ poteto-skill/
     ├── sharpen/
     │   └── SKILL.md
     ├── reframe/
-    │   └── SKILL.md
+    │   ├── SKILL.md
+    │   └── references/
+    │       ├── INDEX.md
+    │       ├── ui-ux-lexicon.md
+    │       ├── swe-systems-lexicon.md
+    │       ├── writing-lexicon.md
+    │       ├── learning-pkm-lexicon.md
+    │       ├── k12-edtech-lexicon.md
+    │       ├── genai-media-avatar-lexicon.md
+    │       ├── llm-posttrain-data-lexicon.md
+    │       └── speech-audio-lexicon.md
     └── explain-this/       # 選配附帶技能（--with-explain-this）
         ├── LICENSE
         ├── SKILL.md
@@ -235,5 +251,6 @@ poteto-skill/
 
 ## 致謝與來源
 
-* Lauren Tan（`@poteto`）的公開推文與提示詞心法。
+* Lauren Tan（`@poteto`）的公開推文、提示詞心法與 Cursor `pstack` `/reframe` 設計。
+* `skills/reframe/references/ui-ux-lexicon.md` 的 UI/UX 互動詞彙索引受 Lauren Tan（`@poteto`）與 Jace（`@JaceSpidoodle`）公開貼文啟發。
 * `DannyMac180/skills`（MIT License，Copyright (c) 2026 Dan McAteer）：參考其 `be-delusional`、`be-ambitious`（改編自 Felix Rieseberg）、`move-37` 與 `fable-5-2-prompt-audit` 的唯讀審查流程，並選配收錄 `explain-this` 學習技能。

@@ -92,6 +92,30 @@ def validate() -> list[str]:
         if not (refs_dir / ref).is_file():
             errors.append(f"poteto/references: missing {ref}")
 
+    reframe_refs = SKILLS_DIR / "reframe" / "references"
+    expected_reframe_refs = (
+        "INDEX.md",
+        "ui-ux-lexicon.md",
+        "swe-systems-lexicon.md",
+        "writing-lexicon.md",
+        "learning-pkm-lexicon.md",
+        "k12-edtech-lexicon.md",
+        "genai-media-avatar-lexicon.md",
+        "llm-posttrain-data-lexicon.md",
+        "speech-audio-lexicon.md",
+    )
+    for ref in expected_reframe_refs:
+        if not (reframe_refs / ref).is_file():
+            errors.append(f"reframe/references: missing {ref}")
+    index_md = reframe_refs / "INDEX.md"
+    if index_md.is_file():
+        for match in LINK_RE.finditer(index_md.read_text(encoding="utf-8")):
+            target = match.group(1).strip()
+            if target.startswith(("http://", "https://", "#")):
+                continue
+            if not (reframe_refs / target).resolve().exists():
+                errors.append(f"reframe/references/INDEX.md: broken relative link {target!r}")
+
     explain_dir = SKILLS_DIR / "explain-this"
     for required in (
         "LICENSE",
