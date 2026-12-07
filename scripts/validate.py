@@ -88,9 +88,25 @@ def validate() -> list[str]:
                 )
 
     refs_dir = SKILLS_DIR / "poteto" / "references"
-    for ref in ("axioms.md", "restate.md", "interview.md", "prototype-plan.md", "audit.md"):
-        if not (refs_dir / ref).is_file():
+    poteto_refs = (
+        "axioms.md",
+        "restate.md",
+        "interview.md",
+        "prototype-plan.md",
+        "audit.md",
+        "audit-ablation.md",
+    )
+    for ref in poteto_refs:
+        ref_path = refs_dir / ref
+        if not ref_path.is_file():
             errors.append(f"poteto/references: missing {ref}")
+            continue
+        for match in LINK_RE.finditer(ref_path.read_text(encoding="utf-8")):
+            target = match.group(1).strip()
+            if target.startswith(("http://", "https://", "#")):
+                continue
+            if not (refs_dir / target).resolve().exists():
+                errors.append(f"poteto/references/{ref}: broken relative link {target!r}")
 
     reframe_refs = SKILLS_DIR / "reframe" / "references"
     expected_reframe_refs = (

@@ -7,13 +7,14 @@ description: >-
   version, not bigger), reframe (vocabulary unlock or 3-move structural reframing),
   restate (plain-language alignment before acting), interview (one-question-at-a-time
   spec discovery), prototype-plan (2-3 parallel runnable experiments instead of
-  abstract debates), or audit (read-only pruning of stale prompt, skill, and
-  instruction files). Enforces 4-element crisp prompts, anti-quick-fix discipline,
+  abstract debates), or audit (read-only byte-size 3-bucket triage + A1-A6
+  pruning of prompts, skills, specs, and rules, plus optional --ablate blinded
+  ablation eval). Enforces 4-element crisp prompts, anti-quick-fix discipline,
   and codebase-as-memory guardrails.
   USE WHEN: /poteto, "poteto", "upgrade this prompt", "restate my goal",
   "interview me before building", "prototype instead of planning", "audit my prompts",
-  "prune CLAUDE.md", "stop quick fixes", 提示詞升級、先複述對齊、反向採訪、
-  原型即規劃、規則健檢、精簡提示詞檔、反小修小補、用 @poteto 心法重寫.
+  "prune CLAUDE.md", "ablate my skills", "stop quick fixes", 提示詞升級、先複述對齊、
+  反向採訪、原型即規劃、規則健檢、精簡提示詞檔、消融評測、上下文健檢、反小修小補、用 @poteto 心法重寫.
 ---
 
 # Poteto Prompt Craft
@@ -55,7 +56,7 @@ first so outputs cite real surfaces instead of guesses.
 | `restate` | Context is long, messy, or high-stakes; restate goal, problem, and flow in plain language before touching anything. | [references/restate.md](./references/restate.md) |
 | `interview` | Implicit rules, edge cases, or decision criteria are still in the user's head; interview one question at a time, then test understanding with concrete examples. | [references/interview.md](./references/interview.md) |
 | `prototype` | Team or agent is debating abstract plans without code; design 2-3 minimal runnable prototypes with Pass/Fail experiments. | [references/prototype-plan.md](./references/prototype-plan.md) |
-| `audit` | Repo prompts, skills, `AGENTS.md`/`CLAUDE.md`, or harness rules feel bloated or outdated; run a read-only 6-check pruning audit with `file:line` findings. | [references/audit.md](./references/audit.md) |
+| `audit` | Repo prompts, skills, `AGENTS.md`/`CLAUDE.md`, spec docs, or harness rules feel bloated or unproven; run read-only byte-size 3-bucket triage + 6-check audit (`A1`-`A6`), plus optional `--ablate` blinded ablation eval. | [references/audit.md](./references/audit.md) |
 
 When the user calls `/poteto` without naming a mode, diagnose the bottleneck in
 one sentence, pick the single sharpest mode above, read its guide, and run it.

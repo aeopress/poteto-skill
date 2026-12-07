@@ -1,6 +1,6 @@
 # poteto-skill
 
-[English](README.md) | 繁體中文（台灣） | [互動技能武器指南（`docs/index.html`）](https://aeopress.github.io/poteto-skill/)
+[English](README.md) | 繁體中文（台灣） | [新技能詳細使用指南](docs/usage-guide.zh-TW.md) | [互動技能武器指南（`docs/index.html`）](https://aeopress.github.io/poteto-skill/)
 
 ![poteto-skill：將保守需求升級為可實證的 4 要素 Prompt](assets/readme-hero.png)
 
@@ -38,7 +38,7 @@
 | `/poteto restate` | 主入口子模式 | 背景很長、語音草稿雜亂或高風險需求 | 白話重述真實目標、解決的問題、流程邊界與 1 到 3 個盲點，永遠停等確認 |
 | `/poteto interview` | 主入口子模式 | 判斷標準與品味仍在腦中，尚未講清楚 | 一次問 1 題（決策、一手資料源、驗收標準、求助邊界），帶 2 到 3 個具體例子確認後輸出 4 要素規格 |
 | `/poteto prototype` | 主入口子模式 | 團隊或 Agent 對抽象計畫空轉辯論 | 設計 2 到 3 個隔離的最小可執行原型與實跑 Pass/Fail 記分板，用實測資料拍板 |
-| `/poteto audit` | 主入口子模式 | `AGENTS.md`、`CLAUDE.md`、`SKILL.md` 或 harness 提示詞過時膨脹 | 唯讀執行 6 條跨模型審查（`A1` 至 `A6`），逐筆附 `file:line` 與 `promote`/`remove`/`rewrite`/`test` 建議，永遠停等確認 |
+| `/poteto audit` | 主入口子模式 | `AGENTS.md`、`CLAUDE.md`、`SKILL.md`、規格文件或 harness 提示詞過時膨脹，或想驗證文字是否值得佔用上下文 | 階段 1 唯讀執行位元組盤點、三分類主張篩子（重述程式／可機械化／不可化約判斷）與 `A1` 至 `A6` 規則檢查（逐筆附 `file:line`）；階段 2 可按需加 `--ablate` 跑 A/B/C 盲測消融評測，全程停等確認 |
 | `explain-this`（選配） | 選配獨立技能 | 想真正讀懂論文、PDF、文章或程式碼庫，而不只看摘要 | 依個人學習檔（`~/.explain-this/LEARNER.md`）解說、附原稿測驗與 SM-2 間隔複習卡片 |
 
 ## 安裝方式
@@ -109,9 +109,12 @@ cp -R skills/poteto skills/be-delusional skills/sharpen skills/reframe ~/.claude
 /poteto interview <想自動化的日常人工流程>
 /poteto prototype <爭論不休的幾個設計方案>
 /poteto audit <可選填專案目錄或要健檢的規則檔>
+/poteto audit --ablate <可選填範圍，執行階段 2 盲測消融評測>
 ```
 
 若希望改寫完直接執行，可在指令末尾加上 `--run` 或「直接執行」。`restate`、`interview` 與 `audit` 則永遠停下來等待確認。
+
+想看近期新增與升級功能的完整步驟、機制與實戰範例（`/reframe` 8 大領域按需詞庫、`/be-delusional` 薄測試前置閘門與 `git worktree` 隔離、`/poteto audit` 唯讀規則健檢、選配 `explain-this` 學習迴路與跨技能組合技），請見 [新技能與升級功能詳細使用指南（`docs/usage-guide.zh-TW.md`）](docs/usage-guide.zh-TW.md)。
 
 ## 應用場景與實戰範例
 
@@ -161,10 +164,10 @@ cp -R skills/poteto skills/be-delusional skills/sharpen skills/reframe ~/.claude
 * **呼叫方式**：`/poteto prototype 搜尋排序一直爭論該用 BM25 混向量還是 LLM reranker。`
 * **改寫效果**：設計 2 到 3 個隔離的最小可執行原型，在固定評測查詢集上實跑延遲與 NDCG 指標，用實測資料拍板。
 
-#### 8. 精簡專案規則檔與過時提示詞（`/poteto audit`）
+#### 8. 精簡專案規則檔、規格文件與驗證上下文價值（`/poteto audit`／`--ablate`）
 
-* **呼叫方式**：`/poteto audit 幫我健檢專案裡的 AGENTS.md、CLAUDE.md 與本地技能檔。`
-* **改寫效果**：先盤點專案內所有指令檔與 harness 提示詞，再依 6 條規則（`A1` 至 `A6`）逐檔檢查：應升格進 lint 或 CI 的文字規則、缺範圍與理由的絕對禁令、舊模型防禦冗詞、無條件派發規則、破壞 Prompt Cache 的改寫與規則衝突。報告逐筆附上 `file:line` 後停等確認，不直接改檔。
+* **呼叫方式**：`/poteto audit 幫我健檢專案裡的 AGENTS.md、CLAUDE.md、規格文件與本地技能檔。`（若要實證哪些文字真的幫得上忙，可加 `--ablate`）。
+* **改寫效果**：階段 1 先盤點全部面向代理的文字檔與位元組大小，依三分類主張篩子（重述程式碼或型別直接刪除、可機械化強制執行轉進 lint／型別／測試、無法化約的判斷列入保留候選）加上 `A1` 至 `A6` 審查（含 Prompt Cache 失效與規則衝突），逐筆附 `file:line` 後唯讀停等。加 `--ablate` 時按需讀取 `skills/poteto/references/audit-ablation.md`，先提出預先登記淘汰門檻、A/B/C 三條件各 3 次隔離複本與成本估算等你核准，再產出對話紀錄開啟率與盲測評審計分卡，同樣停等確認才刪檔。
 
 ### 非程式碼場景（寫作、提案、研究、營運流程）
 
@@ -209,7 +212,8 @@ poteto-skill/
 │   ├── readme-hero.png
 │   └── social-preview.png
 ├── docs/
-│   └── index.html          # 單檔雙語互動選刀器與技能武器指南
+│   ├── index.html          # 單檔雙語互動選刀器與技能武器指南
+│   └── usage-guide.zh-TW.md # 新技能與升級功能詳細使用指南（繁體中文）
 ├── scripts/
 │   ├── install.sh
 │   └── validate.py
@@ -218,6 +222,7 @@ poteto-skill/
     │   ├── SKILL.md
     │   └── references/
     │       ├── audit.md
+    │       ├── audit-ablation.md
     │       ├── axioms.md
     │       ├── interview.md
     │       ├── prototype-plan.md

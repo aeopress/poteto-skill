@@ -1791,22 +1791,22 @@ cd poteto-skill &amp;&amp; python3 scripts/validate.py
       gate: { "zh-TW": "audit 永遠唯讀停等", en: "AUDIT ALWAYS READ-ONLY" },
       name: { "zh-TW": "規則檔瘦身健檢 / 深度閱讀內化", en: "Instruction pruning / deep artifact study" },
       q: { "zh-TW": "規則檔越寫越肥想健檢，或想真正讀懂論文與陌生程式碼庫", en: "Prune bloated AGENTS.md / skills, or genuinely absorb a paper or codebase" },
-      sub: { "zh-TW": "/poteto audit（6 條唯讀健檢）或選配 explain-this（個人學習檔 + SM-2 複習）", en: "/poteto audit (read-only A1-A6) or opt-in explain-this (learner profile + SM-2)" },
+      sub: { "zh-TW": "/poteto audit（位元組三分類 + A1–A6 + 可選 --ablate 盲測消融）或選配 explain-this", en: "/poteto audit (byte-size 3-bucket + A1-A6 + optional --ablate) or opt-in explain-this" },
       why: {
-        "zh-TW": "規則檔膨脹時，用 /poteto audit 逐筆列出 file:line 並把該進 lint/CI 的規則往上提，全程絕不自動改檔；想讀懂論文或陌生專案，則用選配 explain-this 依 ~/.explain-this/LEARNER.md 解說並出題測驗。",
-        en: "Use /poteto audit for read-only A1-A6 pruning with file:line citations. Use opt-in explain-this for profile-shaped explanations, artifact-grounded quizzes, and SM-2 spaced repetition."
+        "zh-TW": "規則檔或規格膨脹時，用 /poteto audit 先盤點位元組、依三分類篩子（重述程式／可進 CI／不可化約）與 A1–A6 唯讀健檢，再視需要加 --ablate 跑 A/B/C 盲測消融驗證上下文價值；想讀懂論文或陌生專案，則用選配 explain-this。",
+        en: "Use /poteto audit for read-only byte-size inventory, 3-bucket triage (restates code / enforceable / irreducible), and A1-A6 checks, plus optional --ablate blinded A/B/C ablation. Use opt-in explain-this for profile-shaped study and SM-2 quizzes."
       },
       gain: {
-        "zh-TW": "前者清掉稀釋注意力的過時提示詞與快取殺手；後者避免看完摘要轉頭就忘的假性理解。",
-        en: "Audit removes stale rules and cache-breakers; explain-this turns passive skimming into retained understanding."
+        "zh-TW": "前者清掉重述程式碼的死文字、快取殺手與零開啟的冗餘 skill；後者避免看完摘要轉頭就忘的假性理解。",
+        en: "Audit removes dead prose, cache-breakers, and unused skills with empirical scorecards; explain-this turns passive skimming into retained understanding."
       },
       tpl: {
-        "zh-TW": "/poteto audit 幫我唯讀健檢這個專案裡的 AGENTS.md、CLAUDE.md 與本地 SKILL.md。\n\n# 或啟用選配學習技能後：\n帶我讀懂這篇論文，並出題考我：[貼上路徑或連結]",
-        en: "/poteto audit Run a read-only audit on AGENTS.md, CLAUDE.md, and local skills in this repo.\n\n# Or with opt-in explain-this:\nexplain this paper and quiz me: [path or link]"
+        "zh-TW": "/poteto audit 幫我唯讀健檢這個專案裡的 AGENTS.md、CLAUDE.md、規格檔與本地 SKILL.md。\n# 進階盲測驗證剩餘 skill 值不值得留：\n/poteto audit --ablate\n\n# 或啟用選配學習技能後：\n帶我讀懂這篇論文，並出題考我：[貼上路徑或連結]",
+        en: "/poteto audit Run a read-only audit on AGENTS.md, CLAUDE.md, spec docs, and local skills in this repo.\n# Stage 2 blinded ablation for surviving skills:\n/poteto audit --ablate\n\n# Or with opt-in explain-this:\nexplain this paper and quiz me: [path or link]"
       },
       avoid: {
-        "zh-TW": "audit 絕不自動套用修改；explain-this 不適用於只想看 3 行 TL;DR 懶人包。",
-        en: "audit never edits without per-item sign-off; explain-this is not for quick TL;DR skimming."
+        "zh-TW": "audit 絕不自動改檔或未核准預算就開跑消融；explain-this 不適用於只想看 3 行 TL;DR 懶人包。",
+        en: "audit never edits or launches ablation runs without approval; explain-this is not for quick TL;DR skimming."
       }
     }
   ];
@@ -1986,7 +1986,7 @@ cd poteto-skill &amp;&amp; python3 scripts/validate.py
       noncode: { "zh-TW": "任何跨部門專案起手式，想確認該先複述、採訪、深化還是破框", en: "Any cross-functional brief where you need to pick alignment vs. sharpening vs. reframing" },
       gain: { "zh-TW": "只記一個指令就能駕馭全套武器，且內建 Start with nothing 節制機制不硬改寫。", en: "One entry point for the whole suite, with fast-exit discipline so simple tasks run immediately." },
       avoid: { "zh-TW": "已明確知道要直接叫哪個獨立快捷技能時，直接打快捷更短。", en: "Skip the router when you already know which standalone shortcut you want." },
-      lines: "80L"
+      lines: "81L"
     },
     {
       cmd: "/be-delusional",
@@ -2065,12 +2065,12 @@ cd poteto-skill &amp;&amp; python3 scripts/validate.py
       cat: "submode",
       pack: { "zh-TW": "子模式", en: "SUB-MODE" },
       packCls: "hub",
-      tag: { "zh-TW": "唯讀健檢專案規則檔與過時提示詞（A1–A6 跨模型規則）", en: "Read-only A1-A6 audit for bloated AGENTS.md, CLAUDE.md, skills & harness prompts" },
-      code: { "zh-TW": "瘦身專案規則檔、升格重複文字規則進 lint/CI、揪出破壞 Prompt Cache 的 harness 程式", en: "Pruning repo instruction files, promoting rules to lint/CI, catching cache-breaking loops" },
-      noncode: { "zh-TW": "清理長期累積的團隊 SOP 提示詞庫、記憶筆記與互相打架的寫作規則", en: "Cleaning accumulated team prompt libraries, memory notes, and contradictory style rules" },
-      gain: { "zh-TW": "逐筆附 file:line 與處置建議（promote/remove/rewrite/test），永遠唯讀，未核准絕不改檔。", en: "Reports exact file:line citations with concrete replacements; never edits without approval." },
-      avoid: { "zh-TW": "剛起步還沒累積任何規則檔的新專案。", en: "Brand-new repos with no instruction files yet." },
-      lines: "58L ref"
+      tag: { "zh-TW": "唯讀位元組三分類 + A1–A6 健檢，另支援 --ablate 盲測消融", en: "Read-only byte-size 3-bucket + A1-A6 audit, plus optional --ablate eval" },
+      code: { "zh-TW": "刪重述程式碼的死文件、升格規則進 lint/CI、抓 Prompt Cache 殺手，並以 A/B/C 盲測驗證 skill 價值", en: "Deleting code-restating docs, promoting rules to lint/CI, catching cache-breakers, and A/B/C skill ablation" },
+      noncode: { "zh-TW": "清理長期累積的團隊 SOP 提示詞庫、規格文件、記憶筆記與互相打架的寫作規則", en: "Cleaning accumulated team prompt libraries, spec docs, memory notes, and contradictory style rules" },
+      gain: { "zh-TW": "階段 1 逐筆附位元組與 file:line；階段 2 --ablate 產出預先登記門檻計分卡與開啟率稽核，全程停等確認。", en: "Stage 1 reports byte size and file:line findings; Stage 2 --ablate adds pre-registered scorecards and open-rate audits, always stopping." },
+      avoid: { "zh-TW": "剛起步還沒累積任何規則檔的新專案，或面向人類的公開產品說明文件。", en: "Brand-new repos with no instruction files yet, or human-facing public product docs." },
+      lines: "86L + ablate ref"
     },
     {
       cmd: "explain-this",
@@ -2103,9 +2103,9 @@ cd poteto-skill &amp;&amp; python3 scripts/validate.py
       why: { "zh-TW": "先一次一題把隱性判斷與求助邊界問清楚，再把多餘步驟與耗時壓到極致。", en: "Extract implicit rules and escalation boundaries first, then cut unnecessary steps and runtime." }
     },
     {
-      steps: ["/poteto audit", "Lint / Type / CI"],
+      steps: ["/poteto audit", "Lint / Type / CI", "--ablate"],
       when: { "zh-TW": "專案規則檔越寫越長，AI 卻照樣反覆踩同一個雷", en: "Repo rule files keep growing while agents still repeat the same mistake" },
-      why: { "zh-TW": "先唯讀清掉過時防禦冗詞，再依信任槓桿金字塔把硬不變量升格進程式碼與 CI。", en: "Prune stale prose first, then promote recurring invariants up the trust pyramid into types, lint, or CI." }
+      why: { "zh-TW": "先唯讀清掉重述程式碼的死文件並將硬不變量升格進 CI，再用 --ablate 盲測淘汰沒幫助的剩餘規則。", en: "Prune dead prose and promote invariants to CI first, then run --ablate to drop any remaining text that fails to beat baseline." }
     }
   ];
 
@@ -2306,11 +2306,12 @@ cd poteto-skill &amp;&amp; python3 scripts/validate.py
     COMBOS.forEach((c) => {
       const el = document.createElement("div");
       el.className = "combo-card";
+      const chainHtml = c.steps
+        .map((step, idx) => `<span class="combo-step${idx === c.steps.length - 1 ? " accent" : ""}">${step}</span>`)
+        .join('<span class="combo-arrow">→</span>');
       el.innerHTML = `
         <div class="combo-chain">
-          <span class="combo-step">${c.steps[0]}</span>
-          <span class="combo-arrow">→</span>
-          <span class="combo-step accent">${c.steps[1]}</span>
+          ${chainHtml}
         </div>
         <div class="combo-when">${c.when[lang]}</div>
         <div class="combo-why">${c.why[lang]}</div>

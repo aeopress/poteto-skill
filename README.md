@@ -38,7 +38,7 @@ Need an interactive weapon picker across code, proposal, and research scenarios?
 | `/poteto restate` | Hub sub-mode | Long context dump, messy voice transcript, or high-stakes request | Plain-language restatement of goal, problem, workflow boundaries, and 1-3 ambiguities; always stops |
 | `/poteto interview` | Hub sub-mode | Decision rules and taste are still implicit in your head | One question at a time (decisions, ground truth, verification, escalation), 2-3 worked examples, then a 4-element spec; always stops |
 | `/poteto prototype` | Hub sub-mode | Abstract plan debates are spinning without code | 2-3 isolated minimal prototypes with a Pass/Fail empirical scoreboard |
-| `/poteto audit` | Hub sub-mode | `AGENTS.md`, `CLAUDE.md`, `SKILL.md`, or harness prompts feel bloated or stale | Read-only 6-check audit (`A1`-`A6`) with `file:line` findings, `promote`/`remove`/`rewrite`/`test` actions, and clean-surface inventory; always stops |
+| `/poteto audit` | Hub sub-mode | `AGENTS.md`, `CLAUDE.md`, `SKILL.md`, spec docs, or harness prompts feel bloated or unproven | Stage 1 read-only byte-size inventory, 3-bucket triage (restates code / mechanically enforceable / irreducible judgment), and `A1`-`A6` checks with `file:line` findings; optional Stage 2 `--ablate` blinded A/B/C ablation eval; always stops |
 | `explain-this` *(optional)* | Opt-in standalone skill | You want to study a paper, PDF, article, code diff, or repo instead of reading a summary | Learner-profiled explanation (`~/.explain-this/LEARNER.md`), artifact-grounded comprehension quiz, and SM-2 spaced-repetition cards |
 
 ## Installation
@@ -109,6 +109,7 @@ Start a new session after installing, then invoke any shortcut directly or let `
 /poteto interview <manual workflow you want to automate>
 /poteto prototype <competing design options to test in code>
 /poteto audit <optional repo path or instruction files to prune>
+/poteto audit --ablate <optional scope for blinded A/B/C ablation eval>
 ```
 
 Append `--run` (or explicitly say "execute right after rewriting") if you want the agent to proceed without pausing after the rewrite. `restate`, `interview`, and `audit` ignore `--run` and always wait for your reply.
@@ -161,10 +162,10 @@ Append `--run` (or explicitly say "execute right after rewriting") if you want t
 * **Invoke**: `/poteto prototype Our search ranking team keeps arguing between BM25 + vector hybrid vs. LLM reranker.`
 * **Result**: The skill designs 2-3 isolated minimal prototypes on a fixed evaluation query set with Pass/Fail latency and NDCG metrics, so measured numbers settle the decision instead of review threads.
 
-#### 8. Auditing repo instructions and harness prompts (`/poteto audit`)
+#### 8. Auditing repo instructions, specs, and skill context value (`/poteto audit` / `--ablate`)
 
-* **Invoke**: `/poteto audit Review AGENTS.md, CLAUDE.md, and our local skills for stale rules.`
-* **Result**: The skill inventories every instruction file and harness prompt, then checks them against six rules (`A1`-`A6`): prose rules that belong in lint or CI, scope-less `NEVER` rules, stale micromanagement, blanket delegation rules, cache-breaking mutations, and conflicts. It reports each finding with a `file:line` citation and stops without editing any file.
+* **Invoke**: `/poteto audit Review AGENTS.md, CLAUDE.md, spec docs, and our local skills for stale rules.` (or append `--ablate` for Stage 2 empirical ablation).
+* **Result**: Stage 1 inventories every agent-facing file with its byte size, sorts each claim into 3 buckets (restates code or types -> delete, mechanically enforceable -> move into lint/types/tests, irreducible judgment -> keep candidate), and runs six checks (`A1`-`A6`) with `file:line` citations before stopping without edits. Passing `--ablate` loads `skills/poteto/references/audit-ablation.md` on demand to design a pre-registered, blinded A/B/C ablation eval (3 isolated replicates per condition, transcript open-rate audit, and separate-judge scoring) with hard stops before spending tokens and before deleting anything.
 
 ### Non-code scenarios (writing, strategy, research, operations)
 
@@ -218,6 +219,7 @@ poteto-skill/
     │   ├── SKILL.md
     │   └── references/
     │       ├── audit.md
+    │       ├── audit-ablation.md
     │       ├── axioms.md
     │       ├── interview.md
     │       ├── prototype-plan.md
