@@ -1,10 +1,5 @@
 # AI Image, Video Generation & Digital Humans Vocabulary Reference (On-Demand)
 
-Consult this lexicon **only** when `/reframe` Track A handles generative image
-workflows, AI video synthesis, cinematography prompts, or digital humans /
-talking-head avatars. Pick only terms grounded in the user's pipeline and
-symptom.
-
 ## 1. AI Image Generation: Lighting, Optics & Composition（AI 繪圖：光影、鏡頭與構圖）
 
 | Canonical Term | Taiwan ZH-TW | Plain Symptom -> What to Ask an Agent For |

@@ -1130,7 +1130,7 @@
         </p>
         <div class="hero-stats" role="list" aria-label="Suite specifications">
           <span class="stat-chip" role="listitem" data-i18n="stat_1">4 核心技能 · 7 模式</span>
-          <span class="stat-chip" role="listitem" data-i18n="stat_2">單檔 69–97 行（上限 130）</span>
+          <span class="stat-chip" role="listitem" data-i18n="stat_2">核心單檔 69–97 行（上限 130）</span>
           <span class="stat-chip" role="listitem" data-i18n="stat_3">預設停等確認 · --run 才直跑</span>
           <span class="stat-chip" role="listitem" data-i18n="stat_4">+ 選配 explain-this</span>
         </div>
@@ -1217,7 +1217,7 @@
       </div>
 
       <div class="filter-bar" id="picker-filters" role="tablist">
-        <button class="filter-btn active" data-filter="all" type="button" data-i18n="f_all">全部情境 (10)</button>
+        <button class="filter-btn active" data-filter="all" type="button" data-i18n="f_all">全部情境 (11)</button>
         <button class="filter-btn" data-filter="code" type="button" data-i18n="f_code">工程開發</button>
         <button class="filter-btn" data-filter="noncode" type="button" data-i18n="f_noncode">提案・研究・營運</button>
         <button class="filter-btn" data-filter="meta" type="button" data-i18n="f_meta">對齊・維護・學習</button>
@@ -1380,7 +1380,7 @@ cd poteto-skill &amp;&amp; python3 scripts/validate.py
 ./scripts/install.sh
 
 <span class="cm"># 3. Optional: include companion explain-this skill</span>
-./scripts/install.sh --with-explain-this</pre>
+<span class="cm"># ./scripts/install.sh --with-explain-this</span></pre>
           <button class="copy-btn" id="copy-install-btn" type="button" data-i18n="btn_copy_install">複製安裝指令</button>
         </div>
       </div>
@@ -1409,7 +1409,7 @@ cd poteto-skill &amp;&amp; python3 scripts/validate.py
       hero_title: '10 秒選對武器，<br /><span class="hl">把保守需求變實證指令</span>',
       hero_lead: "整理自 Lauren Tan（@poteto）提示詞心法與 Move 37 破框架構，涵蓋工程開發與提案研究。先判斷此刻卡在哪，再選對工具；原話已夠明確就直接裸跑。",
       stat_1: "4 核心技能 · 7 模式",
-      stat_2: "單檔 69–97 行（上限 130）",
+      stat_2: "核心單檔 69–97 行（上限 130）",
       stat_3: "預設停等確認 · --run 才直跑",
       stat_4: "+ 選配 explain-this",
       flow_badge: "決策流程",
@@ -1427,7 +1427,7 @@ cd poteto-skill &amp;&amp; python3 scripts/validate.py
       s1_num: "01 / INTERACTIVE WEAPON PICKER",
       s1_title: "你現在卡在哪裡？點一下直接配刀",
       s1_desc: "依當下處境篩選，點選左側卡片後，右側隨即顯示對應指令、實質效益、適用邊界與起手模板。",
-      f_all: "全部情境 (10)",
+      f_all: "全部情境 (11)",
       f_code: "工程開發",
       f_noncode: "提案・研究・營運",
       f_meta: "對齊・維護・學習",
@@ -1477,7 +1477,7 @@ cd poteto-skill &amp;&amp; python3 scripts/validate.py
       hero_title: 'Pick the right weapon in 10s.<br /><span class="hl">Turn timid asks into empirical prompts.</span>',
       hero_lead: "Based on Lauren Tan's (@poteto) prompting principles and Move 37 structural reframing. Covers engineering, proposals, and research. Start from your bottleneck, or run as-is when your ask is already sharp.",
       stat_1: "4 Core Skills · 7 Modes",
-      stat_2: "69-97 Lines (<=130 Cap)",
+      stat_2: "Core 69-97 Lines (<=130 Cap)",
       stat_3: "Stop Gate Default · --run Opt-In",
       stat_4: "+ Opt-In explain-this",
       flow_badge: "DECISION FLOW",
@@ -1495,7 +1495,7 @@ cd poteto-skill &amp;&amp; python3 scripts/validate.py
       s1_num: "01 / INTERACTIVE WEAPON PICKER",
       s1_title: "Where are you stuck right now? Click to pick.",
       s1_desc: "Filter by domain and click any situation on the left. The panel shows the exact command, payoff, boundaries, and a starter prompt you can copy.",
-      f_all: "All Situations (10)",
+      f_all: "All Situations (11)",
       f_code: "Engineering",
       f_noncode: "Proposals · Research · Ops",
       f_meta: "Align · Audit · Study",
@@ -1783,30 +1783,57 @@ cd poteto-skill &amp;&amp; python3 scripts/validate.py
       }
     },
     {
-      id: "audit-study",
+      id: "audit",
       tags: ["meta"],
-      cmd: "/poteto audit / explain-this",
-      cmdEn: "/poteto audit / explain-this",
-      pack: { "zh-TW": "維護與選配學習", en: "AUDIT & OPT-IN STUDY" },
-      gate: { "zh-TW": "audit 永遠唯讀停等", en: "AUDIT ALWAYS READ-ONLY" },
-      name: { "zh-TW": "規則檔瘦身健檢 / 深度閱讀內化", en: "Instruction pruning / deep artifact study" },
-      q: { "zh-TW": "規則檔越寫越肥想健檢，或想真正讀懂論文與陌生程式碼庫", en: "Prune bloated AGENTS.md / skills, or genuinely absorb a paper or codebase" },
-      sub: { "zh-TW": "/poteto audit（位元組三分類 + A1–A6 + 可選 --ablate 盲測消融）或選配 explain-this", en: "/poteto audit (byte-size 3-bucket + A1-A6 + optional --ablate) or opt-in explain-this" },
+      cmd: "/poteto audit",
+      cmdEn: "/poteto audit",
+      pack: { "zh-TW": "主入口子模式", en: "HUB SUB-MODE" },
+      gate: { "zh-TW": "永遠唯讀停等 · 忽略 --run", en: "ALWAYS READ-ONLY · IGNORES --run" },
+      name: { "zh-TW": "規則與規格檔瘦身健檢（含 --ablate 盲測）", en: "Rule & spec pruning audit (+ --ablate)" },
+      q: { "zh-TW": "AGENTS.md、規則檔或內部技能越寫越肥，想清掉冗詞並實證價值", en: "AGENTS.md, specs, or local skills feel bloated or unproven" },
+      sub: { "zh-TW": "階段 1 位元組三分類 + A1–A6；階段 2 --ablate 盲測消融", en: "Stage 1 byte-size 3-bucket + A1-A6; Stage 2 --ablate eval" },
       why: {
-        "zh-TW": "規則檔或規格膨脹時，用 /poteto audit 先盤點位元組、依三分類篩子（重述程式／可進 CI／不可化約）與 A1–A6 唯讀健檢，再視需要加 --ablate 跑 A/B/C 盲測消融驗證上下文價值；想讀懂論文或陌生專案，則用選配 explain-this。",
-        en: "Use /poteto audit for read-only byte-size inventory, 3-bucket triage (restates code / enforceable / irreducible), and A1-A6 checks, plus optional --ablate blinded A/B/C ablation. Use opt-in explain-this for profile-shaped study and SM-2 quizzes."
+        "zh-TW": "先盤點全部面向代理的檔案與位元組，把重述程式的死文字與可進 lint/CI 的規則分出來，保護產品文件不被誤刪；對剩餘規則可按需跑 --ablate 盲測驗證。",
+        en: "Inventories agent-facing files with byte sizes, separates dead prose and CI-enforceable rules while protecting product docs, and runs optional --ablate evals on surviving rules."
       },
       gain: {
-        "zh-TW": "前者清掉重述程式碼的死文字、快取殺手與零開啟的冗餘 skill；後者避免看完摘要轉頭就忘的假性理解。",
-        en: "Audit removes dead prose, cache-breakers, and unused skills with empirical scorecards; explain-this turns passive skimming into retained understanding."
+        "zh-TW": "清掉稀釋注意力的過時提示詞與 Prompt Cache 殺手，全程停等核准才動手。",
+        en: "Removes stale prose and cache-breakers with empirical scorecards; never edits or runs ablations without approval."
       },
       tpl: {
-        "zh-TW": "/poteto audit 幫我唯讀健檢這個專案裡的 AGENTS.md、CLAUDE.md、規格檔與本地 SKILL.md。\n# 進階盲測驗證剩餘 skill 值不值得留：\n/poteto audit --ablate\n\n# 或啟用選配學習技能後：\n帶我讀懂這篇論文，並出題考我：[貼上路徑或連結]",
-        en: "/poteto audit Run a read-only audit on AGENTS.md, CLAUDE.md, spec docs, and local skills in this repo.\n# Stage 2 blinded ablation for surviving skills:\n/poteto audit --ablate\n\n# Or with opt-in explain-this:\nexplain this paper and quiz me: [path or link]"
+        "zh-TW": "/poteto audit 幫我唯讀健檢這個專案裡的 AGENTS.md、CLAUDE.md、內部規格檔與本地 SKILL.md。",
+        en: "/poteto audit Run a read-only audit on AGENTS.md, CLAUDE.md, internal specs, and local skills in this repo."
       },
       avoid: {
-        "zh-TW": "audit 絕不自動改檔或未核准預算就開跑消融；explain-this 不適用於只想看 3 行 TL;DR 懶人包。",
-        en: "audit never edits or launches ablation runs without approval; explain-this is not for quick TL;DR skimming."
+        "zh-TW": "剛起步還沒累積任何規則檔的新專案；絕不自動改檔或未核准預算就開跑消融。",
+        en: "Brand-new repos with no instruction files yet; never edits or launches ablation runs without approval."
+      }
+    },
+    {
+      id: "explain-this",
+      tags: ["meta"],
+      cmd: "/explain-this",
+      cmdEn: "/explain-this",
+      pack: { "zh-TW": "選配獨立技能", en: "OPT-IN SKILL" },
+      gate: { "zh-TW": "個人學習檔 + 原稿測驗", en: "LEARNER PROFILE + QUIZ" },
+      name: { "zh-TW": "深度閱讀內化與間隔複習", en: "Deep artifact study & SM-2 review" },
+      q: { "zh-TW": "想真正讀懂論文、PDF、複雜 PR diff 或陌生程式碼庫，不想看完就忘", en: "Genuinely absorb a paper, PDF, complex diff, or unfamiliar codebase" },
+      sub: { "zh-TW": "依 ~/.explain-this/LEARNER.md 客製講解 + 原稿測驗 + SM-2 卡片", en: "Profile-shaped explanation + artifact-grounded quiz + SM-2 deck" },
+      why: {
+        "zh-TW": "依個人背景跳過已知內容、用熟悉領域類比，直接從原稿出題防回音作弊，並用 SM-2 與證據迴路追蹤長期留存。",
+        en: "Skips what you already know, uses tailored analogies, quizzes from the primary artifact to catch false fluency, and schedules SM-2 spaced repetition."
+      },
+      gain: {
+        "zh-TW": "避免看完摘要轉頭就忘的能力錯覺，跨專案累積個人學習檔案。",
+        en: "Turns passive skimming into retained understanding stored persistently in ~/.explain-this/."
+      },
+      tpl: {
+        "zh-TW": "/explain-this 帶我讀懂這份文件並出題考我：[貼上論文、檔案或 repo 路徑]",
+        en: "/explain-this Help me deeply understand this artifact and quiz me: [paper, file, or repo path]"
+      },
+      avoid: {
+        "zh-TW": "只想花 30 秒看 3 行 TL;DR 懶人包，或單純找程式碼缺陷。",
+        en: "Quick 30-second TL;DR skimming, drafting new content, or defect-only code reviews."
       }
     }
   ];
@@ -2022,7 +2049,7 @@ cd poteto-skill &amp;&amp; python3 scripts/validate.py
       noncode: { "zh-TW": "寫作編輯、自主學習與知識建構、K-12 互動教學網頁／影片／診斷評量與測後補救，或陌生領域詞窮破框", en: "Writing, learning/PKM, K-12 interactive web lessons/videos/diagnostics/remediation, or any unfamiliar domain" },
       gain: { "zh-TW": "依影響力排序術語、標出對 Agent 提問方式與類比界線；平時零詞表負擔，簡單方案勝出時直接誠實推薦。", en: "Impact-ranked specialist asks with analogy limits and zero idle context cost; honestly recommends Direct when simpler wins." },
       avoid: { "zh-TW": "已拍板定案的實作或純格式化機械編輯。", en: "Settled implementations or routine mechanical formatting." },
-      lines: "97L + 8 refs"
+      lines: "94L + 8 lexicons"
     },
     {
       cmd: "/poteto restate",
@@ -2070,10 +2097,10 @@ cd poteto-skill &amp;&amp; python3 scripts/validate.py
       noncode: { "zh-TW": "清理長期累積的團隊 SOP 提示詞庫、規格文件、記憶筆記與互相打架的寫作規則", en: "Cleaning accumulated team prompt libraries, spec docs, memory notes, and contradictory style rules" },
       gain: { "zh-TW": "階段 1 逐筆附位元組與 file:line；階段 2 --ablate 產出預先登記門檻計分卡與開啟率稽核，全程停等確認。", en: "Stage 1 reports byte size and file:line findings; Stage 2 --ablate adds pre-registered scorecards and open-rate audits, always stopping." },
       avoid: { "zh-TW": "剛起步還沒累積任何規則檔的新專案，或面向人類的公開產品說明文件。", en: "Brand-new repos with no instruction files yet, or human-facing public product docs." },
-      lines: "86L + ablate ref"
+      lines: "74L + 74L ref"
     },
     {
-      cmd: "explain-this",
+      cmd: "/explain-this",
       cat: "optin",
       pack: { "zh-TW": "選配獨立", en: "OPT-IN" },
       packCls: "opt",
@@ -2105,7 +2132,7 @@ cd poteto-skill &amp;&amp; python3 scripts/validate.py
     {
       steps: ["/poteto audit", "Lint / Type / CI", "--ablate"],
       when: { "zh-TW": "專案規則檔越寫越長，AI 卻照樣反覆踩同一個雷", en: "Repo rule files keep growing while agents still repeat the same mistake" },
-      why: { "zh-TW": "先唯讀清掉重述程式碼的死文件並將硬不變量升格進 CI，再用 --ablate 盲測淘汰沒幫助的剩餘規則。", en: "Prune dead prose and promote invariants to CI first, then run --ablate to drop any remaining text that fails to beat baseline." }
+      why: { "zh-TW": "先唯讀產出擬刪清單並經核准，再刪死文字並將硬不變量升格進 CI，最後用 --ablate 盲測驗證剩餘規則。", en: "Run a read-only audit first, then after approval remove dead prose, promote invariants to CI, and run --ablate on surviving rules." }
     }
   ];
 
@@ -2113,7 +2140,8 @@ cd poteto-skill &amp;&amp; python3 scripts/validate.py
     const param = (new URLSearchParams(window.location.search).get("lang") || "").toLowerCase();
     if (param === "en") return "en";
     if (param === "zh" || param === "zh-tw" || param === "zh-hant") return "zh-TW";
-    const saved = localStorage.getItem("poteto_lang");
+    let saved = null;
+    try { saved = localStorage.getItem("poteto_lang"); } catch (_) {}
     if (saved === "en" || saved === "zh-TW") return saved;
     const browserLang = (navigator.language || (navigator.languages && navigator.languages[0]) || "").toLowerCase();
     return browserLang.startsWith("zh") ? "zh-TW" : "en";
@@ -2149,9 +2177,10 @@ cd poteto-skill &amp;&amp; python3 scripts/validate.py
     ta.style.opacity = "0";
     document.body.appendChild(ta);
     ta.select();
-    try { document.execCommand("copy"); } catch (_) {}
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (_) {}
     document.body.removeChild(ta);
-    cb();
+    if (ok) cb();
   }
 
   function applyStaticI18n() {
@@ -2333,13 +2362,13 @@ cd poteto-skill &amp;&amp; python3 scripts/validate.py
   // Event bindings
   document.getElementById("btn-zh").addEventListener("click", () => {
     lang = "zh-TW";
-    localStorage.setItem("poteto_lang", lang);
+    try { localStorage.setItem("poteto_lang", lang); } catch (_) {}
     renderAll();
   });
 
   document.getElementById("btn-en").addEventListener("click", () => {
     lang = "en";
-    localStorage.setItem("poteto_lang", lang);
+    try { localStorage.setItem("poteto_lang", lang); } catch (_) {}
     renderAll();
   });
 
@@ -2371,7 +2400,7 @@ cd poteto-skill &amp;&amp; python3 scripts/validate.py
   });
 
   document.getElementById("copy-install-btn").addEventListener("click", (e) => {
-    const cmd = "git clone https://github.com/aeopress/poteto-skill.git\ncd poteto-skill && ./scripts/install.sh";
+    const cmd = document.getElementById("install-code").textContent.trim();
     copyText(cmd, e.currentTarget);
   });
 

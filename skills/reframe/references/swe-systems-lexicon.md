@@ -1,10 +1,5 @@
 # Software Engineering & Systems Vocabulary Reference (On-Demand)
 
-Consult this lexicon **only** when `/reframe` Track A handles software
-architecture, backend/distributed systems, concurrency, type modeling,
-performance, testing, or refactoring. Pick only terms grounded in the user's
-codebase and symptom.
-
 ## 1. Concurrency & Distributed Guarantees（並行與分散式保證）
 
 | Canonical Term | Taiwan ZH-TW | Plain Symptom -> What to Ask an Agent For |

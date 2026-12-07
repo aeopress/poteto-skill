@@ -17,6 +17,7 @@ DEFAULT_TARGETS=(
 ACTION="install"
 DRY_RUN=0
 WITH_EXPLAIN_THIS=0
+HAD_CONFLICT=0
 CUSTOM_TARGETS=()
 
 usage() {
@@ -103,7 +104,8 @@ for target in "${TARGETS[@]}"; do
           fi
         elif [[ -e "${dst}" ]]; then
           echo "[skip]    ${dst} exists and is not a symlink; remove manually first" >&2
-          exit 1
+          HAD_CONFLICT=1
+          continue
         else
           run_cmd ln -s "${src}" "${dst}"
           echo "[linked]  ${dst} -> ${src}"
@@ -140,3 +142,8 @@ for target in "${TARGETS[@]}"; do
     esac
   done
 done
+
+if [[ ${HAD_CONFLICT} -ne 0 ]]; then
+  echo "[warn]    Completed with conflicts above; resolve skipped non-symlink paths manually." >&2
+  exit 1
+fi

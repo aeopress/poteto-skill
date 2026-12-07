@@ -4,7 +4,7 @@
 
 這份指南專門說明 `poteto-skill` 近期新增與大幅升級的四項能力：
 
-1. `/reframe` 升級版：軌道 A 五大教詞機制、8 大領域按需詞庫（共 339 組詞條）與軌道 B `Move 37` 護欄。
+1. `/reframe` 升級版：軌道 A 五大教詞機制、8 大領域按需詞庫（共 309 組詞條）與軌道 B `Move 37` 護欄。
 2. `/be-delusional` 升級版：薄測試前置閘門（characterization tests）與分支／`git worktree` 隔離機制。
 3. `/poteto audit`（第 7 模式，兩層升級）：階段 1 唯讀位元組盤點、三分類主張篩子與 `A1` 至 `A6` 跨模型規則健檢；階段 2 按需加 `--ablate` 執行盲測 A/B/C 消融評測（`audit-ablation.md`）。
 4. `explain-this`（選配附帶技能）：個人學習檔、三種深度檔位、原稿測驗與 SM-2 間隔複習迴路。
@@ -38,7 +38,7 @@ python3 scripts/validate.py
 ### 2. 共用預設行為
 
 * **輸出跟隨輸入語言**：用中文提問就會以台灣繁體中文分析與改寫，同時保留精準英文術語，方便後續直接當作對 Agent 的指令。
-* **預設停等確認**：`/reframe`、`/be-delusional` 等改寫模式產出分析與升級版 Prompt 後，會先停下來等你審查。只有在指令末尾明確加上 `--run` 或「直接執行」，才會連續往下跑。
+* **預設停等確認**：`/reframe`、`/be-delusional` 等改寫模式產出分析與升級版 Prompt 後，會先停下來等你審查。只有在指令末尾明確加上 `--run` 或「直接執行」，才會連續往下跑（`/reframe` 軌道 B 未指定方案時仍會先停等你選案；`/be-delusional` 獨立分支／worktree 合併前也須核准）。
 * **強制唯讀與停等模式**：`/poteto audit`（與 `restate`、`interview`）會忽略 `--run`，永遠先交付報告並等你挑選要執行的項目，絕不擅自改檔。
 * **夠明確就直接裸跑（Fast exit）**：透過 `/poteto` 呼叫且未指定子模式時，若你的任務原本就具體、有邊界且可驗證，工具會用一句話放行，不會為了套流程而硬改。
 
@@ -46,10 +46,10 @@ python3 scripts/validate.py
 
 | 你現在卡在哪裡 | 該呼叫哪一個 | 預設是否停等 | 需要額外安裝或前置條件 |
 | --- | --- | --- | --- |
-| 說不出領域專詞、形容手感或症狀很模糊，或一開始就鎖死在直覺方案 | `/reframe <需求或草稿>` | 是（可加 `--run`） | 核心預設已裝；8 大領域詞庫按需自動載入 |
-| 想大幅加速或砍半老舊模組，但該模組測試稀少、怕改壞正式行為 | `/be-delusional <目標>` | 是（可加 `--run`） | 核心預設已裝；建議在 Git 倉庫內執行 |
+| 說不出領域專詞、形容手感或症狀很模糊，或一開始就鎖死在直覺方案 | `/reframe <需求或草稿>` | 是（軌道 A 可加 `--run`；軌道 B 須先選案） | 核心預設已裝；8 大領域詞庫按需自動載入 |
+| 想大幅加速或砍半老舊模組，但該模組測試稀少、怕改壞正式行為 | `/be-delusional <目標>` | 是（可加 `--run`；合併前仍停等） | 核心預設已裝；建議在 Git 倉庫內執行 |
 | `AGENTS.md`、`CLAUDE.md`、`SKILL.md`、規格檔或系統提示詞越疊越肥、懷疑多餘文字反而拖累模型 | `/poteto audit [範圍]` 或 `/poteto audit --ablate` | 永遠停等（忽略 `--run`） | 核心預設已裝；階段 1 唯讀掃描，階段 2 需核准預算與淘汰門檻才跑消融 |
-| 想真正讀懂論文、PDF、長文、PR Diff 或開源專案，且不想一週後忘光 | `explain this <檔案或路徑>` | 首次先做約 10 分鐘建檔訪談 | 需以 `--with-explain-this` 安裝；執行 SM-2 腳本需 Node 22+ 或 Bun |
+| 想真正讀懂論文、PDF、長文、PR Diff 或開源專案，且不想一週後忘光 | `/explain-this <檔案或路徑>` | 首次先做約 10 分鐘建檔訪談 | 需以 `--with-explain-this` 安裝；執行 SM-2 腳本需 Node 22.18+／23.6+（22.6–22.17 須加 `--experimental-strip-types`）或 Bun |
 
 ## 一、`/reframe` 升級版：詞彙解鎖、8 大領域按需詞庫與 `Move 37`
 
@@ -73,16 +73,16 @@ python3 scripts/validate.py
 4. **步驟 3（1 至 3 個漏提盲點）**：點出你沒提到但在實作時容易翻車的關鍵細節。
 5. **步驟 4（4 要素專家版 Prompt 重寫）**：挑出最關鍵的 3 至 5 個術語，寫成單一區塊、緊湊可驗收的 4 要素 Prompt，然後停下來等你確認。
 
-### 3. 兩層漸進揭露的 8 大領域按需詞庫（共 339 組詞條）
+### 3. 兩層漸進揭露的 8 大領域按需詞庫（共 309 組詞條）
 
 為了不讓詞表塞爆核心提示詞，`/reframe` 透過 [INDEX.md](../skills/reframe/references/INDEX.md) 實作兩層漸進揭露：
 
-* 只有任務明確落在以下 8 個領域時，Agent 才會讀取**最多 1 份**命中詞庫，且不會整份倒出，只挑對應你症狀的詞條。
+* 只有任務明確落在以下 8 個領域時，Agent 才會依可觀察症狀讀取 **1 份**命中詞庫（僅當單一需求明確橫跨兩個列出領域，例如 K-12 教具加觸控手感、或數位人嘴形加語音對齊時，才允許最多讀 **2 份**），且不整份倒出，只挑對應你症狀的詞條。
 * 若你的問題落在 8 個領域之外（例如冷鏈物流、餐飲動線、電影配樂、咖啡烘焙），Agent 會**零讀取**任何詞庫，直接依該領域知識動態產詞，完全不會被詞庫污染。
 
 | 領域 | 詞條數 | 命中時機 | 代表術語範例 | 參考詞庫 |
 | --- | --- | --- | --- | --- |
-| UI/UX 與互動設計 | 70（另含 3 個遊戲手感鄰近詞） | 前端手感、動效、狀態連續性、HCI 認知、字體排版、無障礙、AI 介面 | `Hover intent`、`Hysteresis`、`Tabular-nums`、`Scroll anchoring`、`Interruptible animation` | [ui-ux-lexicon.md](../skills/reframe/references/ui-ux-lexicon.md) |
+| UI/UX 與互動設計 | 40（另含 3 個遊戲手感鄰近詞） | 前端手感、動效、狀態連續性、HCI 認知、字體排版、無障礙、AI 介面 | `Hover intent`、`Hysteresis`、`Tabular-nums`、`Scroll anchoring`、`Interruptible animation` | [ui-ux-lexicon.md](../skills/reframe/references/ui-ux-lexicon.md) |
 | 軟體工程與系統架構 | 41 | 後端架構、並行與分散式、型別設計、效能延遲、測試與重構 | `Linearizability`、`Transactional outbox`、`Fencing token`、`Parse, don't validate`、`Coordinated omission` | [swe-systems-lexicon.md](../skills/reframe/references/swe-systems-lexicon.md) |
 | 寫作、論證與編輯技法 | 42 | 文章結構、開場推進、論證修辭、句法節奏、非虛構與敘事修改 | `Buried lede`、`Nut graf`、`Steelmanning`、`Given-new contract`、`Sentence-length cadence` | [writing-lexicon.md](../skills/reframe/references/writing-lexicon.md) |
 | 學習科學與知識建構 | 36 | 成人自學、記憶留存、PKM 筆記系統、概念整合、研究查證 | `Retrieval practice`、`FSRS`、`Desirable difficulty`、`Threshold concepts`、`Collector's fallacy` | [learning-pkm-lexicon.md](../skills/reframe/references/learning-pkm-lexicon.md) |
@@ -331,7 +331,9 @@ python3 scripts/validate.py
 | `CLAUDE.md` | 3,140 | 1 | 3 | 1 |
 | `docs/architecture-agent.md` | 9,650 | 8 | 0 | 1 |
 | `.claude/skills/writer/SKILL.md` | 2,410 | 0 | 0 | 2 |
-總上下文稅：20,020 bytes；A1 (5)、A2 (1)、A3 (1)、A6 (9)；A4、A5 為 0。
+| `.claude/skills/api-patterns/SKILL.md` | 5,120 | 0 | 0 | 4 |
+| `.claude/skills/deploy-check/SKILL.md` | 1,160 | 0 | 0 | 2 |
+總上下文稅：26,300 bytes（共 6 份已審查檔案）；A1 (5)、A2 (1)、A3 (1)、A6 (9)；A4、A5 為 0。
 
 ### Findings（依成本與風險排序）
 1. `docs/architecture-agent.md:1-140`（引用：逐檔列舉 `src/` 目錄樹與 TypeScript interface 欄位）
@@ -391,8 +393,8 @@ python3 scripts/validate.py
 
 **工具的兩段停等與交付流程**：
 
-1. **Gate 1（先交計畫與預估成本，不直接開跑）**：提案挑出 2 個近期真實任務（新增計費 webhook 端點、修復訂單狀態機競態），預先登記淘汰門檻為「較大文字組 3 次複本中位數須比精簡組高出 ≥ 2 分（滿分 20）且探測測試零退化」，並列明 A（完整 28 KB）／B（僅後端領域 6 KB）／C（最小根目錄 0.8 KB、0 skill）共 18 次隔離執行成本，等你點頭才開跑。
-2. **Gate 2（交付盲測計分卡與開啟率稽核，不自動刪檔）**：回報例如「條件 B 中位數 18.0 分、條件 C 17.5 分、條件 A 反而掉到 15.0 分；6 份 skill 中有 4 份在 18 次執行裡從未被開啟，且條件 A 因為一份過期認證說明害 2 次複本寫錯 middleware」。最後列出建議刪除清單，並把那 2 次寫錯的認證失敗模式提案轉成整合測試，等你核准才執行修改。
+1. **Gate 1（先交計畫與預估成本，不直接開跑）**：先為每個擬評估的候選技能配對所屬觸發域的真實任務（例如用計費 webhook 與狀態機任務測 2 份後端技能，另確認其餘 4 份非後端技能在本批標記為「不屬本批觸發域、不得僅因未開啟刪除」），預先登記淘汰門檻為「較大文字組 3 次複本中位數須比精簡組高出 ≥ 2 分（滿分 20）且必要契約探針零退化」，並列明在獨立環境變數（隔離全域 `$HOME` 技能）下跑 A／B／C 三組與 Pre-Flight 預檢的總次數及成本，等你點頭才開跑。
+2. **Gate 2（交付四態曝光計分卡，不自動刪檔）**：回報四態開檔率（`not_exposed` / `exposed_metadata` / `opened` / `untriggered_by_task`）與盲測分數，例如「後端觸發域內，條件 B 中位數 18.0 分、條件 C 17.5 分、條件 A 掉到 15.0 分，其中一份過期認證說明在 2 次複本誤導 middleware 寫法；4 份非後端技能屬 `untriggered_by_task` 判為未定保留」。最後只將實測失敗的該份過期說明列入建議移除清單，並把誤寫認證的失敗模式提案轉成整合測試，等你核准才執行修改。
 
 ## 四、`explain-this`（選配技能）：真正讀懂、原稿測驗與 SM-2 間隔複習
 
@@ -465,7 +467,7 @@ python3 scripts/validate.py
 * 每次複習結束後自動呼叫 `skills/explain-this/scripts/scan-signals.ts scan`：只有當**同一標籤（`terminology`、`mechanism`、`derivation`、`transfer`、`big-picture`）在 60 天內跨至少 2 份不同材料累計錯滿 4 次**，才會提議寫入 `LEARNER.md` 的 `Known Weak Patterns`，並附上可稽核證據（例如 `[evidence: 5 misses / 3 artifacts, Jul-Sep]`）。單次考差絕不會被貼標籤。
 * 弱點也會復原：當 `scan-signals.ts heal` 偵測到該標籤最近 6 次作答命中率達 80% 以上，就會提議把該條弱點從 `LEARNER.md` 退休。若你覺得某題出得不好，直接反映即可把該次訊號標記為 `"excluded": true`，不污染個人檔案。
 
-你也可以直接在終端機檢查自己的卡片統計（支援 Node 22+ 與 Bun，無需安裝任何套件）：
+你也可以直接在終端機檢查自己的卡片統計（支援 Node 22.18+／23.6+、Node 22.6–22.17 加 `--experimental-strip-types`，或 Bun，無需安裝任何套件）：
 
 ```bash
 node skills/explain-this/scripts/sm2.ts stats
@@ -555,9 +557,9 @@ explain-this review
 
 ### 組合 3：專案規則膨脹、AI 越跑越不穩（`/poteto audit` → `/be-delusional` → `--ablate`）
 
-1. 先用 `/poteto audit` 唯讀盤點全部 `AGENTS.md`、`CLAUDE.md`、內部規格檔與本地技能，刪除重述程式碼的死文字並把 `A1` 類規則列出來。
-2. 核准後，用 `/be-delusional` 把原本靠散文叮嚀的約束，一次性系統化成 ESLint 規則、型別或 CI 閘門。
-3. 最後對仍存疑的剩餘 skill 跑 `/poteto audit --ablate`，用盲測計分卡與開啟率決定去留。
+1. 先用 `/poteto audit` 唯讀盤點全部 `AGENTS.md`、`CLAUDE.md`、內部規格檔與本地技能，列出「重述程式碼的死文字」與 `A1` 類規則清單後停等確認。
+2. 經你核准後，再刪除無用散文並用 `/be-delusional` 把原本靠文字叮嚀的約束，一次性系統化成 ESLint 規則、型別或 CI 閘門。
+3. 最後對仍存疑的剩餘 skill 跑 `/poteto audit --ablate`，在觸發域對齊下用盲測計分卡與開啟率決定去留。
 
 ### 組合 4：把論文方法實際導入產品（`explain-this` → `/reframe` 軌道 B → `/poteto prototype`）
 

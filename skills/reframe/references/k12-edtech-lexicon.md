@@ -1,10 +1,5 @@
 # K-12 Interactive EdTech, Video, Assessment & Remediation Reference (On-Demand)
 
-Consult this lexicon **only** when `/reframe` Track A handles Grades 1-12
-interactive learning web apps, instructional videos, concept-graph curricula,
-exams/assessments, or post-test remediation loops. Pick only terms grounded in
-the user's grade band, subject, files, and learning bottleneck.
-
 ## 1. Interactive Web Lessons & Manipulatives（互動教學網頁與可操作教材）
 
 | Canonical Term | Taiwan ZH-TW | Plain Symptom -> What to Ask an Agent For |

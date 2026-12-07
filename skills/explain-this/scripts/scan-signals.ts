@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // scan-signals.ts — evidence loop over signals.jsonl for the explain-this skill.
 // Zero dependencies. Runs under both `bun scan-signals.ts` and `node scan-signals.ts`
-// (Node 22+ native type-stripping). Erasable TypeScript syntax only.
+// (Node 22.18+ / 23.6+ native type-stripping; 22.6-22.17 with --experimental-strip-types).
+// Erasable TypeScript syntax only.
 
 import * as fs from "node:fs";
 import * as path from "node:path";
@@ -12,7 +13,7 @@ import * as process from "node:process";
 // Types
 // ---------------------------------------------------------------------------
 
-type GradeResult = "hit" | "partial" | "miss";
+type GradeResult = "hit" | "partial" | "miss" | "skip";
 type Mode = "inline" | "review";
 
 interface Signal {
@@ -36,7 +37,8 @@ const TAG_VOCAB: string[] = [
   "transfer",
   "big-picture",
 ];
-const RESULTS: string[] = ["hit", "partial", "miss"];
+const GRADED_RESULTS: string[] = ["hit", "partial", "miss"];
+const ALL_RESULTS: string[] = ["hit", "partial", "miss", "skip"];
 const MODES: string[] = ["inline", "review"];
 
 const USAGE = `explain-this scan-signals — evidence loop over graded signals
@@ -259,7 +261,7 @@ function cmdHeal(rest: string[]): void {
   const rate = numFlag(parsed.flags, "--rate", 0.8);
   if (lookback <= 0) fail("--lookback must be > 0");
 
-  const signals = readSignals().filter((s) => !s.excluded && RESULTS.includes(s.result));
+  const signals = readSignals().filter((s) => !s.excluded && GRADED_RESULTS.includes(s.result));
 
   const byTag = new Map<string, Signal[]>();
   for (const s of signals) {
@@ -303,8 +305,8 @@ function cmdLog(rest: string[]): void {
   }
 
   const result = obj.result;
-  if (typeof result !== "string" || !RESULTS.includes(result)) {
-    fail(`log: invalid result: ${String(result)} (hit|partial|miss)`);
+  if (typeof result !== "string" || !ALL_RESULTS.includes(result)) {
+    fail(`log: invalid result: ${String(result)} (hit|partial|miss|skip)`);
   }
   const mode = obj.mode;
   if (typeof mode !== "string" || !MODES.includes(mode)) {

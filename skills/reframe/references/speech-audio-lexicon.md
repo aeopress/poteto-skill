@@ -1,10 +1,5 @@
 # Speech & Audio AI Research Vocabulary Reference (On-Demand)
 
-Consult this lexicon **only** when `/reframe` Track A handles speech synthesis
-(TTS), speech recognition (ASR), neural audio codecs, voice cloning, speaker
-diarization, or real-time conversational voice agents. Pick only terms grounded
-in the user's audio pipeline and symptom.
-
 ## 1. Acoustic Representation & Neural Audio Codecs（聲學表徵與神經音訊編解碼）
 
 | Canonical Term | Taiwan ZH-TW | Plain Symptom -> What to Ask an Agent For |

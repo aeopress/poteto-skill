@@ -1,9 +1,5 @@
 # Writing, Rhetoric & Editorial Craft Vocabulary Reference (On-Demand)
 
-Consult this lexicon **only** when `/reframe` Track A handles essays, technical
-writing, proposals, fiction, scripts, or editorial revision. Pick only terms
-grounded in the user's draft and symptom.
-
 ## 1. Structure, Opening & Reader Flow（結構、開場與閱讀推進）
 
 | Canonical Term | Taiwan ZH-TW | Plain Symptom -> What to Ask an Agent For |

@@ -1,10 +1,12 @@
 # Reframe Track A Domain Lexicons (On-Demand Index)
 
-Use two-tier progressive disclosure: inspect this index **only** when the user's
-task clearly matches one of the 8 domains below. Read **at most ONE** matching
-lexicon file (never dump a full lexicon; pick only terms grounded in the user's
-files and symptom). If the task falls outside these 8 domains, read **none** of
-these files and derive specialist terms directly.
+Two-tier progressive disclosure: inspect this index **only** when the ask
+matches one of the 8 domains below. Pick by observable symptom and read **1**
+matching lexicon on demand—or up to **2** only when a single task clearly spans
+two listed domains (e.g., K-12 manipulatives + touch UI, or avatar lip-sync +
+speech alignment); if evidence is insufficient to tell two domains apart,
+propose a cheap discriminating check first. Never dump a full lexicon, and read
+**none** outside these 8 domains.
 
 | Domain | Load When the Ask Involves | Reference File |
 | --- | --- | --- |

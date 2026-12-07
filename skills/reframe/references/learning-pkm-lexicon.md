@@ -1,10 +1,6 @@
 # Learning Science, Knowledge Building & Research Vocabulary Reference (On-Demand)
 
-Consult this lexicon **only** when `/reframe` Track A handles self-directed
-learning, retention systems, PKM/note-taking, concept synthesis, or research
-curation. (For Grades 1-12 interactive teaching web apps, videos, exams, and
-remediation, consult `k12-edtech-lexicon.md` instead.) Pick only terms grounded
-in the user's goal and symptom.
+*For Grades 1-12 interactive lessons, videos, exams, and remediation, use `k12-edtech-lexicon.md` instead.*
 
 ## 1. Memory, Retention & Practice Design（記憶、留存與練習設計）
 

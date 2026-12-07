@@ -37,7 +37,7 @@ tone, no system jargon until the reveal. Target ~10 minutes, hard cap 15.
 
 1. Default depth: orient / working / rederivable
 2. Default output destination (chat, a notes folder, HTML file, etc.)
-3. Quiz gate: on (quiz before closing each explanation) / appendix / off
+3. Quiz gate: gate (quiz before closing each explanation) / appendix / off
 
 ## The reveal
 

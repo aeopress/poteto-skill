@@ -16,7 +16,7 @@
 所有模式共用三項預設行為：
 
 1. **跟隨輸入語言**：`SKILL.md` 以精簡英文撰寫並附中英雙語觸發詞。分析與改寫結果自動跟隨使用者語言（中文輸入以台灣繁體中文輸出，並保留精準英文術語）。
-2. **動手前先停頓確認**：改寫與規劃模式產出結果後，都會先停下來等你審查。唯有明確加上 `--run` 或「直接執行」時才立即執行；`restate`、`interview` 與 `audit` 則永遠先確認，不跳過。
+2. **動手前先停頓確認**：改寫與規劃模式產出結果後，都會先停下來等你審查。唯有明確加上 `--run` 或「直接執行」時才立即執行（`/reframe` 軌道 B 首次仍會先停等你選案；`/be-delusional` 大型重構在獨立分支／worktree 合併回主分支前也須經你核准）；`restate`、`interview` 與 `audit` 則永遠先確認，不跳過。
 3. **內建 `@poteto` 共用原則**：
    * **4 要素極短 Prompt**：明確目標、可檢驗 Pass/Fail 標準、實證要求（`be empirical` / `prove empirically`），以及明確邊界或不變量。
    * **實證防作弊護欄**：禁止為了達成刪減或加速目標，而刪除、跳過或放寬既有測試與斷言。輸出時須附上前後原始指標與未減少的測試總數，修復類任務則需附先失敗再通過（red-to-green）的執行結果。
@@ -112,7 +112,7 @@ cp -R skills/poteto skills/be-delusional skills/sharpen skills/reframe ~/.claude
 /poteto audit --ablate <可選填範圍，執行階段 2 盲測消融評測>
 ```
 
-若希望改寫完直接執行，可在指令末尾加上 `--run` 或「直接執行」。`restate`、`interview` 與 `audit` 則永遠停下來等待確認。
+若希望改寫完直接執行，可在指令末尾加上 `--run` 或「直接執行」（`/reframe` 軌道 B 未指定方案時仍會停等選案；`/be-delusional` 獨立 worktree 合併前仍須確認）。`restate`、`interview` 與 `audit` 則永遠停下來等待確認。
 
 想看近期新增與升級功能的完整步驟、機制與實戰範例（`/reframe` 8 大領域按需詞庫、`/be-delusional` 薄測試前置閘門與 `git worktree` 隔離、`/poteto audit` 唯讀規則健檢、選配 `explain-this` 學習迴路與跨技能組合技），請見 [新技能與升級功能詳細使用指南（`docs/usage-guide.zh-TW.md`）](docs/usage-guide.zh-TW.md)。
 

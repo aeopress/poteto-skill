@@ -1,80 +1,74 @@
 # Mode: Audit Stage 2 — Blinded Ablation Eval
 
-Empirically prove which surviving agent-facing instructions, skills, and spec
-docs earn their context window—and cut everything that hurts or fails to beat a
-pre-registered bar (distilled from `@poteto`'s ablation workflow).
+Empirically prove which surviving agent-facing rules, skills, and specs earn
+their context window—and cut what hurts or fails a pre-registered bar
+(distilled from `@poteto`'s ablation workflow; runs after [audit.md](./audit.md)).
 
-Load this file **only** when `/poteto audit --ablate` is invoked or the user
-approves testing surviving candidates after Stage 1 ([audit.md](./audit.md)).
+## Step 1: Design & Pre-Register the Protocol (Gate 1 — Hard Stop)
 
-## Prerequisites
+Edit nothing, create no worktrees, and run no replicates until the user approves
+this plan (even if `--run` was passed):
 
-- **Prune and enforce first**: Do not waste ablation runs testing prose that
-  restates code/types or belongs in a linter, compiler check, typed API, or CI
-  test. Apply or isolate Stage 1 deletions and code/lint promotions before
-  measuring remaining prose.
-- **Keep product docs out of scope**: Distinguish internal agent-facing
-  instructions/specs from human-facing product docs (`README`, user guides,
-  published skill deliverables) so ablation never recommends deleting the
-  product itself.
+1. **Stage 1 prerequisite & scope boundary**: Plan to apply or isolate Stage 1
+   dead-prose removals and lint/type promotions first so ablation never wastes
+   tokens on mechanically enforceable rules. Keep human-facing product docs and
+   published skill deliverables out of deletion scope.
+2. **Domain-matched representative tasks (1–2+ real repo tasks)**: Every
+   on-demand skill or doc slated for potential deletion must be paired with at
+   least 1 real task inside its trigger domain, with an objective rubric and
+   automated probe/stress tests. Never evaluate a domain skill solely on
+   unrelated tasks.
+3. **Pre-register the prune rule before running**: Lock both (a) a score bar
+   (e.g., drop the larger text set unless its median beats the smaller set by
+   `>= 2` points) and (b) a **zero regression gate on critical contract probes**
+   (any failed contract probe blocks pruning regardless of raw median). Never
+   relax thresholds after seeing scores.
+4. **Three isolated conditions & Pre-Flight env isolation**: Run **3 fresh
+   isolated replicates per condition** (`A`: full current rules/skills/docs;
+   `B`: domain-only rules; `C`: minimal root instructions, `0` skills/extra
+   docs) on clean commits/worktrees differing **only** in the text under test.
+   Each condition must use an isolated `HOME` / skill-search directory so global
+   `~/.gemini`, `~/.agents`, `~/.claude`, or `~/.codex` symlinks never leak into
+   Condition `C`. Include a Pre-Flight manifest check—halt before billing if
+   Condition `C` sees any skill under test.
+5. **Budget estimate & Gate 1 Stop**: State exact run count, wall-clock time,
+   and token/judge cost, then stop for approval.
 
-## Step 1: Design & Pre-Register the Protocol (Gate 1 — Stop)
-
-Before launching any replicate runs, write the experiment plan and stop for user
-approval:
-
-1. **Pick 1–2 representative real tasks** from the repository with an objective
-   rubric and automated probe/stress tests.
-2. **Pre-register the prune rule before running** (for example: "drop the larger
-   text set unless its median beats the smaller set by at least 2 points" or an
-   equivalent objective threshold). Never relax the rule after seeing scores.
-3. **Define three conditions on clean commits or isolated `git worktree`s** that
-   differ **ONLY** in the text under test:
-   - **A**: Full current instructions, skills, and agent-facing docs.
-   - **B**: Domain-only instructions (generic boilerplate and unrelated docs
-     removed).
-   - **C**: Minimal root instructions only (`0` skills and `0` extra docs).
-4. **Replicates & cost estimate**: Specify **3 fresh isolated replicates per
-   condition** (`9` runs for 1 task, `18` for 2 tasks), each starting with a
-   clean context, plus estimated wall-clock time and token/judge cost.
-5. **Hard Stop (Gate 1)**: Do not run replicates until the user approves the
-   tasks, pre-registered prune rule, conditions, and budget (even if `--run` was
-   passed).
-
-## Step 2: Execute, Audit Transcripts & Grade Blind
+## Step 2: Execute, Audit Four-State Exposure & Grade Blind
 
 After Gate 1 approval:
 
-1. **Run 3 isolated replicates per condition** (`A`, `B`, `C`) on clean commits
-   or worktrees with identical model settings and task prompts.
-2. **Audit transcripts for leaks and dead weight**:
-   - Record which docs/skills were actually opened during each run vs. merely
-     loaded passively in the system prompt.
-   - Flag every doc/skill that was **never opened** across all replicates.
-   - Flag any cross-condition leak or accidental reference to condition labels.
-3. **Grade blind**:
-   - Strip branch names, commit SHAs, timestamps, and notes from every diff and
-     built artifact before scoring.
-   - Run automated probe/stress tests on each blinded output.
-   - Use a **separate judge model** (with no condition labels) plus automated
-     probe results to score each blinded diff and built artifact against the
-     pre-registered rubric.
+1. **Run Pre-Flight, then 3 isolated replicates per condition** with identical
+   model settings and task prompts; record visible skill manifests per group.
+2. **Audit transcripts across four exposure states** for every candidate file:
+   - `not_exposed` (absent from system prompt and search paths)
+   - `exposed_metadata` (injected into system prompt or skill list without read)
+   - `opened` (actively read via tool call)
+   - `untriggered_by_task` (available on disk but outside this task's domain)
+   Compute per-file open rates across replicates, flag every file never opened,
+   and flag any cross-condition leak or accidental condition label.
+3. **Grade blind**: Strip branch names, 7–40 char hex commit SHAs, paths,
+   timestamps, and notes from every diff and built artifact. Run automated probe
+   tests, then have a **separate judge model** score the anonymized outputs
+   against the rubric (watch for verbosity bias; score conciseness/contract
+   adherence strictly).
 
-## Step 3: Scorecard, Prune Plan & Final Stop (Gate 2)
+## Step 3: Scorecard, Prune Plan & Final Stop (Gate 2 — Hard Stop)
 
 Deliver a four-part empirical report:
 
-1. **Ablation Scorecard**: Per-condition (`A`, `B`, `C`) median, min/max across
-   the 3 replicates, automated probe pass rates, and explicit Pass/Fail verdict
-   against the pre-registered prune rule.
-2. **Open-Rate & Impact Analysis**: Which docs/skills were never opened, and
-   exact examples (with artifact/diff citations) where extra text **hurt** or
-   **helped** performance.
+1. **Ablation Scorecard**: Per-condition (`A`, `B`, `C`) median, min/max,
+   critical probe pass rates, and verdict against the pre-registered rule.
+2. **Exposure & Impact Analysis**: Four-state open-rate table and concrete
+   citations showing where extra text **helped** or **hurt**. Mark any
+   `untriggered_by_task` candidate **inconclusive (do not delete)**; a grouped
+   score drop only justifies deleting a specific file if that file's trigger
+   domain was actually tested.
 3. **Prune & Code-Promotion Plan**:
-   - Exact files or sections failing the pre-registered prune rule (candidates
-     for deletion).
-   - Every recurring failure mode observed across replicates mapped to a new
-     **test, type, or linter rule**—never new prose.
-4. **Hard Stop (Gate 2)**: Delete nothing automatically. Ask the user to approve
-   which failed text sets to delete and which tests/lints to add, then apply
-   only approved items.
+   - Exact files/sections failing the pre-registered bar on domain-matched tasks
+     (candidates for removal).
+   - **Mandatory code promotion**: Map every recurring failure mode observed
+     across replicates to a concrete **test, type, linter, or validator rule**—
+     never new prose.
+4. **Gate 2 Hard Stop**: Delete or edit nothing automatically. Ask which
+   removals and code/test promotions to apply, then execute only approved items.

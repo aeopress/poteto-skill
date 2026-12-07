@@ -17,7 +17,7 @@ questions about the explanation's own structure, and box-checking recall.
 |-------|-------|-----|
 | orient | 3 | big-picture + the one idea only — no mechanism quizzing |
 | working (default) | 5 | 2 recall, 2 transfer, 1 explain-back |
-| rederivable | 7–8 | the working mix plus derivation-tagged questions |
+| rederivable | 7–8 | the working mix plus `derivation`-tagged questions (card `type` stays `transfer` or `explain-back`) |
 
 Coverage anchors at every depth: at least one question on **the one idea**
 (spine section 2), and at least one **transfer question pointed at the
@@ -76,6 +76,9 @@ nothing re-tests them.
 
 ## After the quiz
 
-Add every question to the deck (`scripts/sm2.ts add`) and log every attempt
-(`scripts/scan-signals.ts log`) per `review.md`. Grade free-text answers
-yourself — hit / partial / miss — never ask the learner to self-grade.
+Add up to ~5 highest-leverage questions per artifact to the deck (`../scripts/sm2.ts add`),
+then record each answered attempt via `../scripts/sm2.ts grade <id> <hit|partial|miss> --mode inline`
+(which also appends the signal—do not double-log via `scan-signals.ts log`).
+Use `../scripts/scan-signals.ts log` with `"result": "skip"` only for skipped
+questions. Grade free-text answers yourself — hit / partial / miss — never ask
+the learner to self-grade.

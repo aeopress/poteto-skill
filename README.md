@@ -1,6 +1,6 @@
 # poteto-skill
 
-English | [繁體中文 (台灣)](README.zh-TW.md) | [Interactive Playbook (`docs/index.html`)](https://aeopress.github.io/poteto-skill/)
+English | [繁體中文 (台灣)](README.zh-TW.md) | [Usage Guide (ZH-TW)](docs/usage-guide.zh-TW.md) | [Interactive Playbook (`docs/index.html`)](https://aeopress.github.io/poteto-skill/)
 
 ![poteto-skill: Turn timid asks into verifiable 4-element prompts](assets/readme-hero.png)
 
@@ -16,7 +16,7 @@ Stronger models follow short, direct instructions better than long prompt templa
 Every mode follows three defaults:
 
 1. **Mirror input language**: Each `SKILL.md` is written in English with English and Traditional Chinese triggers. Analysis and rewritten prompts follow the language of your request.
-2. **Stop before executing**: Rewrite and planning modes output their analysis and prompt, then wait for approval. Add `--run` (or tell the agent to execute immediately) to continue without pausing. `restate`, `interview`, and `audit` always stop for confirmation.
+2. **Stop before executing**: Rewrite and planning modes output their analysis and prompt, then wait for approval. Add `--run` (or tell the agent to execute immediately) to continue without pausing (`reframe` Track B still pauses until you pick a move, and large `be-delusional` worktree rewrites still pause before merging). `restate`, `interview`, and `audit` always stop for confirmation.
 3. **Shared `@poteto` axioms**:
    * **4-element prompt**: concrete target, verifiable Pass/Fail criterion, empirical proof (`be empirical` / `prove empirically`), and explicit boundaries or invariants.
    * **Anti-reward-hacking**: forbid deleting, skipping, or weakening tests and assertions to report a pass. Require raw before/after metrics, unchanged or higher test counts, and red-to-green (fail-then-pass) logs for fixes.
@@ -112,7 +112,7 @@ Start a new session after installing, then invoke any shortcut directly or let `
 /poteto audit --ablate <optional scope for blinded A/B/C ablation eval>
 ```
 
-Append `--run` (or explicitly say "execute right after rewriting") if you want the agent to proceed without pausing after the rewrite. `restate`, `interview`, and `audit` ignore `--run` and always wait for your reply.
+Append `--run` (or explicitly say "execute right after rewriting") if you want the agent to proceed without pausing after the rewrite (`reframe` Track B still pauses unless you name the move; large `be-delusional` worktree rewrites still require sign-off before merging). `restate`, `interview`, and `audit` ignore `--run` and always wait for your reply.
 
 ## Use cases and examples
 
@@ -210,7 +210,8 @@ poteto-skill/
 │   ├── readme-hero.png
 │   └── social-preview.png
 ├── docs/
-│   └── index.html          # single-file bilingual interactive weapon picker
+│   ├── index.html          # single-file bilingual interactive weapon picker
+│   └── usage-guide.zh-TW.md # detailed usage guide (Traditional Chinese)
 ├── scripts/
 │   ├── install.sh
 │   └── validate.py

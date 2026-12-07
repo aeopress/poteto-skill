@@ -1,10 +1,5 @@
 # LLM Post-Training, Fine-Tuning, Alignment Research & Dataset Reference (On-Demand)
 
-Consult this lexicon **only** when `/reframe` Track A handles LLM fine-tuning,
-post-training, RL/preference optimization, alignment and false-refusal
-calibration, representation engineering research, or dataset preparation. Pick
-only terms grounded in the user's training setup, evals, and symptom.
-
 ## 1. Supervised Fine-Tuning & Parameter-Efficient Adaptation（監督微調與高效適配）
 
 | Canonical Term | Taiwan ZH-TW | Plain Symptom -> What to Ask an Agent For |

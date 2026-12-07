@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // SM-2 spaced-repetition algorithm (P.A. Wozniak, SuperMemo) — zero-dep implementation.
 // sm2.ts — SM-2 spaced-repetition scheduling for the explain-this skill.
-// Zero dependencies. Runs under both `bun sm2.ts` and `node sm2.ts` (Node 22+
-// native type-stripping). Erasable TypeScript syntax only.
+// Zero dependencies. Runs under both `bun sm2.ts` and `node sm2.ts` (Node 22.18+ /
+// 23.6+ native type-stripping; 22.6-22.17 with --experimental-strip-types). Erasable TypeScript syntax only.
 
 import * as fs from "node:fs";
 import * as path from "node:path";

@@ -7,9 +7,9 @@ description: >-
   summaries, the named methods and tools to apply, and an external Pass/Fail
   verification check independent of the user or model. Then outputs a crisp
   4-element prompt and stops for approval.
-  USE WHEN: /sharpen, /be-ambitious, "sharpen this prompt", "be ambitious",
-  "make this deeper not bigger", "what would a top expert do", 任務變深、
-  不要攤大、專家視角重寫、一手材料、深化提示詞.
+  USE WHEN: /sharpen, "be ambitious", "sharpen this prompt", "make this deeper
+  not bigger", "what would a top expert do", 任務變深、不要攤大、專家視角重寫、
+  一手材料、深化提示詞.
   NOT FOR: expanding scope, adding new features, or cosmetic tone/length edits.
 ---
 
